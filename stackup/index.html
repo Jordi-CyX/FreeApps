@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Stack Up – FreeApps</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Stack Up: tik om het schuivende blok op de toren te laten vallen. Perfecte drops houden je toren breed. Medailles bij 10, 25, 50 en 100. Geen advertenties, geen paywalls.">
+<meta name="theme-color" content="#2b1f5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Stack Up">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="../assets/icons/stackup.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Stack Up spel"></canvas>
+
+<header id="hud">
+  <a id="home" class="ico" href="../" aria-label="Terug naar FreeApps">&#8962;</a>
+  <div class="chip" id="best">Beste 0</div>
+  <button id="music" class="ico" type="button" aria-label="Muziek aan of uit">&#127925;</button>
+  <button id="mute" class="ico" type="button" aria-label="Geluid aan of uit" aria-pressed="false">&#128266;</button>
+</header>
+
+<div id="score" aria-live="polite">0</div>
+<div id="toast" class="toast hidden"></div>
+
+<section id="menu" class="overlay">
+  <div class="card">
+    <h1 id="title">Stack Up</h1>
+    <p class="modeinfo">Een blok schuift heen en weer. Tik, klik of druk op spatie om het op de toren te laten vallen. Wat uitsteekt wordt afgesneden. Een perfecte drop houdt je blok even breed; drie perfecte op rij maken de toren weer breder.</p>
+    <div class="stats"><span id="menuBest">Beste: 0</span><span id="menuMedal"></span></div>
+    <button id="start" class="big">Spelen</button>
+  </div>
+  <footer>FreeApps – geen advertenties, geen paywalls</footer>
+</section>
+
+<section id="ready" class="hint hidden"><div>Tik om te laten vallen</div></section>
+
+<section id="result" class="overlay hidden">
+  <div class="card">
+    <h2>Game over</h2>
+    <div class="res">
+      <div class="medal" id="resMedal">–</div>
+      <div class="resnums"><div><small>Hoogte</small><b id="resScore">0</b></div><div><small>Beste</small><b id="resBest">0</b></div></div>
+    </div>
+    <p id="resSub" class="tag"></p>
+    <button id="btnAgain" class="big">Opnieuw</button>
+    <button id="resMenu" class="link">Menu</button>
+  </div>
+  <footer>FreeApps – geen advertenties, geen paywalls</footer>
+</section>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;background:#2b1f5c">Deze game heeft JavaScript nodig.</p></noscript>
+<script src="logic.js"></script>
+<script src="../music.js"></script>
+<script src="game.js"></script>
+<script src="../update-banner.js"></script>
+</body>
+</html>

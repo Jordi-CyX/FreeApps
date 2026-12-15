@@ -48,9 +48,40 @@
     probe(cfg.banner, function (src) { logo.src = src; logo.classList.add('banner'); logo.removeAttribute('width'); logo.removeAttribute('height'); if (cfg.hideTitleWithBanner !== false) $('title').style.display = 'none'; },
       function () { logo.onerror = function () { logo.style.display = 'none'; }; });
 
+    allGames = (cfg.games || []).filter(function (g) { return g && g.enabled !== false && g.path; });
+    soonCfg = cfg.soonCard;
+    buildFilter();
+    showGames();
+  }
+
+  // ---- categoriefilter (keuzemenu boven de tegels)
+  var CAT_KEY = 'freeapps.hub.category', ALL = '__all__';
+  var allGames = [], soonCfg = null, chosen = ALL;
+  function catOf(g) { return typeof g.category === 'string' ? g.category.trim() : ''; }
+  function readCat() { try { return localStorage.getItem(CAT_KEY) || ''; } catch (e) { return ''; } }
+  function saveCat(v) { try { if (v === ALL) localStorage.removeItem(CAT_KEY); else localStorage.setItem(CAT_KEY, v); } catch (e) {} }
+  function buildFilter() {
+    var sel = $('category'), box = $('filter'); if (!sel || !box) return;
+    var order = [], count = {};
+    allGames.forEach(function (g) { var c = catOf(g); if (!c) return; if (!(c in count)) { count[c] = 0; order.push(c); } count[c]++; });
+    var PREF = ['Puzzel', 'Reflex & actie', 'Idle & bouwen', 'Klassiekers']; // vaste volgorde; onbekende categorieën volgen in config-volgorde
+    order = PREF.filter(function (c) { return c in count; }).concat(order.filter(function (c) { return PREF.indexOf(c) < 0; }));
+    sel.innerHTML = '';
+    var o = el('option', null, 'Alle games (' + allGames.length + ')'); o.value = ALL; sel.appendChild(o);
+    order.forEach(function (c) { var op = el('option', null, c + ' (' + count[c] + ')'); op.value = c; sel.appendChild(op); });
+    var stored = readCat();
+    chosen = stored && count[stored] ? stored : ALL; // opgeslagen categorie bestaat niet meer -> Alle games
+    sel.value = chosen;
+    box.hidden = order.length === 0;
+    if (!sel._faBound) { sel._faBound = true; sel.addEventListener('change', function () { chosen = sel.value || ALL; saveCat(chosen); showGames(); }); }
+  }
+  function showGames() {
     var root2 = $('games'); root2.innerHTML = '';
-    (cfg.games || []).filter(function (g) { return g && g.enabled !== false && g.path; }).forEach(function (g) {
+    var list = chosen === ALL ? allGames : allGames.filter(function (g) { return catOf(g) === chosen; });
+    var empty = $('empty'); if (empty) empty.hidden = list.length > 0;
+    list.forEach(function (g) {
       var a = el('a', 'card'); a.href = g.path; a.setAttribute('role', 'listitem'); a.setAttribute('aria-label', (g.name || g.id) + ' spelen');
+      if (catOf(g)) a.setAttribute('data-category', catOf(g));
       var ic = el('div', 'icon'), initial = el('span', 'initial', (g.name || g.id || '?').charAt(0).toUpperCase()); ic.appendChild(initial);
       probe(g.icon, function (src) { var im = new Image(); im.src = src; im.alt = ''; im.width = 96; im.height = 96; ic.innerHTML = ''; ic.appendChild(im); });
       var body = el('div', 'body');
@@ -63,8 +94,8 @@
       body.appendChild(el('span', 'cta', 'Speel nu ▶'));
       a.appendChild(ic); a.appendChild(body); root2.appendChild(a);
     });
-    var sc = cfg.soonCard;
-    if (!sc || sc.enabled !== false) {
+    var sc = soonCfg;
+    if (chosen === ALL && (!sc || sc.enabled !== false)) {
       sc = sc || {};
       var soon = el('div', 'card soon'); soon.setAttribute('role', 'listitem');
       var q = el('div', 'icon'); q.appendChild(el('span', 'initial', '?'));

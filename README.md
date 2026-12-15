@@ -15,6 +15,9 @@
 **FarmIdle:** https://jordi-cyx.github.io/FreeApps/idlefarm/  
 **Mine Grid:** https://jordi-cyx.github.io/FreeApps/minesweeper/  
 **Patience:** https://jordi-cyx.github.io/FreeApps/solitaire/  
+**Mazy:** https://jordi-cyx.github.io/FreeApps/mazy/  
+**Stack Up:** https://jordi-cyx.github.io/FreeApps/stackup/  
+**Park Builder:** https://jordi-cyx.github.io/FreeApps/parkbuilder/  
 **Repo:** https://github.com/Jordi-CyX/FreeApps
 
 Gratis mini-games **zonder advertenties, zonder paywalls en zonder tracking**. Alles is pure HTML/JS/Canvas, zonder externe libraries. Werkt offline (PWA) en is bedoeld voor GitHub Pages en iPhone Safari ("Zet op beginscherm").
@@ -53,6 +56,9 @@ tanglerope/                   Tangled (index.html, levels.js, logic.js, game.js,
 idlefarm/                     FarmIdle (index.html, logic.js, game.js, style.css, icon-180.png)
 minesweeper/                  Mine Grid (index.html, logic.js, game.js, style.css, icon-180.png)
 solitaire/                    Patience (index.html, logic.js, game.js, style.css, icon-180.png)
+mazy/                         Mazy (index.html, logic.js, game.js, style.css, icon-180.png)
+stackup/                      Stack Up (index.html, logic.js, game.js, style.css, icon-180.png)
+parkbuilder/                  Park Builder (index.html, logic.js, game.js, style.css, icon-180.png)
 (tools/ en assets/raw/ staan alleen lokaal en zitten niet in deze repo, zie .gitignore)
 ```
 
@@ -74,6 +80,8 @@ Open `config.json` en pas aan:
 | `games` | Lijst met games; **de volgorde in de lijst is de volgorde op de hub** |
 
 Per game: `name`, `description`, `icon` (pad naar plaatje), `path` (map van de game, eindigt op `/`), `tags` (optioneel), `enabled` (`false` = verbergen) en `progress` (optioneel, toont "Level 3/12 · ★ 5" uit localStorage).
+
+Bovenaan de hub staat een keuzemenu waarmee je games per categorie filtert. De categorie komt uit `category` per game (bv. `"Puzzel"`, `"Reflex & actie"`, `"Idle & bouwen"`, `"Klassiekers"`); het menu toont alleen categorieën die bestaan, met het aantal games, en onthoudt de laatste keuze (localStorage `freeapps.hub.category`). Games zonder `category` staan alleen onder "Alle games". De volgorde in het menu is vast: Puzzel, Reflex & actie, Idle & bouwen, Klassiekers; onbekende categorieën komen daarna in de volgorde van config.json (zie `PREF` in hub.js).
 
 Ontbreekt een plaatje (achtergrond, banner of icoon)? Dan valt de hub netjes terug: zonder achtergrond/banner wordt de standaardkleur/het app-icoon getoond, en een game zonder icoon krijgt een gekleurd vakje met de beginletter. Alle paden zijn **relatief**, dus het werkt op een GitHub Pages-subpad.
 
@@ -181,6 +189,18 @@ Graaf de tuin open zonder een molshoop te raken. **3 standen** (Makkelijk, Norma
 ## Patience – spelen
 
 Klassiek patience (Klondike): sleep kaarten of tik erop en bouw de vier stapels van aas tot heer. Trek **1 of 3 kaarten**, met onbeperkt ongedaan maken, hints en automatisch afmaken; standaard krijg je alleen winbare spellen. Statistieken in localStorage (`freeapps.solitaire.v1`); geen level-voortgang, dus geen `progress` in config.json. Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/solitaire/. Bestanden: `solitaire/` (logic.js, game.js, style.css) en icoon `assets/icons/solitaire.png`.
+
+## Mazy – spelen
+
+Veeg of sleep je poppetje door het doolhof naar de uitgang, of gebruik de pijltjestoetsen. Verzamel onderweg muntjes en haal de uitgang snel voor 3 sterren. **40 levels** die steeds groter worden. Voortgang in localStorage (`freeapps.mazy.v1`). Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/mazy/. Bestanden: `mazy/` (logic.js, game.js, style.css) en icoon `assets/icons/mazy.png`. Categorie in config.json: `Puzzel`.
+
+## Stack Up – spelen
+
+Een blok schuift heen en weer: tik, klik of druk op spatie om het op de toren te laten vallen. Wat uitsteekt wordt afgesneden; een perfecte drop houdt je blok even breed en drie perfecte drops op rij maken de toren weer breder. Haal **medailles**. Je hoogste score (`best`) staat in localStorage (`freeapps.stackup.v1`) en wordt op de hub als "Beste" getoond; geen levels, dus geen `total` in config.json. Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/stackup/. Bestanden: `stackup/` (logic.js, game.js, style.css) en icoon `assets/icons/stackup.png`. Categorie in config.json: `Reflex & actie`.
+
+## Park Builder – spelen
+
+Bouw je eigen pretpark met attracties en kraampjes, ontvang bezoekers, huur personeel in en pas de entreeprijs aan. Breid je park uit in **6 levels** (van Buurtparkje tot Wereldpark); je verdient ook offline door. Voortgang in localStorage (`freeapps.parkbuilder.v1`); het hub-label toont je park-level. Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/parkbuilder/. Bestanden: `parkbuilder/` (logic.js, game.js, style.css) en icoon `assets/icons/parkbuilder.png`. Categorie in config.json: `Idle & bouwen`.
 
 ## Testen
 

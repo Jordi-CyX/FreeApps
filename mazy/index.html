@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Mazy – FreeApps</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Mazy: vind de weg door 40 doolhoven naar de uitgang. Veeg, sleep of gebruik de pijltjestoetsen en verzamel muntjes. Geen advertenties, geen paywalls.">
+<meta name="theme-color" content="#1d1840">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mazy">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="../assets/icons/mazy.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Mazy doolhof"></canvas>
+
+<header id="hud">
+  <a id="home" class="ico" href="../" aria-label="Terug naar FreeApps">&#8962;</a>
+  <div class="chip" id="lvl">Level 1</div>
+  <button id="music" class="ico" type="button" aria-label="Muziek aan of uit">🎵</button>
+  <button id="mute" class="ico" aria-label="Geluid aan of uit">🔊</button>
+</header>
+
+<div id="bar">
+  <div id="info"><span id="timer">⏱ 0:00</span><span id="coins">🪙 0/3</span><span id="steps">Stappen 0</span></div>
+  <div id="btns">
+    <button id="btnRestart" class="pill" aria-label="Level opnieuw beginnen"><b>↻</b><small>Opnieuw</small></button>
+    <button id="btnMenu" class="pill" aria-label="Kies een level"><b>☰</b><small>Levels</small></button>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<section id="menu" class="overlay">
+  <div class="card">
+    <h1 id="title">Mazy</h1>
+    <p class="modeinfo">Veeg of sleep je poppetje door het doolhof naar de uitgang (of gebruik de pijltjestoetsen). Verzamel onderweg muntjes en haal de uitgang snel voor 3 sterren. Alles gratis.</p>
+    <div class="lvhead"><span>Kies level</span><span id="lvlCount"></span></div>
+    <div id="levels" class="lvgrid" role="listbox" aria-label="Kies level"></div>
+    <button id="start" class="big">Speel level 1</button>
+  </div>
+  <footer>FreeApps – geen advertenties, geen paywalls</footer>
+</section>
+
+<section id="result" class="overlay hidden">
+  <div class="card">
+    <h2 id="resTitle">Uitgang gevonden!</h2>
+    <div id="resStars" class="stars"></div>
+    <p id="resSub" class="tag"></p>
+    <button id="btnNext" class="big">Volgende level</button>
+    <button id="btnAgain" class="link">Opnieuw spelen</button>
+    <button id="resMenu" class="link">Levels</button>
+  </div>
+  <footer>FreeApps – geen advertenties, geen paywalls</footer>
+</section>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;background:#1d1840">Mazy heeft JavaScript nodig.</p></noscript>
+<script src="logic.js"></script>
+<script src="../music.js"></script>
+<script src="game.js"></script>
+<script src="../update-banner.js"></script>
+</body>
+</html>

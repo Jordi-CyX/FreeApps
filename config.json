@@ -23,6 +23,7 @@
   "games": [
     {
       "id": "army-grow",
+      "category": "Reflex & actie",
       "enabled": true,
       "name": "Army Grow",
       "description": "Kies de beste poortjes, laat je leger groeien en versla de baas. Makkelijk, Normaal of Moeilijk.",
@@ -43,6 +44,7 @@
     },
     {
       "id": "fastfood",
+      "category": "Idle & bouwen",
       "enabled": true,
       "name": "FastFood",
       "description": "Bouw je eigen fastfoodimperium. Upgrade, verdien en groei!",
@@ -62,6 +64,7 @@
     },
     {
       "id": "mergeblox",
+      "category": "Puzzel",
       "enabled": true,
       "name": "MergeBlox",
       "description": "Veeg en voeg blokjes samen tot 2048 en verder. Kies uit 4×4, 5×5, 6×6 of Tijdrace.",
@@ -79,6 +82,7 @@
     },
     {
       "id": "puzzlejam",
+      "category": "Puzzel",
       "enabled": true,
       "name": "PuzzleJam",
       "description": "Rijd alle auto's van de volle parkeerplaats. Tik of veeg, maar bots niet!",
@@ -98,6 +102,7 @@
     },
     {
       "id": "commander-force",
+      "category": "Reflex & actie",
       "enabled": true,
       "name": "Commander Force",
       "description": "Teken je route, laat je leger groeien en blaas de rode vesting op. Upgrade je kazerne tussen de levels.",
@@ -118,6 +123,7 @@
     },
     {
       "id": "pin-fall",
+      "category": "Puzzel",
       "enabled": true,
       "name": "Pin Fall",
       "description": "Trek de pinnen in de goede volgorde: laat het goud bij de held vallen en hou lava en bommen bij hem weg.",
@@ -137,6 +143,7 @@
     },
     {
       "id": "mixin",
+      "category": "Puzzel",
       "enabled": true,
       "name": "Mixin'",
       "description": "Giet de kleuren over tot elk buisje maar één kleur heeft. 60 levels, ongedaan maken en symbolen voor kleurenblinden.",
@@ -156,6 +163,7 @@
     },
     {
       "id": "screw-loose",
+      "category": "Puzzel",
       "enabled": true,
       "name": "Screw Loose",
       "description": "Draai de schroeven los, vul de gekleurde dozen en laat de plaatjes vallen. Let op: een volle bak betekent verlies!",
@@ -175,6 +183,7 @@
     },
     {
       "id": "saving-lines",
+      "category": "Puzzel",
       "enabled": true,
       "name": "Saving Lines",
       "description": "Teken één lijn om het hondje te beschermen tegen de bijen. Overleef 10 seconden. Met spijkers, water en bewegende platforms.",
@@ -195,6 +204,7 @@
     },
     {
       "id": "birdy-flap",
+      "category": "Reflex & actie",
       "enabled": true,
       "name": "Birdy Flap",
       "description": "Tik om te flapperen en vlieg door de openingen tussen de torens. Haal medailles en speel nieuwe vogelkleuren vrij.",
@@ -213,6 +223,7 @@
     },
     {
       "id": "tangled",
+      "category": "Puzzel",
       "enabled": true,
       "name": "Tangled",
       "description": "Sleep de pinnetjes naar lege gaatjes tot geen enkel touw een ander touw meer kruist. 36 levels met sterren.",
@@ -232,6 +243,7 @@
     },
     {
       "id": "farmidle",
+      "category": "Idle & bouwen",
       "enabled": true,
       "name": "FarmIdle",
       "description": "Oogst gewassen, houd kippen, koeien en schapen en verkoop alles op de markt. Breid je boerderij uit in 6 levels, ook als je offline bent.",
@@ -251,6 +263,7 @@
     },
     {
       "id": "mine-grid",
+      "category": "Klassiekers",
       "enabled": true,
       "name": "Mine Grid",
       "description": "Graaf de tuin open zonder een molshoop te raken. Drie standen, vlaggen met een tik en optioneel zonder gokken.",
@@ -263,6 +276,7 @@
     },
     {
       "id": "patience",
+      "category": "Klassiekers",
       "enabled": true,
       "name": "Patience",
       "description": "Klassiek patience (Klondike): trek 1 of 3 kaarten, met ongedaan maken, hints en automatisch afmaken. Standaard alleen winbare spellen.",
@@ -272,6 +286,65 @@
         "Kaarten",
         "Klassiek"
       ]
+    },
+    {
+      "id": "mazy",
+      "category": "Puzzel",
+      "enabled": true,
+      "name": "Mazy",
+      "description": "Vind de weg door 40 doolhoven naar de uitgang. Veeg, sleep of gebruik de pijltjestoetsen en verzamel muntjes.",
+      "icon": "assets/icons/mazy.png",
+      "path": "mazy/",
+      "tags": [
+        "Doolhof",
+        "40 levels"
+      ],
+      "progress": {
+        "storageKey": "freeapps.mazy.v1",
+        "unlockedField": "unlocked",
+        "starsField": "stars",
+        "total": 40,
+        "label": "Level"
+      }
+    },
+    {
+      "id": "stackup",
+      "category": "Reflex & actie",
+      "enabled": true,
+      "name": "Stack Up",
+      "description": "Tik om het schuivende blok op de toren te laten vallen. Wat uitsteekt wordt afgesneden; perfecte drops houden je toren breed.",
+      "icon": "assets/icons/stackup.png",
+      "path": "stackup/",
+      "tags": [
+        "Reflex",
+        "Stapelen",
+        "Medailles"
+      ],
+      "progress": {
+        "storageKey": "freeapps.stackup.v1",
+        "unlockedField": "best",
+        "label": "Beste"
+      }
+    },
+    {
+      "id": "parkbuilder",
+      "category": "Idle & bouwen",
+      "enabled": true,
+      "name": "Park Builder",
+      "description": "Bouw je eigen pretpark met attracties en kraampjes, ontvang bezoekers en breid uit in 6 levels.",
+      "icon": "assets/icons/parkbuilder.png",
+      "path": "parkbuilder/",
+      "tags": [
+        "Idle",
+        "Pretpark",
+        "6 levels"
+      ],
+      "progress": {
+        "storageKey": "freeapps.parkbuilder.v1",
+        "unlockedField": "level",
+        "total": 6,
+        "label": "Level"
+      }
     }
   ]
 }

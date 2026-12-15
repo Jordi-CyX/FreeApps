@@ -1,5 +1,5 @@
 /* FreeApps service worker – offline spelen. Verhoog CACHE bij elke release zodat oude bestanden vervangen worden. */
-const CACHE = 'freeapps-v12';
+const CACHE = 'freeapps-v13';
 const ASSETS = [
   './', 'index.html', 'hub.css', 'hub.js', 'update-banner.js', 'config.json', 'manifest.webmanifest',
   'assets/background.png', 'assets/banner.png',
@@ -33,7 +33,13 @@ const ASSETS = [
   // Mine Grid
   'minesweeper/', 'minesweeper/index.html', 'minesweeper/style.css', 'minesweeper/game.js', 'minesweeper/logic.js', 'minesweeper/icon-180.png', 'assets/icons/minesweeper.png',
   // Patience
-  'solitaire/', 'solitaire/index.html', 'solitaire/style.css', 'solitaire/game.js', 'solitaire/logic.js', 'solitaire/icon-180.png', 'assets/icons/solitaire.png'
+  'solitaire/', 'solitaire/index.html', 'solitaire/style.css', 'solitaire/game.js', 'solitaire/logic.js', 'solitaire/icon-180.png', 'assets/icons/solitaire.png',
+  // Mazy
+  'mazy/', 'mazy/index.html', 'mazy/style.css', 'mazy/game.js', 'mazy/logic.js', 'mazy/icon-180.png', 'assets/icons/mazy.png',
+  // Stack Up
+  'stackup/', 'stackup/index.html', 'stackup/style.css', 'stackup/game.js', 'stackup/logic.js', 'stackup/icon-180.png', 'assets/icons/stackup.png',
+  // Park Builder
+  'parkbuilder/', 'parkbuilder/index.html', 'parkbuilder/style.css', 'parkbuilder/game.js', 'parkbuilder/logic.js', 'parkbuilder/icon-180.png', 'assets/icons/parkbuilder.png'
   // Nieuwe game? Voeg hier zijn bestanden toe (zie README.md).
 ];
 

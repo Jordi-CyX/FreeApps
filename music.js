@@ -100,7 +100,37 @@
                5, '.', 4, '.', 3, '.', 2, '.', 0, '.', '.', '.', '.', '.', null, null],
       bassline: [0, 0, 5, 3, 0, 6, 3, 4], bassSteps: [0, 1, 2, 3],
       perc: 'x...o...x..xo..o'
-    }
+    },
+    stackup: { // upbeat en ritmisch: stevige beat, stuiterende melodie, dorische kleur
+      tempo: 136, swing: 0, root: 62, scale: [0, 2, 3, 5, 7, 9, 10], sub: 2,
+      lead: { wave: 'square', vol: 0.09, len: 0.45 }, bass: { wave: 'triangle', vol: 0.3, len: 0.35 },
+      melody: [0, null, 2, 4, null, 4, 5, null, 4, null, 2, null, 0, 2, null, null,
+               4, null, 5, 7, null, 7, 5, null, 4, null, 5, null, 2, '.', null, null,
+               7, null, 7, 5, null, 4, 5, null, 7, null, 9, null, 7, null, 5, null,
+               4, null, 2, 4, null, 5, null, 2, 1, null, 2, null, 0, '.', null, null],
+      bassline: [0, 0, 3, 4, 0, 0, 5, 4], bassSteps: [0, 0.5, 1.5, 2, 2.5, 3.5],
+      perc: 'x.k.o.k.x.kk.o.kx'
+    },
+    mazy: { // nieuwsgierig en mysterieus, maar kalm: langzaam, mineur met dorische kleur, zachte klokjes
+      tempo: 84, swing: 0.1, root: 57, scale: [0, 2, 3, 5, 7, 9, 10], sub: 1,
+      lead: { wave: 'sine', vol: 0.24, len: 1.5, bell: true }, bass: { wave: 'sine', vol: 0.26, len: 0.95 },
+      melody: [0, null, 2, null, 4, '.', null, 3, 2, null, null, null, 6, null, 4, null,
+               5, null, 4, null, 2, '.', null, 1, 0, null, null, null, -1, null, 0, null,
+               4, null, 6, null, 7, '.', null, 6, 4, null, 5, null, 4, null, 2, null,
+               3, null, 2, null, 1, '.', null, 2, 0, '.', null, null, null, null, null, null],
+      bassline: [0, 5, 3, 4, 0, 5, 6, 4], bassSteps: [0, 2.5],
+      perc: null
+    },
+    parkbuilder: { // vrolijke kermis: draaimolenwals (3/4), zwierige melodie, boem-tsjak-tsjak-bas
+      tempo: 168, swing: 0, root: 60, scale: [0, 2, 4, 5, 7, 9, 11], sub: 2,
+      lead: { wave: 'triangle', vol: 0.22, len: 0.8 }, bass: { wave: 'triangle', vol: 0.28, len: 0.4 },
+      melody: [4, '.', 5, '.', 7, '.', 9, '.', '.', '.', 7, '.', 5, '.', 4, '.', 2, '.', 4, '.', '.', '.',
+               5, '.', 4, '.', 2, '.', 4, '.', '.', '.', 1, '.', 2, '.', 4, '.', 2, '.', '.', '.', '.', '.',
+               7, '.', 9, '.', 7, '.', 5, '.', 7, '.', 5, '.', 4, '.', 5, '.', 4, '.', 2, '.', '.', '.',
+               4, '.', 2, '.', 1, '.', 2, '.', '.', '.', 0, '.', 2, '.', 4, '.', 0, '.', '.', '.', '.', '.'],
+      bassline: [0, 3, 4, 4, 0, 3, 4, 0], bassSteps: [0, 1, 2],
+      perc: 'x...o...o...x...o...o...'
+    },
   };
 
   var AC = null, ctx = null, master = null, noiseBuf = null;
