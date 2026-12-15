@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Commander Force – FreeApps</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Commander Force: teken je route, stuur je leger door de poortjes en versla de rode vesting. 45 levels. Geen advertenties, geen paywalls.">
+<meta name="theme-color" content="#1d3a5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Commander Force">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="../assets/icons/commander-force.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Commander Force spel"></canvas>
+
+<header id="hud">
+  <a id="home" class="ico" href="../" aria-label="Terug naar FreeApps">&#8962;</a>
+  <div class="chip" id="lvl">Level 1</div>
+  <div class="chip" id="coinChip" title="Munten">🪙 0</div>
+  <button id="mute" class="ico" aria-label="Geluid aan of uit">🔊</button>
+</header>
+
+<div id="bar">
+  <div id="inkrow">
+    <span id="troops" class="tchip">👥 12</span>
+    <div id="ink" aria-label="Inkt voor je route"><i></i><span id="inkTxt">Teken je route</span></div>
+  </div>
+  <div id="btns">
+    <button id="btnMenu" class="pill" aria-label="Menu">☰ Levels</button>
+    <button id="btnRestart" class="pill" aria-label="Opnieuw">↻ Opnieuw</button>
+    <button id="btnBase" class="pill baseb" aria-label="Kazerne">🏰 Kazerne</button>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<section id="menu" class="overlay">
+  <div class="card">
+    <h1>Commander Force</h1>
+    <p class="modeinfo">Teken één route voor je groene leger, ontploft de rode vesting en bouw je kazerne uit. Alles gratis.</p>
+    <p class="coins" id="menuCoins">🪙 0 munten</p>
+    <label class="sel"><span>Stand</span>
+      <select id="mode" aria-label="Kies een stand">
+        <option value="makkelijk">Makkelijk</option>
+        <option value="normaal">Normaal</option>
+        <option value="moeilijk">Moeilijk</option>
+      </select>
+    </label>
+    <div class="lvhead"><span>Kies level</span><span id="lvlCount"></span></div>
+    <div id="levels" class="lvgrid" role="listbox" aria-label="Kies level"></div>
+    <button id="start" class="big">Speel level 1</button>
+    <button id="menuBase" class="big alt">🏰 Kazerne upgraden</button>
+  </div>
+  <footer>FreeApps – geen advertenties, geen paywalls</footer>
+</section>
+
+<section id="base" class="overlay hidden">
+  <div class="card">
+    <h2>Kazerne</h2>
+    <p class="coins" id="baseCoins">🪙 0 munten</p>
+    <div id="ups"></div>
+    <button id="baseBack" class="big alt">Terug</button>
+  </div>
+  <footer>FreeApps – geen advertenties, geen paywalls</footer>
+</section>
+
+<section id="result" class="overlay hidden">
+  <div class="card">
+    <h2 id="resTitle">Gewonnen!</h2>
+    <div id="resStars" class="stars"></div>
+    <p id="resSub" class="tag"></p>
+    <button id="btnNext" class="big">Volgende level</button>
+    <button id="resBase" class="big alt">🏰 Kazerne upgraden</button>
+    <button id="btnAgain" class="link">Opnieuw proberen</button>
+    <button id="resMenu" class="link">Menu</button>
+  </div>
+  <footer>FreeApps – geen advertenties, geen paywalls</footer>
+</section>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;background:#1d3a5c">Commander Force heeft JavaScript nodig.</p></noscript>
+<script src="table.js"></script>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+<script src="../update-banner.js"></script>
+</body>
+</html>

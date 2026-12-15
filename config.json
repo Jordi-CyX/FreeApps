@@ -95,6 +95,26 @@
         "total": 60,
         "label": "Level"
       }
+    },
+    {
+      "id": "commander-force",
+      "enabled": true,
+      "name": "Commander Force",
+      "description": "Teken je route, laat je leger groeien en blaas de rode vesting op. Upgrade je kazerne tussen de levels.",
+      "icon": "assets/icons/commander-force.png",
+      "path": "commander-force/",
+      "tags": [
+        "Strategie",
+        "45 levels",
+        "3 standen"
+      ],
+      "progress": {
+        "storageKey": "freeapps.commanderforce.v1",
+        "unlockedField": "unlocked",
+        "starsField": "stars",
+        "total": 45,
+        "label": "Level"
+      }
     }
   ]
 }

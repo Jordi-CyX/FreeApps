@@ -4,7 +4,7 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-f
 body{min-height:100vh;min-height:100dvh;background:transparent}
 #bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 60% at 50% 0%,var(--glow) 0%,var(--bg) 70%) no-repeat;background-size:cover}
 #bg.on{background-size:cover;background-position:center}
-main{max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 26px) calc(env(safe-area-inset-right) + 18px) calc(env(safe-area-inset-bottom) + 20px) calc(env(safe-area-inset-left) + 18px);display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+main{max-width:760px;margin:0 auto;padding:calc(var(--sat,env(safe-area-inset-top)) + 26px) calc(env(safe-area-inset-right) + 18px) calc(env(safe-area-inset-bottom) + 20px) calc(env(safe-area-inset-left) + 18px);display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 .top{text-align:center;margin-bottom:8px}
 .logo{border-radius:18px;max-width:100%}
 .logo.banner{width:100%;height:auto;max-height:200px;object-fit:cover;border-radius:22px}
@@ -30,3 +30,6 @@ h3{margin:2px 0 4px;font-size:22px;font-weight:900}
 .soon .icon{background:var(--tag);box-shadow:none}
 footer{margin-top:auto;padding-top:26px;text-align:center;font-size:13px;font-weight:600;opacity:.75}
 .ns{padding:30px;text-align:center}
+
+/* Update-balk (update-banner.js): maak ruimte bovenaan zodat de balk niets bedekt */
+html.fa-banner body{padding-top:var(--fa-banner-h)}

@@ -5,11 +5,12 @@
 **FastFood:** https://jordi-cyx.github.io/FreeApps/fastfood/  
 **MergeBlox:** https://jordi-cyx.github.io/FreeApps/mergeblox/  
 **PuzzleJam:** https://jordi-cyx.github.io/FreeApps/puzzlejam/  
+**Commander Force:** https://jordi-cyx.github.io/FreeApps/commander-force/  
 **Repo:** https://github.com/Jordi-CyX/FreeApps
 
 Gratis mini-games **zonder advertenties, zonder paywalls en zonder tracking**. Alles is pure HTML/JS/Canvas, zonder externe libraries. Werkt offline (PWA) en is bedoeld voor GitHub Pages en iPhone Safari ("Zet op beginscherm").
 
-Games nu: **Army Grow** – poortjes-runner; **FastFood** – idle-restaurantgame (zoals Eatventure); **MergeBlox** – 2048-achtige blokjes-merge (4 standen); **PuzzleJam** – parkeerpuzzel. Army Grow: (50 levels, 3 standen).
+Games nu: **Army Grow** – poortjes-runner; **FastFood** – idle-restaurantgame (zoals Eatventure); **MergeBlox** – 2048-achtige blokjes-merge (4 standen); **PuzzleJam** – parkeerpuzzel; **Commander Force** – teken je route, laat je leger groeien en blaas de rode vesting op (45 levels, 3 standen). Army Grow: (50 levels, 3 standen).
 
 ## Mapstructuur
 
@@ -27,10 +28,12 @@ assets/
     app-maskable-512.png      Maskable icoon (Android)
     apple-touch-icon.png      180x180, iPhone beginscherm
     army-grow.png             Icoon van de game-kaart (512x512)
+    commander-force.png       Icoon van Commander Force (512x512, voorlopig een eigen placeholder)
 army-grow/                    De game (index.html, game.js, levels.js, style.css)
 fastfood/                      FastFood (index.html, data.js, sim.js, render.js, ui.js, style.css, icon-180.png)
 mergeblox/                    MergeBlox (index.html, logic.js, game.js, style.css, icon-180.png)
 puzzlejam/                    PuzzleJam (index.html, levels.js, game.js, style.css, icon-180.png)
+commander-force/              Commander Force (index.html, table.js, logic.js, game.js, style.css, icon-180.png)
 (tools/ en assets/raw/ staan alleen lokaal en zitten niet in deze repo, zie .gitignore)
 ```
 
@@ -68,7 +71,7 @@ Daarna in `sw.js` het getal van `CACHE` ophogen (bv. `freeapps-v3`), zodat telef
 ## Een nieuwe game toevoegen
 
 1. Maak een map, bv. `mijn-game/`, met een `index.html` (en eigen js/css). Gebruik **alleen relatieve paden** (`game.js`, niet `/game.js`).
-2. Voeg een home-knop toe: `<a href="../">Terug naar FreeApps</a>`.
+2. Voeg een home-knop toe: `<a href="../">Terug naar FreeApps</a>`, en kopieer de `html.fa-banner`-regels uit een andere game (zie *Update-melding*) zodat de update-balk de knop niet bedekt.
 3. Zet een icoon neer: `assets/icons/mijn-game.png` (512×512).
 4. Voeg een blok toe aan `games` in `config.json`:
    ```json
@@ -86,6 +89,7 @@ Zodra er een nieuwe versie live staat, verschijnt bovenaan de app een roze balk 
 
 - **Releasen = CACHE in sw.js verhogen** (bv. freeapps-v9 → freeapps-v10) en pushen. Zonder nieuwe CACHE-naam ziet de browser geen nieuwe service worker en komt er geen balk.
 - update-banner.js (geladen door de hub met <script src="update-banner.js"> en door elke game met <script src="../update-banner.js">) registreert de service worker, controleert bij het openen en zodra de app weer zichtbaar wordt (beginscherm-app) op een nieuwe versie, en toont de balk als er een nieuwe worker klaarstaat. Een nieuwe game moet dit script dus ook includen (en zelf geen service worker registreren).
+- **De balk bedekt geen knoppen.** Zodra de balk verschijnt zet het script `html.fa-banner`, `--fa-banner-h` (hoogte van de balk, ca. 53px) en `--sat:0px` (de balk vangt de notch al op) op `<html>` en stuurt een `resize`-event. Elke game (en de hub) schuift daarmee zijn vaste bovenste knoppen omlaag, bv. in `style.css`: `html.fa-banner #hud, html.fa-banner .overlay { top: var(--fa-banner-h) }`, en gebruikt `var(--sat, env(safe-area-inset-top))` in plaats van `env(safe-area-inset-top)`. Canvas-games meten hun speelveld aan de hand van de HUD (`getBoundingClientRect`) en herberekenen bij `resize`. Een nieuwe game moet dit dus ook doen.
 - De nieuwe service worker wacht (waiting) tot de gebruiker tikt; dan krijgt hij SKIP_WAITING, neemt hij het over en herlaadt de pagina precies één keer. Bij de allereerste installatie verschijnt er geen balk.
 - Voortgang staat in localStorage, dus herladen midden in een game is veilig.
 - Test (alleen lokaal): node tools/test-update.mjs (poort 9377/9378; simuleert een release door CACHE in de geserveerde sw.js te wijzigen).
@@ -132,3 +136,19 @@ Rijd alle auto's van de volle parkeerplaats: tik of veeg, maar bots niet tegen e
 - Geluid begint pas na de eerste tik (iOS-regel) en volgt de stilteschakelaar van de iPhone.
 - Het icoon van de PWA wordt door iOS gecachet; zie hierboven.
 - Preview lokaal: `python3 -m http.server` in deze map (service worker werkt niet via `file://`).
+
+## Commander Force – spelen
+
+Teken **één route** voor je groene leger (begin bij je kazerne onderaan, sleep met je vinger of muis en laat los). Je leger loopt die route na en stormt aan het eind recht op de rode vesting af. Onderweg:
+
+- **Poortjes**: **+10** en **×2** laten je leger groeien, **−10** en **÷2** verkleinen het. Verschillende banen hebben verschillende poortjes: kies slim.
+- **Rode legers** (met een getal): bij contact telt je leger af. Is jouw leger groter, dan win je en verlies je alleen zoveel soldaten als de vijand had; anders ben je verslagen. Sommige legers staan voor een sterk poortje (**bewaakt**), vanaf level 15 patrouilleren sommige heen en weer.
+- **TNT-vaten**: loop je erlangs, dan ontploft het en haalt het ca. 65% van alle rode legers in de buurt weg (met knal, rook en schermtrilling).
+- **Kisten** (+soldaten), **munten** en **rotsen** (je route kan er niet doorheen; zoek de opening).
+- Je **inkt** is beperkt: de balk onderaan laat zien hoeveel route je nog mag tekenen. Houd tijdens de aanval je vinger op het scherm om sneller te gaan.
+
+**Kazerne**: met de munten die je verdient (levelbeloning, munten onderweg, troostprijs bij een nederlaag) upgrade je tussen de levels **Startleger** (12 + 3 per niveau), **Legerkracht** (+8% per niveau) en **Muntenbonus** (+12% per niveau), elk tot niveau 10. Sterren: 1★ gewonnen, 2★ en 3★ voor een goede route (veel soldaten over).
+
+**45 levels** in 5 werelden (elke 10e level en level 45 hebben een baas-vesting). **Standen**: Makkelijk (vijanden ×0,8), Normaal, Moeilijk (vijanden ×1,15). Voortgang, munten, upgrades en stand staan in localStorage (`freeapps.commanderforce.v1`). Live: https://jordi-cyx.github.io/FreeApps/commander-force/. Bestanden: `commander-force/` (`logic.js` = regels, simulatie en level-generator zonder DOM; `table.js` = vaste level-tabel die door `tools/make-commander-table.mjs` wordt gegenereerd; `game.js` = tekenen, invoer, geluid en menu's) en icoon `assets/icons/commander-force.png`.
+
+Alle levels zijn winbaar: de generator zoekt per level een vijand-sterkte waarbij ca. 34% (level 1) tot 14% (level 45) van de mogelijke routes wint, met de upgrades die een gemiddelde speler dan heeft (level 1–4 zonder upgrades). Alleen de levelbeloning is genoeg om op dat niveau te blijven. Test (alleen lokaal): `node tools/test-commanderforce.mjs`.

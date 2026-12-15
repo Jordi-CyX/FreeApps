@@ -11,7 +11,7 @@
   var swUrl = new URL('sw.js', script && script.src ? script.src : location.href).href;
   var TEXT = 'ER IS EEN NIEUWE VERSIE BESCHIKBAAR';
   var SUB = 'Tik om te vernieuwen';
-  var wantReload = false, reloaded = false, bar = null, waitingWorker = null;
+  var wantReload = false, reloaded = false, bar = null, waitingWorker = null, reservedH = 0;
 
   function injectCss() {
     var s = document.createElement('style');
@@ -25,6 +25,18 @@
       '#fa-update:active{filter:brightness(.92)}' +
       '@keyframes fa-update-in{from{transform:translateY(-100%)}to{transform:none}}';
     (document.head || document.documentElement).appendChild(s);
+  }
+
+  // De balk is fixed en zou de knoppen bovenaan een game of de hub bedekken. Daarom zetten we
+  // html.fa-banner + --fa-banner-h (hoogte van de balk) en --sat:0 (de balk vangt de notch al op); de CSS van
+  // elke game en de hub schuift zijn bovenste knoppen/overlays daarmee omlaag. Daarna volgt een 'resize' zodat canvas-games hun indeling herberekenen.
+  function reserve(on) {
+    var de = document.documentElement, h = on && bar ? Math.ceil(bar.offsetHeight) : 0;
+    if (h === reservedH) return; reservedH = h;
+    window.__faBannerH = h;
+    if (h) { de.classList.add('fa-banner'); de.style.setProperty('--fa-banner-h', h + 'px'); de.style.setProperty('--sat', '0px'); }
+    else { de.classList.remove('fa-banner'); de.style.removeProperty('--fa-banner-h'); de.style.removeProperty('--sat'); }
+    try { window.dispatchEvent(new Event('resize')); } catch (e) {}
   }
 
   function reloadOnce() {
@@ -51,7 +63,12 @@
     bar.innerHTML = TEXT + '<small>' + SUB + '</small>';
     bar.addEventListener('click', applyUpdate);
     document.body.appendChild(bar);
+    reserve(true);
+    window.addEventListener('resize', function () { reserve(true); });
+    window.addEventListener('orientationchange', function () { setTimeout(function () { reserve(true); }, 250); });
   }
+
+  window.__faShowUpdateBanner = function () { showBanner(null); }; // alleen voor tests (tools/test-update.mjs)
 
   // Alleen herladen als de gebruiker op de balk tikte (niet bij de allereerste installatie)
   navigator.serviceWorker.addEventListener('controllerchange', function () { if (wantReload) reloadOnce(); });

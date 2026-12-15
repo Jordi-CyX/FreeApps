@@ -1,5 +1,5 @@
 /* FreeApps service worker – offline spelen. Verhoog CACHE bij elke release zodat oude bestanden vervangen worden. */
-const CACHE = 'freeapps-v9';
+const CACHE = 'freeapps-v10';
 const ASSETS = [
   './', 'index.html', 'hub.css', 'hub.js', 'update-banner.js', 'config.json', 'manifest.webmanifest',
   'assets/background.png', 'assets/banner.png',
@@ -11,7 +11,9 @@ const ASSETS = [
   // MergeBlox
   'mergeblox/', 'mergeblox/index.html', 'mergeblox/style.css', 'mergeblox/logic.js', 'mergeblox/game.js', 'mergeblox/icon-180.png', 'assets/icons/mergeblox.png',
   // PuzzleJam
-  'assets/icons/puzzlejam.png', 'puzzlejam/', 'puzzlejam/index.html', 'puzzlejam/style.css', 'puzzlejam/levels.js', 'puzzlejam/game.js', 'puzzlejam/icon-180.png'
+  'assets/icons/puzzlejam.png', 'puzzlejam/', 'puzzlejam/index.html', 'puzzlejam/style.css', 'puzzlejam/levels.js', 'puzzlejam/game.js', 'puzzlejam/icon-180.png',
+  // Commander Force
+  'assets/icons/commander-force.png', 'commander-force/', 'commander-force/index.html', 'commander-force/style.css', 'commander-force/table.js', 'commander-force/logic.js', 'commander-force/game.js', 'commander-force/icon-180.png'
   // Nieuwe game? Voeg hier zijn bestanden toe (zie README.md).
 ];
 
