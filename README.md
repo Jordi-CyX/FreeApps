@@ -96,8 +96,8 @@ Testen met de autopilot: `army-grow/?bot=1`.
 
 Klanten komen binnen, gaan zitten en bestellen; koks koken aan de stations, obers brengen het eten en de klant betaalt munten. **Tik op een station** om te upgraden (×1, ×10 of Max). Bij level 10/25/50/75/100 verdubbelt de winst en kookt het station sneller; level 25 en 75 geven een extra kookplek. Huur koks en obers in, zet tafels bij en maak je personeel sneller. Haal alle **doelen** om naar het volgende restaurant te verhuizen (Snackbar → Pizzeria → Sushibar → Tacotruck → Diner → Bakkerij, daarna een nieuwe wereldtour). Verhuizen geeft **sterren**: elke ster is voor altijd +10% winst. Offline verdien je door (max 3 uur, gratis ×2). Boosts (2× winst, Turbo) zijn gratis met een korte afkoeltijd: geen reclame, geen winkel.
 
-Bestanden: `fastfood/` (`data.js` = restaurants/prijzen/doelen, `sim.js` = spellogica, `render.js` = tekenen, `ui.js` = interface), icoon `assets/icons/fastfood.png` (placeholder, maken met `tools/make-fastfood-icon.py`; vervang gerust door een Canva-ontwerp van 512×512) en `fastfood/icon-180.png`. Opslag: localStorage `freeapps.fastfood.v1`.
-Debug: `fastfood/?bot=1&fast=20` (autopilot, 20× sneller). Balans zonder browser: `node tools/fastfood-balance.mjs 3`. Test: `node tools/test-fastfood.mjs`.
+Bestanden: `fastfood/` (`data.js` = restaurants/prijzen/doelen, `sim.js` = spellogica, `render.js` = tekenen, `ui.js` = interface), icoon `assets/icons/fastfood.png` (512×512; de generator `tools/make-fastfood-icon.py` is alleen lokaal, niet in de repo) en `fastfood/icon-180.png`. Opslag: localStorage `freeapps.fastfood.v1`.
+Debug: `fastfood/?bot=1&fast=20` (autopilot, 20× sneller). Balans zonder browser: `node tools/fastfood-balance.mjs 3` (alleen lokaal, niet in de repo). Test: `node tools/test-fastfood.mjs` (alleen lokaal, niet in de repo).
 
 ## Testen
 
