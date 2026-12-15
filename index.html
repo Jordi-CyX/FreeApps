@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FreeApps</title>
+  <meta name="description" content="Spelletjes zonder advertenties of betaalmuren">
+  <meta name="theme-color" content="#1a1033">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FreeApps">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    :root {
+      --bg: #120b24;
+      --bg2: #1f1340;
+      --card: rgba(255, 255, 255, 0.07);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text: #f5f2ff;
+      --muted: #b9aee0;
+      --accent1: #ff5fa2;
+      --accent2: #7c5cff;
+      --accent3: #2fd6c3;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(124, 92, 255, 0.45), transparent 60%),
+        radial-gradient(900px 500px at 110% 10%, rgba(255, 95, 162, 0.35), transparent 60%),
+        radial-gradient(800px 500px at 50% 110%, rgba(47, 214, 195, 0.25), transparent 60%),
+        linear-gradient(180deg, var(--bg2), var(--bg));
+      background-attachment: fixed;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      -webkit-text-size-adjust: 100%;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 28px 18px 48px; }
+    header { text-align: center; margin-bottom: 28px; }
+    .logo {
+      width: 84px; height: 84px; border-radius: 22px;
+      margin: 0 auto 14px; display: block;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    h1 {
+      margin: 0 0 6px; font-size: 2.2rem; letter-spacing: -0.5px;
+      background: linear-gradient(90deg, var(--accent3), #ffffff, var(--accent1));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .tagline { margin: 0; color: var(--muted); font-size: 1.05rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
+    @media (min-width: 900px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .card {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      text-decoration: none; color: inherit;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 16px 12px 14px;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .card:active { transform: scale(0.97); }
+    @media (hover: hover) { .card:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.11); } }
+    .card img {
+      width: 72px; height: 72px; border-radius: 18px; object-fit: cover;
+      margin-bottom: 10px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .card .naam { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .card .beschrijving { color: var(--muted); font-size: 0.85rem; line-height: 1.35; }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 44px 20px;
+      border-radius: 24px;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      background: var(--card);
+    }
+    .empty .emoji { font-size: 3rem; display: block; margin-bottom: 10px; }
+    .empty h2 { margin: 0 0 6px; font-size: 1.35rem; }
+    .empty p { margin: 0; color: var(--muted); }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 36px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img class="logo" src="icons/icon-192.png" alt="FreeApps logo" width="84" height="84">
+      <h1>FreeApps</h1>
+      <p class="tagline">Spelletjes zonder advertenties of betaalmuren</p>
+    </header>
+
+    <main id="games" class="grid" aria-live="polite">
+      <noscript><div class="empty"><span class="emoji">🎮</span><h2>Binnenkort de eerste games!</h2></div></noscript>
+    </main>
+
+    <footer>Gratis spelen &middot; geen advertenties &middot; geen betaalmuren</footer>
+  </div>
+
+  <script>
+    (function () {
+      var container = document.getElementById("games");
+
+      function showEmpty() {
+        container.innerHTML = "";
+        var box = document.createElement("div");
+        box.className = "empty";
+        box.innerHTML = '<span class="emoji">🎮</span><h2>Binnenkort de eerste games!</h2><p>We zijn druk bezig met maken. Kom snel terug!</p>';
+        container.appendChild(box);
+      }
+
+      function card(game) {
+        var a = document.createElement("a");
+        a.className = "card";
+        a.href = encodeURIComponent(game.slug) + "/";
+        var img = document.createElement("img");
+        img.src = game.icoon || "icons/icon-192.png";
+        img.alt = "";
+        img.loading = "lazy";
+        img.onerror = function () { img.onerror = null; img.src = "icons/icon-192.png"; };
+        var naam = document.createElement("div");
+        naam.className = "naam";
+        naam.textContent = game.naam || game.slug;
+        a.appendChild(img);
+        a.appendChild(naam);
+        if (game.beschrijving) {
+          var b = document.createElement("div");
+          b.className = "beschrijving";
+          b.textContent = game.beschrijving;
+          a.appendChild(b);
+        }
+        return a;
+      }
+
+      fetch("games.json", { cache: "no-cache" })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (games) {
+          if (!Array.isArray(games) || games.length === 0) { showEmpty(); return; }
+          games.sort(function (x, y) { return String(y.toegevoegd || "").localeCompare(String(x.toegevoegd || "")); });
+          container.innerHTML = "";
+          games.forEach(function (g) { if (g && g.slug) container.appendChild(card(g)); });
+        })
+        .catch(showEmpty);
+    })();
+  </script>
+</body>
+</html>
