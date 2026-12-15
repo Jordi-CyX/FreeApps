@@ -6,7 +6,7 @@
 
 Gratis mini-games **zonder advertenties, zonder paywalls en zonder tracking**. Alles is pure HTML/JS/Canvas, zonder externe libraries. Werkt offline (PWA) en is bedoeld voor GitHub Pages en iPhone Safari ("Zet op beginscherm").
 
-Games nu: **Army Grow** – poortjes-runner (12 levels).
+Games nu: **Army Grow** – poortjes-runner (50 levels, 3 standen).
 
 ## Mapstructuur
 
@@ -82,13 +82,18 @@ Gebruik voor opslag een eigen localStorage-sleutel, bv. `freeapps.mijn-game.v1`.
 
 ## Army Grow – spelen
 
-Sleep (of gebruik ← → / A D) om je leger door de poortjes te sturen: **+10, ×2** laten het groeien, **-5, ÷2** verkleinen het. Rode groepen vijanden trekken soldaten af. Aan het eind vecht je tegen de baas of toren; win als er genoeg soldaten over zijn. 12 levels met oplopende moeilijkheid (seed-gebaseerd, zie `army-grow/levels.js`), sterren voor een (bijna) perfecte route, munten als score. Voortgang staat in localStorage. Geluid via WebAudio, met mute-knop. Geen shop, geen IAP.
+Sleep (of gebruik ← → / A D) om je leger door de poortjes te sturen: **+10, ×2** laten het groeien, **-5, ÷2** verkleinen het. Rode groepen vijanden trekken soldaten af. Aan het eind vecht je tegen de baas; win als er genoeg soldaten over zijn.
+
+- **50 levels** met een geleidelijk oplopende moeilijkheid (seed-gebaseerd, zie `army-grow/levels.js`). Later komen er meer rijen, ×3/÷3-poortjes, de "minste van twee kwaden", **bewegende poortjes** (de scheiding schuift heen en weer), **bewegende hindernissen** (gele/zwarte muur; raak je hem, dan verlies je 30%) en 4 soorten bazen (brute, toren, cycloop, slijm) in 7 werelden. Elk level is altijd te winnen: de baas heeft minder levens dan de beste route oplevert.
+- **Standen**: Makkelijk (snelheid 0,8×, zwakkere baas), Normaal (1×) en Moeilijk (1,4×, sterkere baas). De loopsnelheid gaat van ca. 5 (level 1) tot 8,5 (level 50) bij Normaal; Makkelijk 4–6,8, Moeilijk 7–11,9.
+- Voortgang en sterren worden **per stand** bewaard in localStorage (`freeapps.armygrow.v1`, versie 2). Oude opslag wordt automatisch naar Normaal gemigreerd. De velden `unlocked` en `stars` bovenaan in die sleutel bevatten het beste van alle standen; de hub toont daaruit "Level x/50 · ★ n" (instelling `progress.total` in `config.json`).
+- Sterren voor een (bijna) perfecte route, munten als score (gedeeld over alle standen). Geluid via WebAudio, met mute-knop. Geen shop, geen IAP.
 
 Testen met de autopilot: `army-grow/?bot=1`.
 
 ## Testen
 
-(Alleen lokaal, niet in de repo.) `node tools/test.mjs` (vereist Google Chrome) start een lokale server, test hub, config-fallbacks, offline cache en speelt levels met een bot; maakt screenshots op 390×844.
+(Alleen lokaal, niet in de repo.) `node tools/test.mjs` (vereist Google Chrome) start een lokale server, test hub, config-fallbacks, offline cache, opslag-migratie, snelheden en speelt levels op elke stand met een bot (o.a. level 50 Moeilijk); maakt screenshots op 390×844.
 
 ## Beperkingen
 

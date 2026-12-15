@@ -10,15 +10,41 @@
   var CAP = 150, ECAP = 40;
 
   /* ---------- save ---------- */
-  var save = { unlocked: 1, stars: {}, coins: 0, muted: false, level: 1 };
-  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in o) save[k] = o[k]; } } catch (e) {}
-  function persist() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} }
+  /* v2: voortgang per stand (makkelijk/normaal/moeilijk). Oude opslag (v1) wordt naar "normaal" gemigreerd.
+     De velden unlocked/stars bovenaan blijven staan (beste van alle standen) voor de FreeApps-hub. */
+  var MODES = LV.MODES, MODE_KEYS = ['easy', 'normal', 'hard'];
+  var save = { coins: 0, muted: false, mode: 'normal', modes: {} };
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var o = JSON.parse(raw);
+      save.coins = o.coins || 0; save.muted = !!o.muted;
+      if (MODE_KEYS.indexOf(o.mode) >= 0) save.mode = o.mode;
+      if (o.modes) { MODE_KEYS.forEach(function (m) { if (o.modes[m]) save.modes[m] = o.modes[m]; }); }
+      else {
+        var un = o.unlocked || 1, st0 = o.stars || {};
+        if (un >= 12 && st0[12]) un = 13;           // level 12 was the old last level
+        save.modes.normal = { unlocked: un, stars: st0, level: Math.min(o.level || 1, un) };
+      }
+    }
+  } catch (e) {}
+  MODE_KEYS.forEach(function (m) {
+    var s = save.modes[m] || (save.modes[m] = {});
+    s.unlocked = Math.max(1, Math.min(TOTAL, s.unlocked || 1)); s.stars = s.stars || {};
+    s.level = Math.min(Math.max(1, s.level || 1), s.unlocked);
+  });
+  function ms() { return save.modes[save.mode]; }
+  function persist() {
+    var u = 1, st = {};
+    MODE_KEYS.forEach(function (m) { var s = save.modes[m]; u = Math.max(u, s.unlocked); for (var l in s.stars) st[l] = Math.max(st[l] || 0, s.stars[l]); });
+    try { localStorage.setItem(KEY, JSON.stringify({ v: 2, coins: save.coins, muted: save.muted, mode: save.mode, modes: save.modes, unlocked: u, stars: st })); } catch (e) {}
+  }
 
   /* ---------- DOM ---------- */
   var $ = function (id) { return document.getElementById(id); };
   var cv = $('c'), ctx = cv.getContext('2d');
   var elMenu = $('menu'), elRes = $('result'), elLvl = $('lvl'), elCoins = $('coins'), elMute = $('mute'), elProg = $('prog').firstElementChild;
-  var elSel = $('levelSel'), elStart = $('start'), elHint = $('hint');
+  var elGrid = $('levels'), elModes = $('modes'), elModeInfo = $('modeInfo'), elLvlCount = $('lvlCount'), elStart = $('start'), elHint = $('hint');
 
   /* ---------- sizing ---------- */
   var W = 390, H = 844, DPR = 1, CX = 195, horizon = 250, K = 1, K2 = 1;
@@ -47,7 +73,9 @@
     { skyT: '#ff7e5f', skyB: '#ffd9a0', grassA: '#d8a14a', grassB: '#cc9440', roadA: '#6a5a66', roadB: '#615160', hill: '#e0a96b', sun: '#fff0c0', deco: 'cactus', boss: '#c0392b' },
     { skyT: '#1b2a6b', skyB: '#6f7fe0', grassA: '#2f6f6a', grassB: '#2a6560', roadA: '#454a6e', roadB: '#3e4366', hill: '#3b5f9c', sun: '#e8eaff', deco: 'tree', boss: '#16a085' },
     { skyT: '#7fb8ff', skyB: '#eaf6ff', grassA: '#f2f8ff', grassB: '#e1eef9', roadA: '#7b8aa0', roadB: '#718096', hill: '#cfe3f5', sun: '#ffffff', deco: 'pine', boss: '#2e86c1' },
-    { skyT: '#a259e6', skyB: '#ffb3e0', grassA: '#5fc7a0', grassB: '#55b894', roadA: '#6a5a9a', roadB: '#615290', hill: '#9be0c0', sun: '#fff7b0', deco: 'tree', boss: '#d35400' }
+    { skyT: '#a259e6', skyB: '#ffb3e0', grassA: '#5fc7a0', grassB: '#55b894', roadA: '#6a5a9a', roadB: '#615290', hill: '#9be0c0', sun: '#fff7b0', deco: 'tree', boss: '#d35400' },
+    { skyT: '#3b0f1f', skyB: '#ff8a4a', grassA: '#4a2a2a', grassB: '#42241f', roadA: '#2e2a36', roadB: '#28242f', hill: '#7a2f2a', sun: '#ffd27a', deco: 'cactus', boss: '#27ae60' },
+    { skyT: '#2ec5ff', skyB: '#d9fbff', grassA: '#f3d99a', grassB: '#ebce88', roadA: '#6f8fa8', roadB: '#65869f', hill: '#8fe0d0', sun: '#fff6a8', deco: 'pine', boss: '#e84393' }
   ];
 
   /* ---------- audio ---------- */
@@ -97,7 +125,7 @@
   };
 
   /* ---------- game state ---------- */
-  var level = Math.min(Math.max(1, save.level || 1), Math.min(TOTAL, save.unlocked));
+  var level = ms().level;
   var data = null;           // current level data
   var state = 'menu';        // menu | play | fight | win | lose
   var cz = 0, cxw = 0, targetX = 0, N = 10, dispN = 10, pop = 0;
@@ -107,12 +135,13 @@
   var keyDir = 0, botMode = /[?&]bot=1/.test(location.search);
   var time = 0;
 
-  function setLevel(n) { level = Math.max(1, Math.min(TOTAL, n)); save.level = level; persist(); }
+  function setLevel(n) { level = Math.max(1, Math.min(TOTAL, n)); ms().level = level; persist(); }
+  function setMode(m) { save.mode = m; persist(); level = ms().level; }
 
   function loadLevel(n) {
     setLevel(n);
-    data = LV.gen(level);
-    rows = data.rows.map(function (r) { return { z: r.z, done: false, cells: r.cells.map(function (c) { return Object.assign({ dead: false }, c); }) }; });
+    data = LV.gen(level, save.mode);
+    rows = data.rows.map(function (r) { return { z: r.z, kind: r.kind, move: r.move, done: false, cells: r.cells.map(function (c) { return Object.assign({ dead: false }, c); }) }; });
     coinsArr = data.coins.map(function (c) { return { z: c.z, x: c.x, got: false }; });
     cz = 0; cxw = 0; targetX = 0; N = data.start; dispN = N; runCoins = 0; tState = 0; tFight = 0; bossFade = 0;
     particles.length = 0; floats.length = 0; shake = 0; flash = 0;
@@ -121,36 +150,57 @@
   }
 
   function updateHud() {
-    elLvl.textContent = 'Level ' + level;
+    elLvl.textContent = 'Level ' + level + ' · ' + MODES[save.mode].name;
     elCoins.textContent = '🪙 ' + (save.coins + runCoins);
     elMute.textContent = save.muted ? '🔇' : '🔊';
     elMute.setAttribute('aria-pressed', save.muted ? 'true' : 'false');
   }
 
   /* ---------- screens ---------- */
-  function fillSelect() {
-    elSel.innerHTML = '';
-    for (var i = 1; i <= TOTAL; i++) {
-      var o = document.createElement('option'), s = save.stars[i] || 0;
-      o.value = i; o.disabled = i > save.unlocked;
-      o.textContent = 'Level ' + i + (i > save.unlocked ? ' 🔒' : (s ? '  ' + '★'.repeat(s) : ''));
-      elSel.appendChild(o);
-    }
-    elSel.value = level;
+  var MODE_INFO = { easy: 'Rustig tempo (0,8×), ruime marge tegen de baas', normal: 'Normaal tempo (1×)', hard: 'Snel! (1,4×) en een sterkere baas' };
+  function buildModes() {
+    elModes.innerHTML = '';
+    MODE_KEYS.forEach(function (m) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = MODES[m].name; b.dataset.mode = m;
+      b.className = 'm-' + m + (m === save.mode ? ' on' : ''); b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', m === save.mode ? 'true' : 'false');
+      b.addEventListener('click', function () { if (m === save.mode) return; ensureAudio(); SFX.tap(); setMode(m); loadLevel(level); buildModes(); buildGrid(true); });
+      elModes.appendChild(b);
+    });
+    elModeInfo.textContent = MODE_INFO[save.mode];
   }
+  function buildGrid(scroll) {
+    var m = ms(), done = 0;
+    elGrid.innerHTML = '';
+    for (var i = 1; i <= TOTAL; i++) {
+      var b = document.createElement('button'), s = m.stars[i] || 0, locked = i > m.unlocked;
+      if (s) done++;
+      b.type = 'button'; b.className = 'lv' + (i === level ? ' on' : '') + (locked ? ' lock' : '') + (s ? ' done' : '');
+      b.dataset.level = i; b.disabled = locked; b.setAttribute('role', 'option'); b.setAttribute('aria-label', 'Level ' + i + (locked ? ' vergrendeld' : ''));
+      b.innerHTML = '<b>' + (locked ? '🔒' : i) + '</b><i>' + (locked ? '' : (s ? '★'.repeat(s) : '·')) + '</i>';
+      elGrid.appendChild(b);
+    }
+    elLvlCount.textContent = done + '/' + TOTAL + ' gehaald';
+    if (scroll) { var on = elGrid.querySelector('.on'); if (on) elGrid.scrollTop = Math.max(0, on.offsetTop - elGrid.offsetTop - 40); }
+  }
+  elGrid.addEventListener('click', function (e) {
+    var b = e.target.closest('button.lv'); if (!b || b.disabled) return;
+    ensureAudio(); SFX.tap(); setLevel(parseInt(b.dataset.level, 10)); loadLevel(level);
+    var on = elGrid.querySelector('.on'); if (on) on.classList.remove('on'); b.classList.add('on');
+    elHint.textContent = hintText();
+  });
+  function hintText() { return level === 1 && save.mode !== 'hard' ? 'Sleep naar links of rechts om te sturen. Kies de beste poortjes!' : 'Kies de beste poortjes en versla de baas.'; }
   function showMenu() {
-    state = 'menu'; loadLevel(level); fillSelect();
+    state = 'menu'; level = ms().level; loadLevel(level); buildModes(); buildGrid(true);
     elRes.classList.add('hidden'); elMenu.classList.remove('hidden');
-    elHint.textContent = level === 1 ? 'Sleep naar links of rechts om te sturen. Kies de beste poortjes!' : 'Kies de beste poortjes en versla de baas.';
+    elHint.textContent = hintText();
   }
   function startGame() {
     ensureAudio(); SFX.tap();
-    loadLevel(parseInt(elSel.value, 10) || level);
+    loadLevel(level);
     elMenu.classList.add('hidden'); elRes.classList.add('hidden');
     state = 'play';
   }
   elStart.addEventListener('click', startGame);
-  elSel.addEventListener('change', function () { setLevel(parseInt(elSel.value, 10)); loadLevel(level); elHint.textContent = 'Kies de beste poortjes en versla de baas.'; });
   elMute.addEventListener('click', function () { ensureAudio(); save.muted = !save.muted; persist(); updateHud(); if (!save.muted) SFX.tap(); });
   $('btnNext').addEventListener('click', function () { ensureAudio(); SFX.tap(); if (level >= TOTAL) { setLevel(1); showMenu(); } else { setLevel(level + 1); restartLevel(); } });
   $('btnAgain').addEventListener('click', function () { ensureAudio(); SFX.tap(); restartLevel(); });
@@ -168,17 +218,18 @@
       var ratio = perfectN > 0 ? N0 / perfectN : 0;
       stars = ratio >= 0.95 ? 3 : ratio >= 0.6 ? 2 : 1;
       save.coins += runCoins; runCoins = 0;
-      save.stars[level] = Math.max(save.stars[level] || 0, stars);
-      save.unlocked = Math.max(save.unlocked, Math.min(TOTAL, level + 1));
+      var m = ms();
+      m.stars[level] = Math.max(m.stars[level] || 0, stars);
+      m.unlocked = Math.max(m.unlocked, Math.min(TOTAL, level + 1));
       persist(); updateHud();
       var left = Math.max(0, Math.round(N));
       t.textContent = level >= TOTAL ? 'Alle levels gehaald!' : 'Level gehaald!';
-      sub.textContent = left + ' soldaten over' + (stars === 3 ? ' – perfect!' : '');
+      sub.textContent = left + ' soldaten over' + (stars === 3 ? ' – perfect!' : '') + ' · ' + MODES[save.mode].name;
       nb.textContent = level >= TOTAL ? 'Opnieuw beginnen' : 'Volgende level';
       nb.classList.remove('hidden');
     } else {
       t.textContent = 'Game over';
-      sub.textContent = 'Je leger is verslagen. Probeer het nog eens!';
+      sub.textContent = 'Je leger is verslagen. Probeer het nog eens! · ' + MODES[save.mode].name;
       nb.classList.add('hidden');
     }
     st.innerHTML = '';
@@ -237,10 +288,20 @@
   function setN(v, popIt) { N = Math.max(0, Math.round(v)); if (popIt) pop = 1; }
   function crowdR() { return unitSpacing(Math.min(N, CAP)) * Math.sqrt(Math.min(N, CAP)); }
 
+  /* position of a moving divider / barrier. Depends only on how far the crowd has run, so it is deterministic. */
+  function swing(r) { return r.move ? r.move.amp * Math.sin(r.move.ph + cz * r.move.freq) : 0; }
   function resolveRow(r) {
     r.done = true;
-    var cell = r.cells[cxw < 0 ? 0 : 1];
     var p = crowdPos();
+    if (r.kind === 'barrier') {
+      if (Math.abs(cxw - swing(r)) < 0.5) {
+        var loss = N > 1 ? Math.min(N - 1, Math.max(2, Math.ceil(N * 0.3))) : 0;
+        SFX.hit(); shake = 0.4; flash = 0.15; burst(p.x, p.y - 30, 22, ['#ffd23f', '#222', '#ff6b6b'], 200, 4, 40);
+        floatText(p.x, p.y - 80, loss ? '-' + loss : 'Au!', '#ffd23f'); setN(N - loss, true);
+      }
+      return;
+    }
+    var cell = r.cells[cxw < swing(r) ? 0 : 1];
     if (cell.t === 'gate') {
       var nn = LV.applyGate(N, cell), good = nn > N || (nn === N);
       var label = (cell.op === '/' ? '÷' : cell.op === 'x' ? '×' : cell.op) + cell.v;
@@ -249,7 +310,6 @@
       setN(nn, true);
       if (N <= 0) lose();
     } else if (cell.t === 'enemy') {
-      var ep = toScreen((cxw < 0 ? -0.5 : 0.5), r.z, cz);
       SFX.hit(); shake = 0.4; flash = 0.25;
       burst(p.x, p.y - 30, 26, ['#ff5252', '#ffd166', '#ffffff'], 220, 4, 40);
       floatText(p.x, p.y - 80, '-' + cell.n, '#ff6b6b');
@@ -339,8 +399,9 @@
   function botSteer() {
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i]; if (r.done) continue;
+      if (r.kind === 'barrier') { var bc = r.move.amp * Math.sin(r.move.ph + r.z * r.move.freq); targetX = bc >= 0 ? -0.75 : 0.75; return; }
       var a = LV.cellResult(N, r.cells[0]), b = LV.cellResult(N, r.cells[1]);
-      targetX = a >= b ? -0.5 : 0.5; return;
+      targetX = a >= b ? -0.75 : 0.75; return;
     }
     targetX = 0;
   }
@@ -442,6 +503,20 @@
     ctx.globalAlpha = 1;
   }
 
+  function drawBarrier(r, cam) {
+    var d = r.z - cam + PD; if (d < PD - 0.2) return;
+    var s = K2 / d, y = horizon + K / d, c = swing(r), xl = CX + (c - 0.42) * s, xr = CX + (c + 0.42) * s, h = 0.5 * s;
+    ctx.globalAlpha = Math.max(0.35, 1 - Math.max(0, d - 22) / 24);
+    ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(xl, y - 0.03 * s, xr - xl, 0.07 * s);
+    ctx.fillStyle = '#2b2f3a'; ctx.fillRect(xl, y - h, xr - xl, h);
+    ctx.save(); ctx.beginPath(); ctx.rect(xl, y - h, xr - xl, h); ctx.clip();
+    ctx.fillStyle = '#ffd23f'; var sw = 0.22 * s;
+    for (var x = xl - h; x < xr + h; x += sw * 2) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + sw, y); ctx.lineTo(x + sw + h * 0.6, y - h); ctx.lineTo(x + h * 0.6, y - h); ctx.fill(); }
+    ctx.restore();
+    ctx.fillStyle = '#c8283a'; ctx.fillRect(xl - 0.05 * s, y - h - 0.12 * s, 0.1 * s, h + 0.12 * s); ctx.fillRect(xr - 0.05 * s, y - h - 0.12 * s, 0.1 * s, h + 0.12 * s);
+    ctx.globalAlpha = 1;
+  }
+
   function drawCoin(c, cam, t) {
     var d = c.z - cam + PD; if (d < 0.5) return;
     var s = K2 / d, x = CX + c.x * s, y = horizon + K / d - 0.16 * s, r = 0.07 * s, w = Math.max(0.2, Math.abs(Math.cos(t * 4 + c.z))) * r;
@@ -477,8 +552,18 @@
     var wob = state === 'fight' ? Math.sin(time * 30) * 0.03 * s : 0;
     ctx.save(); ctx.globalAlpha = fade; ctx.translate(x + wob, y); ctx.scale(scl, scl);
     ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(0, 0, 1.5 * s, 0.35 * s, 0, 0, 6.2832); ctx.fill();
-    var col = th.boss, dark = 'rgba(0,0,0,0.22)';
-    if (data.bossType === 'brute') {
+    var col = th.boss, dark = 'rgba(0,0,0,0.22)', bt = data.bossType;
+    if (bt === 'slime') {
+      ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(0, -1.5 * s * (1 + Math.sin(time * 4) * 0.03), 1.8 * s, 1.5 * s, 0, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.beginPath(); ctx.ellipse(-0.7 * s, -2.4 * s, 0.5 * s, 0.3 * s, -0.5, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = dark; ctx.beginPath(); ctx.ellipse(0, -0.5 * s, 1.7 * s, 0.45 * s, 0, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-0.55 * s, -1.9 * s, 0.34 * s, 0, 6.2832); ctx.arc(0.55 * s, -1.9 * s, 0.34 * s, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(-0.5 * s, -1.85 * s, 0.15 * s, 0, 6.2832); ctx.arc(0.5 * s, -1.85 * s, 0.15 * s, 0, 6.2832); ctx.fill();
+      ctx.strokeStyle = '#111'; ctx.lineWidth = Math.max(2, 0.09 * s); ctx.beginPath(); ctx.moveTo(-0.95 * s, -2.4 * s); ctx.lineTo(-0.25 * s, -2.15 * s); ctx.moveTo(0.95 * s, -2.4 * s); ctx.lineTo(0.25 * s, -2.15 * s); ctx.stroke();
+      ctx.fillStyle = '#2b0f14'; rrect(-0.6 * s, -1.25 * s, 1.2 * s, 0.4 * s, 0.2 * s); ctx.fill();
+      ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.moveTo(-0.5 * s, -2.95 * s); ctx.lineTo(-0.5 * s, -3.4 * s); ctx.lineTo(-0.25 * s, -3.1 * s); ctx.lineTo(0, -3.5 * s); ctx.lineTo(0.25 * s, -3.1 * s); ctx.lineTo(0.5 * s, -3.4 * s); ctx.lineTo(0.5 * s, -2.95 * s); ctx.fill();
+    } else if (bt === 'brute' || bt === 'cyclops') {
+      var cy = bt === 'cyclops';
       ctx.fillStyle = '#2b2b3a'; ctx.fillRect(-0.75 * s, -0.9 * s, 0.6 * s, 0.9 * s); ctx.fillRect(0.15 * s, -0.9 * s, 0.6 * s, 0.9 * s);
       ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(0, -2.0 * s, 1.2 * s, 1.25 * s, 0, 0, 6.2832); ctx.fill();
       ctx.fillStyle = dark; ctx.beginPath(); ctx.ellipse(0, -1.7 * s, 0.8 * s, 0.8 * s, 0, 0, 6.2832); ctx.fill();
@@ -486,11 +571,15 @@
       ctx.beginPath(); ctx.arc(-1.45 * s, -2.2 * s + Math.sin(time * 6) * 0.08 * s, 0.5 * s, 0, 6.2832); ctx.fill();
       ctx.beginPath(); ctx.arc(1.45 * s, -2.2 * s - Math.sin(time * 6) * 0.08 * s, 0.5 * s, 0, 6.2832); ctx.fill();
       ctx.beginPath(); ctx.arc(0, -3.5 * s, 0.7 * s, 0, 6.2832); ctx.fill();
-      ctx.fillStyle = '#f4f1e6'; ctx.beginPath(); ctx.moveTo(-0.6 * s, -3.9 * s); ctx.lineTo(-0.95 * s, -4.6 * s); ctx.lineTo(-0.25 * s, -4.1 * s); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(0.6 * s, -3.9 * s); ctx.lineTo(0.95 * s, -4.6 * s); ctx.lineTo(0.25 * s, -4.1 * s); ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-0.27 * s, -3.55 * s, 0.17 * s, 0, 6.2832); ctx.arc(0.27 * s, -3.55 * s, 0.17 * s, 0, 6.2832); ctx.fill();
-      ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(-0.25 * s, -3.52 * s, 0.08 * s, 0, 6.2832); ctx.arc(0.25 * s, -3.52 * s, 0.08 * s, 0, 6.2832); ctx.fill();
-      ctx.strokeStyle = '#111'; ctx.lineWidth = Math.max(2, 0.08 * s); ctx.beginPath(); ctx.moveTo(-0.5 * s, -3.85 * s); ctx.lineTo(-0.1 * s, -3.68 * s); ctx.moveTo(0.5 * s, -3.85 * s); ctx.lineTo(0.1 * s, -3.68 * s); ctx.stroke();
+      if (!cy) { ctx.fillStyle = '#f4f1e6'; ctx.beginPath(); ctx.moveTo(-0.6 * s, -3.9 * s); ctx.lineTo(-0.95 * s, -4.6 * s); ctx.lineTo(-0.25 * s, -4.1 * s); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(0.6 * s, -3.9 * s); ctx.lineTo(0.95 * s, -4.6 * s); ctx.lineTo(0.25 * s, -4.1 * s); ctx.fill(); }
+      ctx.fillStyle = '#fff'; ctx.beginPath();
+      if (cy) { ctx.arc(0, -3.55 * s, 0.3 * s, 0, 6.2832); } else { ctx.arc(-0.27 * s, -3.55 * s, 0.17 * s, 0, 6.2832); ctx.arc(0.27 * s, -3.55 * s, 0.17 * s, 0, 6.2832); }
+      ctx.fill();
+      ctx.fillStyle = cy ? '#c0392b' : '#111'; ctx.beginPath();
+      if (cy) { ctx.arc(0, -3.52 * s, 0.14 * s, 0, 6.2832); } else { ctx.arc(-0.25 * s, -3.52 * s, 0.08 * s, 0, 6.2832); ctx.arc(0.25 * s, -3.52 * s, 0.08 * s, 0, 6.2832); }
+      ctx.fill();
+      ctx.strokeStyle = '#111'; ctx.lineWidth = Math.max(2, 0.08 * s); ctx.beginPath(); if (cy) { ctx.moveTo(-0.5 * s, -3.95 * s); ctx.lineTo(0.5 * s, -3.95 * s); } else { ctx.moveTo(-0.5 * s, -3.85 * s); ctx.lineTo(-0.1 * s, -3.68 * s); ctx.moveTo(0.5 * s, -3.85 * s); ctx.lineTo(0.1 * s, -3.68 * s); } ctx.stroke();
       ctx.fillStyle = '#2b0f14'; rrect(-0.32 * s, -3.3 * s, 0.64 * s, 0.22 * s, 0.1 * s); ctx.fill();
       ctx.fillStyle = '#fff'; ctx.fillRect(-0.22 * s, -3.3 * s, 0.1 * s, 0.09 * s); ctx.fillRect(0.12 * s, -3.3 * s, 0.1 * s, 0.09 * s);
     } else {
@@ -507,7 +596,7 @@
       ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(0.03 * s, -5.3 * s); ctx.lineTo(0.8 * s + Math.sin(time * 5) * 0.08 * s, -5.0 * s); ctx.lineTo(0.03 * s, -4.7 * s); ctx.fill();
     }
     ctx.restore();
-    var topY = y - (data.bossType === 'brute' ? 4.9 : 5.5) * s * scl;
+    var topY = y - (bt === 'tower' ? 5.5 : bt === 'slime' ? 3.7 : 4.9) * s * scl;
     if (hp > 0) pill(x, topY - 4, fmt(hp), '#c0392b', Math.max(16, Math.min(34, s * 0.55)), 1 + (state === 'fight' ? Math.sin(time * 25) * 0.04 : 0));
     ctx.globalAlpha = 1;
   }
@@ -588,7 +677,8 @@
       for (i = 0; i < rows.length; i++) {
         var r = rows[i];
         if (r.z - cam + PD > DFAR || r.z - cam + PD < PD - 0.15) continue;
-        for (var ci2 = 0; ci2 < 2; ci2++) { var cell = r.cells[ci2]; if (cell.t === 'empty' || cell.dead) continue; items.push({ d: r.z - cam + PD, t: cell.t === 'gate' ? 1 : 2, cell: cell, side: ci2, z: r.z }); }
+        for (var ci2 = 0; ci2 < 2; ci2++) { var cell = r.cells[ci2]; if (cell.t === 'empty' || cell.dead) continue; items.push({ d: r.z - cam + PD, t: cell.t === 'gate' ? 1 : 2, cell: cell, side: ci2, z: r.z, row: r }); }
+        if (r.kind === 'barrier') items.push({ d: r.z - cam + PD, t: 6, row: r });
       }
       for (i = 0; i < coinsArr.length; i++) { var c = coinsArr[i]; if (!c.got && c.z - cam + PD < DFAR) items.push({ d: c.z - cam + PD, t: 3, c: c }); }
       items.push({ d: data.zEnd + 6.2 - cam + PD, t: 4, z: data.zEnd + 6.2 });
@@ -601,7 +691,8 @@
       var it = items[i];
       if (it.d > DFAR) continue;
       if (it.t === 0) drawDecor(th.deco, it.x, it.z, cam);
-      else if (it.t === 1) { it.side === 0 ? drawGate(it.cell, -1, -0.01, it.z, cam, time) : drawGate(it.cell, 0.01, 1, it.z, cam, time); }
+      else if (it.t === 1) { var bd = swing(it.row); it.side === 0 ? drawGate(it.cell, -1, bd - 0.01, it.z, cam, time) : drawGate(it.cell, bd + 0.01, 1, it.z, cam, time); }
+      else if (it.t === 6) drawBarrier(it.row, cam);
       else if (it.t === 2) drawEnemyCell(it.cell, it.side === 0 ? -0.5 : 0.5, it.z, cam);
       else if (it.t === 3) drawCoin(it.c, cam, time);
       else if (it.t === 4) drawBoss(it.z, cam, th);
@@ -646,7 +737,7 @@
   }
 
   // debug / test hook (read-only info)
-  window.ArmyGrow = { get state() { return state; }, get n() { return N; }, get level() { return level; }, get boss() { return B0; }, start: startGame, get save() { return save; } };
+  window.ArmyGrow = { get mode() { return save.mode; }, get speed() { return data && data.speed; }, get state() { return state; }, get n() { return N; }, get level() { return level; }, get boss() { return B0; }, start: startGame, get save() { return save; } };
 
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', function () { navigator.serviceWorker.register('../sw.js').catch(function () {}); });

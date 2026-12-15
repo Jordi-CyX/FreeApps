@@ -22,18 +22,19 @@
       "id": "army-grow",
       "enabled": true,
       "name": "Army Grow",
-      "description": "Kies de beste poortjes, laat je leger groeien en versla de baas.",
+      "description": "Kies de beste poortjes, laat je leger groeien en versla de baas. Makkelijk, Normaal of Moeilijk.",
       "icon": "assets/icons/army-grow.png",
       "path": "army-grow/",
       "tags": [
         "Runner",
-        "12 levels"
+        "50 levels",
+        "3 standen"
       ],
       "progress": {
         "storageKey": "freeapps.armygrow.v1",
         "unlockedField": "unlocked",
         "starsField": "stars",
-        "total": 12,
+        "total": 50,
         "label": "Level"
       }
     }

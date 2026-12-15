@@ -29,11 +29,10 @@
 <section id="menu" class="overlay">
   <div class="card">
     <h1>Army Grow</h1>
-    <p class="tag">Laat je leger groeien!</p>
-    <label class="sel">
-      <span>Kies level</span>
-      <select id="levelSel" aria-label="Kies level"></select>
-    </label>
+        <div id="modes" class="seg" role="radiogroup" aria-label="Moeilijkheid"></div>
+    <p id="modeInfo" class="modeinfo"></p>
+    <div class="lvhead"><span>Kies level</span><span id="lvlCount"></span></div>
+    <div id="levels" class="lvgrid" role="listbox" aria-label="Kies level"></div>
     <button id="start" class="big">Tik om te starten</button>
     <p id="hint" class="hint"></p>
   </div>
