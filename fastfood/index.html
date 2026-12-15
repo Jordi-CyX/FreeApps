@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>FastFood – FreeApps</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="FastFood: bouw je eigen fastfoodimperium. Upgrade, verdien en groei! Geen advertenties, geen paywalls.">
+<meta name="theme-color" content="#c73a24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FastFood">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="../assets/icons/fastfood.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="FastFood restaurant"></canvas>
+
+<header id="hud">
+  <a id="home" class="ico" href="../" aria-label="Terug naar FreeApps">&#8962;</a>
+  <button id="restChip" class="chip rest" aria-label="Restaurant en doelen"><span id="restIcon">🍔</span><span class="rt"><b id="restName">Snackbar</b><small id="restCity">Amsterdam</small></span></button>
+  <div class="chip money"><span class="coin">🪙</span><span class="rt"><b id="coins">0</b><small id="rate">0/s</small></span></div>
+  <button id="mute" class="ico" aria-label="Geluid aan of uit">🔊</button>
+  <button id="settingsBtn" class="ico" aria-label="Instellingen">⚙️</button>
+</header>
+<button id="goalbar" aria-label="Doelen bekijken">
+  <span id="goalText">🏆 Doelen 0/18</span><span id="goalNext"></span>
+  <i class="bar"><i id="goalFill"></i></i>
+</button>
+
+<nav id="bar">
+  <button id="btnStaff" class="nb"><span class="ni">👨‍🍳</span><span>Personeel</span><em id="staffDot" class="dot hidden"></em></button>
+  <button id="btnBoost" class="nb boost"><span class="ni">⚡</span><span id="boostLbl">Gratis boost</span><em id="boostDot" class="dot hidden"></em></button>
+  <button id="btnGoals" class="nb"><span class="ni">🏆</span><span id="goalsLbl">Doelen</span><em id="goalsDot" class="dot hidden"></em></button>
+</nav>
+
+<div id="shade" class="hidden"></div>
+<section id="sheet" class="hidden" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <button id="sheetClose" class="x" aria-label="Sluiten">✕</button>
+  <div id="sheetBody"></div>
+</section>
+
+<section id="modal" class="hidden" role="dialog" aria-modal="true"><div class="mcard" id="modalBody"></div></section>
+<div id="toast" class="hidden"></div>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;background:#c73a24">FastFood heeft JavaScript nodig.</p></noscript>
+<script src="data.js"></script>
+<script src="sim.js"></script>
+<script src="render.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

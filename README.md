@@ -2,11 +2,12 @@
 
 **Live:** https://jordi-cyx.github.io/FreeApps/  
 **Army Grow:** https://jordi-cyx.github.io/FreeApps/army-grow/  
+**FastFood:** https://jordi-cyx.github.io/FreeApps/fastfood/  
 **Repo:** https://github.com/Jordi-CyX/FreeApps
 
 Gratis mini-games **zonder advertenties, zonder paywalls en zonder tracking**. Alles is pure HTML/JS/Canvas, zonder externe libraries. Werkt offline (PWA) en is bedoeld voor GitHub Pages en iPhone Safari ("Zet op beginscherm").
 
-Games nu: **Army Grow** – poortjes-runner (50 levels, 3 standen).
+Games nu: **Army Grow** – poortjes-runner; **FastFood** – idle-restaurantgame (zoals Eatventure). Army Grow: (50 levels, 3 standen).
 
 ## Mapstructuur
 
@@ -90,6 +91,13 @@ Sleep (of gebruik ← → / A D) om je leger door de poortjes te sturen: **+10, 
 - Sterren voor een (bijna) perfecte route, munten als score (gedeeld over alle standen). Geluid via WebAudio, met mute-knop. Geen shop, geen IAP.
 
 Testen met de autopilot: `army-grow/?bot=1`.
+
+## FastFood – spelen
+
+Klanten komen binnen, gaan zitten en bestellen; koks koken aan de stations, obers brengen het eten en de klant betaalt munten. **Tik op een station** om te upgraden (×1, ×10 of Max). Bij level 10/25/50/75/100 verdubbelt de winst en kookt het station sneller; level 25 en 75 geven een extra kookplek. Huur koks en obers in, zet tafels bij en maak je personeel sneller. Haal alle **doelen** om naar het volgende restaurant te verhuizen (Snackbar → Pizzeria → Sushibar → Tacotruck → Diner → Bakkerij, daarna een nieuwe wereldtour). Verhuizen geeft **sterren**: elke ster is voor altijd +10% winst. Offline verdien je door (max 3 uur, gratis ×2). Boosts (2× winst, Turbo) zijn gratis met een korte afkoeltijd: geen reclame, geen winkel.
+
+Bestanden: `fastfood/` (`data.js` = restaurants/prijzen/doelen, `sim.js` = spellogica, `render.js` = tekenen, `ui.js` = interface), icoon `assets/icons/fastfood.png` (placeholder, maken met `tools/make-fastfood-icon.py`; vervang gerust door een Canva-ontwerp van 512×512) en `fastfood/icon-180.png`. Opslag: localStorage `freeapps.fastfood.v1`.
+Debug: `fastfood/?bot=1&fast=20` (autopilot, 20× sneller). Balans zonder browser: `node tools/fastfood-balance.mjs 3`. Test: `node tools/test-fastfood.mjs`.
 
 ## Testen
 

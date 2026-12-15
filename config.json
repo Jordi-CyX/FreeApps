@@ -37,6 +37,25 @@
         "total": 50,
         "label": "Level"
       }
+    },
+    {
+      "id": "fastfood",
+      "enabled": true,
+      "name": "FastFood",
+      "description": "Bouw je eigen fastfoodimperium. Upgrade, verdien en groei!",
+      "icon": "assets/icons/fastfood.png",
+      "path": "fastfood/",
+      "tags": [
+        "Idle",
+        "Restaurant"
+      ],
+      "progress": {
+        "storageKey": "freeapps.fastfood.v1",
+        "unlockedField": "restaurant",
+        "starsField": "hatsByRest",
+        "total": 6,
+        "label": "Restaurant"
+      }
     }
   ]
 }

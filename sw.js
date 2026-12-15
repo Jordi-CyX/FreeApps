@@ -1,11 +1,13 @@
 /* FreeApps service worker – offline spelen. Verhoog CACHE bij elke release zodat oude bestanden vervangen worden. */
-const CACHE = 'freeapps-v4';
+const CACHE = 'freeapps-v5';
 const ASSETS = [
   './', 'index.html', 'hub.css', 'hub.js', 'config.json', 'manifest.webmanifest',
   'assets/background.png', 'assets/banner.png',
-  'assets/icons/app-192.png', 'assets/icons/app-512.png', 'assets/icons/app-maskable-512.png', 'assets/icons/apple-touch-icon.png', 'assets/icons/army-grow.png',
+  'assets/icons/app-192.png', 'assets/icons/app-512.png', 'assets/icons/app-maskable-512.png', 'assets/icons/apple-touch-icon.png', 'assets/icons/army-grow.png', 'assets/icons/fastfood.png',
   // Army Grow
-  'army-grow/', 'army-grow/index.html', 'army-grow/style.css', 'army-grow/game.js', 'army-grow/levels.js'
+  'army-grow/', 'army-grow/index.html', 'army-grow/style.css', 'army-grow/game.js', 'army-grow/levels.js',
+  // FastFood
+  'fastfood/', 'fastfood/index.html', 'fastfood/style.css', 'fastfood/data.js', 'fastfood/sim.js', 'fastfood/render.js', 'fastfood/ui.js', 'fastfood/icon-180.png'
   // Nieuwe game? Voeg hier zijn bestanden toe (zie README.md).
 ];
 
