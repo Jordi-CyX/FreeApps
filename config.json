@@ -1,0 +1,41 @@
+{
+  "title": "FreeApps",
+  "subtitle": "Gratis games. Geen advertenties. Geen paywalls.",
+  "sectionTitle": "Kies een game",
+  "footer": "FreeApps – geen advertenties, geen paywalls",
+  "colors": {
+    "background": "#14173a",
+    "backgroundGlow": "#3b2f9e",
+    "accent": "#ffb703",
+    "card": "rgba(255,255,255,0.08)",
+    "text": "#ffffff"
+  },
+  "backgroundImage": "assets/background.png",
+  "banner": "assets/banner.png",
+  "soonCard": {
+    "enabled": true,
+    "title": "Binnenkort meer games",
+    "text": "We werken aan nieuwe games. Altijd gratis."
+  },
+  "games": [
+    {
+      "id": "army-grow",
+      "enabled": true,
+      "name": "Army Grow",
+      "description": "Kies de beste poortjes, laat je leger groeien en versla de baas.",
+      "icon": "assets/icons/army-grow.png",
+      "path": "army-grow/",
+      "tags": [
+        "Runner",
+        "12 levels"
+      ],
+      "progress": {
+        "storageKey": "freeapps.armygrow.v1",
+        "unlockedField": "unlocked",
+        "starsField": "stars",
+        "total": 12,
+        "label": "Level"
+      }
+    }
+  ]
+}

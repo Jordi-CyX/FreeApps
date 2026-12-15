@@ -1,48 +1,97 @@
 # FreeApps
 
-**FreeApps** is het project van Jordi van den Bos om simpele spelletjes te maken zoals in advertenties van mobiele games (playable ads), maar dan **zonder advertenties en zonder betaalmuren**. Alle games zijn gewone webgames (HTML/JS/CSS) die direct in de browser werken, ook op de iPhone via Safari. Via *"Zet op beginscherm"* kun je FreeApps als app op je beginscherm zetten.
+**Live:** https://jordi-cyx.github.io/FreeApps/  
+**Army Grow:** https://jordi-cyx.github.io/FreeApps/army-grow/  
+**Repo:** https://github.com/Jordi-CyX/FreeApps
 
-🎮 **Live:** https://jordi-cyx.github.io/freeapps/
+Gratis mini-games **zonder advertenties, zonder paywalls en zonder tracking**. Alles is pure HTML/JS/Canvas, zonder externe libraries. Werkt offline (PWA) en is bedoeld voor GitHub Pages en iPhone Safari ("Zet op beginscherm").
 
-## Structuur
+Games nu: **Army Grow** – poortjes-runner (12 levels).
 
-Alle games staan samen in deze ene repository:
+## Mapstructuur
 
 ```
-freeapps/
-├── index.html              # FreeApps-startpagina met een overzicht van alle games
-├── games.json              # Lijst van games die op de startpagina getoond worden
-├── manifest.webmanifest    # Web-app-manifest van FreeApps (beginscherm / standalone)
-├── icons/                  # Iconen van FreeApps (apple-touch-icon 180, 192, 512)
-├── .nojekyll               # GitHub Pages: bestanden ongewijzigd serveren
-└── <slug>/                 # Eén map per game
-    ├── index.html          # De game zelf
-    ├── manifest.webmanifest
-    └── icon(en)            # Icoon van de game
+index.html, hub.js, hub.css   De hub (game-kiezer)
+config.json                   ALLES wat je zonder code kunt aanpassen
+manifest.webmanifest          PWA-manifest (naam FreeApps)
+sw.js                         Service worker (offline)
+assets/
+  background.png              Achtergrondafbeelding hub (optioneel)
+  banner.png                  Banner/logo bovenaan de hub (optioneel)
+  icons/
+    app-192.png  app-512.png  App-icoon (PWA)
+    app-maskable-512.png      Maskable icoon (Android)
+    apple-touch-icon.png      180x180, iPhone beginscherm
+    army-grow.png             Icoon van de game-kaart (512x512)
+army-grow/                    De game (index.html, game.js, levels.js, style.css)
+(tools/ en assets/raw/ staan alleen lokaal en zitten niet in deze repo, zie .gitignore)
 ```
 
-### games.json
+## Uiterlijk aanpassen zonder code (config.json)
 
-De startpagina bouwt het overzicht op uit `games.json`. Elk item ziet er zo uit:
+Open `config.json` en pas aan:
 
-```json
-{
-  "slug": "voorbeeld-game",
-  "naam": "Voorbeeld Game",
-  "beschrijving": "Korte beschrijving van de game.",
-  "icoon": "voorbeeld-game/icon-192.png",
-  "toegevoegd": "2026-12-15"
-}
-```
+| Veld | Betekenis |
+|---|---|
+| `title`, `subtitle`, `sectionTitle`, `footer` | Teksten op de hub |
+| `colors.background` | Achtergrondkleur |
+| `colors.backgroundGlow` | Gloed bovenaan (optioneel) |
+| `colors.accent` | Knoppen en markeringen |
+| `colors.card` | Kaartkleur (bv. `rgba(255,255,255,0.08)`) |
+| `colors.text` | Tekstkleur |
+| `backgroundImage` | Pad naar achtergrondplaatje, bv. `assets/background.png` |
+| `banner` | Pad naar banner/logo, bv. `assets/banner.png` |
+| `soonCard` | De grijze "Binnenkort meer games"-kaart (`enabled: false` verbergt hem) |
+| `games` | Lijst met games; **de volgorde in de lijst is de volgorde op de hub** |
 
-De kaart linkt naar `/<slug>/`. Staat er nog niets in de lijst, dan toont de startpagina *"Binnenkort de eerste games!"*.
+Per game: `name`, `description`, `icon` (pad naar plaatje), `path` (map van de game, eindigt op `/`), `tags` (optioneel), `enabled` (`false` = verbergen) en `progress` (optioneel, toont "Level 3/12 · ★ 5" uit localStorage).
 
-## Lokaal bekijken
+Ontbreekt een plaatje (achtergrond, banner of icoon)? Dan valt de hub netjes terug: zonder achtergrond/banner wordt de standaardkleur/het app-icoon getoond, en een game zonder icoon krijgt een gekleurd vakje met de beginletter. Alle paden zijn **relatief**, dus het werkt op een GitHub Pages-subpad.
 
-Open de map via een lokale webserver (vanwege `fetch` van `games.json`), bijvoorbeeld:
+### Plaatjes vervangen (bv. door Canva-ontwerpen)
 
-```bash
-python3 -m http.server 8000
-```
+Vervang de PNG's met **dezelfde bestandsnaam**; er hoeft niets anders te veranderen:
 
-en ga naar http://localhost:8000/.
+- `assets/icons/app-192.png` (192×192), `app-512.png` (512×512), `app-maskable-512.png` (512×512, belangrijke inhoud binnen de middelste 80%), `apple-touch-icon.png` (180×180)
+- `assets/icons/army-grow.png` (512×512, vierkant) – kaart van Army Grow
+- `assets/banner.png` (ca. 1200×380) en `assets/background.png` (ca. 1080×1920, staand)
+
+Daarna in `sw.js` het getal van `CACHE` ophogen (bv. `freeapps-v3`), zodat telefoons de nieuwe plaatjes ophalen. Op iPhone: het icoon op het beginscherm wordt pas vernieuwd als je de app van het beginscherm verwijdert en opnieuw toevoegt.
+
+## Een nieuwe game toevoegen
+
+1. Maak een map, bv. `mijn-game/`, met een `index.html` (en eigen js/css). Gebruik **alleen relatieve paden** (`game.js`, niet `/game.js`).
+2. Voeg een home-knop toe: `<a href="../">Terug naar FreeApps</a>`.
+3. Zet een icoon neer: `assets/icons/mijn-game.png` (512×512).
+4. Voeg een blok toe aan `games` in `config.json`:
+   ```json
+   { "id": "mijn-game", "name": "Mijn Game", "description": "Korte uitleg.",
+     "icon": "assets/icons/mijn-game.png", "path": "mijn-game/", "tags": ["Puzzel"] }
+   ```
+5. Zet de bestanden van de game in de lijst `ASSETS` in `sw.js` (zodat hij offline werkt) en verhoog `CACHE`.
+6. Commit en push. Klaar.
+
+Gebruik voor opslag een eigen localStorage-sleutel, bv. `freeapps.mijn-game.v1`.
+
+## Hosten op GitHub Pages
+
+1. Maak een repo (bv. `FreeApps`) en zet de **inhoud van deze map** in de root.
+2. Settings → Pages → Branch `main`, map `/ (root)`.
+3. Je hub staat op `https://<gebruiker>.github.io/FreeApps/`. Army Grow op `.../FreeApps/army-grow/`.
+4. iPhone: open de hub in Safari → Deel → **Zet op beginscherm**. Dat installeert **FreeApps**.
+
+## Army Grow – spelen
+
+Sleep (of gebruik ← → / A D) om je leger door de poortjes te sturen: **+10, ×2** laten het groeien, **-5, ÷2** verkleinen het. Rode groepen vijanden trekken soldaten af. Aan het eind vecht je tegen de baas of toren; win als er genoeg soldaten over zijn. 12 levels met oplopende moeilijkheid (seed-gebaseerd, zie `army-grow/levels.js`), sterren voor een (bijna) perfecte route, munten als score. Voortgang staat in localStorage. Geluid via WebAudio, met mute-knop. Geen shop, geen IAP.
+
+Testen met de autopilot: `army-grow/?bot=1`.
+
+## Testen
+
+(Alleen lokaal, niet in de repo.) `node tools/test.mjs` (vereist Google Chrome) start een lokale server, test hub, config-fallbacks, offline cache en speelt levels met een bot; maakt screenshots op 390×844.
+
+## Beperkingen
+
+- Geluid begint pas na de eerste tik (iOS-regel) en volgt de stilteschakelaar van de iPhone.
+- Het icoon van de PWA wordt door iOS gecachet; zie hierboven.
+- Preview lokaal: `python3 -m http.server` in deze map (service worker werkt niet via `file://`).

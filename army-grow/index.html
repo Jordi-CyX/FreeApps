@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Army Grow – FreeApps</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Army Grow: kies de beste poortjes, laat je leger groeien en versla de baas. Geen advertenties, geen paywalls.">
+<meta name="theme-color" content="#1b2a6b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Army Grow">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="../assets/icons/army-grow.png">
+<link rel="icon" type="image/png" href="../assets/icons/army-grow.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Army Grow spel"></canvas>
+
+<header id="hud">
+  <a id="home" class="ico" href="../" aria-label="Terug naar FreeApps">&#8962;</a>
+  <div class="chip" id="lvl">Level 1</div>
+  <div class="chip" id="coins">🪙 0</div>
+  <button id="mute" class="ico" aria-label="Geluid aan of uit">🔊</button>
+  <div id="prog"><i></i></div>
+</header>
+
+<section id="menu" class="overlay">
+  <div class="card">
+    <h1>Army Grow</h1>
+    <p class="tag">Laat je leger groeien!</p>
+    <label class="sel">
+      <span>Kies level</span>
+      <select id="levelSel" aria-label="Kies level"></select>
+    </label>
+    <button id="start" class="big">Tik om te starten</button>
+    <p id="hint" class="hint"></p>
+  </div>
+  <footer>FreeApps – geen advertenties, geen paywalls</footer>
+</section>
+
+<section id="result" class="overlay hidden">
+  <div class="card">
+    <h2 id="resTitle">Level gehaald!</h2>
+    <div id="resStars" class="stars"></div>
+    <p id="resSub" class="tag"></p>
+    <p id="resCoins" class="coins"></p>
+    <button id="btnNext" class="big">Volgende level</button>
+    <button id="btnAgain" class="big alt">Opnieuw</button>
+    <button id="btnMenu" class="link">Menu</button>
+  </div>
+  <footer>FreeApps – geen advertenties, geen paywalls</footer>
+</section>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;background:#1b2a6b">Army Grow heeft JavaScript nodig.</p></noscript>
+<script src="levels.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

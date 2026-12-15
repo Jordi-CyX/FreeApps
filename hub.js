@@ -1,0 +1,85 @@
+/* FreeApps hub – alles komt uit config.json (zie README.md). */
+(function () {
+  'use strict';
+  // Noodconfig als config.json niet geladen kan worden (bv. direct van bestand geopend)
+  var FALLBACK = {
+    title: 'FreeApps', subtitle: 'Gratis games. Geen advertenties. Geen paywalls.', sectionTitle: 'Kies een game',
+    footer: 'FreeApps – geen advertenties, geen paywalls', colors: {},
+    games: [{ id: 'army-grow', name: 'Army Grow', description: 'Kies de beste poortjes, laat je leger groeien en versla de baas.', icon: 'assets/icons/army-grow.png', path: 'army-grow/' }]
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function okColor(v) { return typeof v === 'string' && window.CSS && CSS.supports && CSS.supports('color', v); }
+  // laadt een plaatje; roept ok(url) alleen als het echt bestaat
+  function probe(src, ok, fail) { if (!src) { fail && fail(); return; } var i = new Image(); i.onload = function () { ok(src); }; i.onerror = function () { fail && fail(); }; i.src = src; }
+
+  function progressText(p) {
+    if (!p || !p.storageKey) return '';
+    try {
+      var s = JSON.parse(localStorage.getItem(p.storageKey) || 'null'); if (!s) return '';
+      var out = [], u = s[p.unlockedField || 'unlocked'];
+      if (u != null) out.push((p.label || 'Level') + ' ' + Math.min(u, p.total || u) + (p.total ? '/' + p.total : ''));
+      var st = s[p.starsField || 'stars'];
+      if (st && typeof st === 'object') { var n = 0; for (var k in st) n += +st[k] || 0; out.push('★ ' + n); }
+      return out.join(' · ');
+    } catch (e) { return ''; }
+  }
+
+  function render(cfg) {
+    var c = cfg.colors || {}, root = document.documentElement.style;
+    if (okColor(c.background)) root.setProperty('--bg', c.background);
+    if (okColor(c.backgroundGlow)) root.setProperty('--glow', c.backgroundGlow);
+    if (okColor(c.accent)) root.setProperty('--accent', c.accent);
+    if (okColor(c.card)) root.setProperty('--card', c.card);
+    if (okColor(c.text)) root.setProperty('--text', c.text);
+    if (okColor(c.background)) { var tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.setAttribute('content', c.background); }
+
+    if (cfg.title) { document.title = cfg.title; $('title').textContent = cfg.title; }
+    if (cfg.subtitle != null) $('subtitle').textContent = cfg.subtitle;
+    if (cfg.sectionTitle != null) $('section').textContent = cfg.sectionTitle;
+    if (cfg.footer != null) $('footer').textContent = cfg.footer;
+
+    // achtergrondafbeelding en banner: alleen tonen als het bestand echt bestaat
+    probe(cfg.backgroundImage, function (src) { $('bg').style.backgroundImage = 'url("' + src + '")'; $('bg').classList.add('on'); });
+    var logo = $('logo');
+    probe(cfg.banner, function (src) { logo.src = src; logo.classList.add('banner'); logo.removeAttribute('width'); logo.removeAttribute('height'); if (cfg.hideTitleWithBanner !== false) $('title').style.display = 'none'; },
+      function () { logo.onerror = function () { logo.style.display = 'none'; }; });
+
+    var root2 = $('games'); root2.innerHTML = '';
+    (cfg.games || []).filter(function (g) { return g && g.enabled !== false && g.path; }).forEach(function (g) {
+      var a = el('a', 'card'); a.href = g.path; a.setAttribute('role', 'listitem'); a.setAttribute('aria-label', (g.name || g.id) + ' spelen');
+      var ic = el('div', 'icon'), initial = el('span', 'initial', (g.name || g.id || '?').charAt(0).toUpperCase()); ic.appendChild(initial);
+      probe(g.icon, function (src) { var im = new Image(); im.src = src; im.alt = ''; im.width = 96; im.height = 96; ic.innerHTML = ''; ic.appendChild(im); });
+      var body = el('div', 'body');
+      body.appendChild(el('h3', null, g.name || g.id));
+      if (g.description) body.appendChild(el('p', 'desc', g.description));
+      var meta = el('div', 'meta');
+      (g.tags || []).forEach(function (t) { meta.appendChild(el('span', 'tag', t)); });
+      var pr = progressText(g.progress); if (pr) meta.appendChild(el('span', 'tag prog', pr));
+      if (meta.childNodes.length) body.appendChild(meta);
+      body.appendChild(el('span', 'cta', 'Speel nu ▶'));
+      a.appendChild(ic); a.appendChild(body); root2.appendChild(a);
+    });
+    var sc = cfg.soonCard;
+    if (!sc || sc.enabled !== false) {
+      sc = sc || {};
+      var soon = el('div', 'card soon'); soon.setAttribute('role', 'listitem');
+      var q = el('div', 'icon'); q.appendChild(el('span', 'initial', '?'));
+      var sb = el('div', 'body'); sb.appendChild(el('h3', null, sc.title || 'Binnenkort meer games')); sb.appendChild(el('p', 'desc', sc.text || ''));
+      soon.appendChild(q); soon.appendChild(sb); root2.appendChild(soon);
+    }
+  }
+
+  function boot() {
+    var done = false;
+    fetch('config.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (cfg) { done = true; render(cfg); })
+      .catch(function () { if (!done) render(FALLBACK); });
+  }
+  boot();
+
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+  window.addEventListener('pageshow', function (e) { if (e.persisted) boot(); });
+})();
