@@ -6,11 +6,20 @@
 **MergeBlox:** https://jordi-cyx.github.io/FreeApps/mergeblox/  
 **PuzzleJam:** https://jordi-cyx.github.io/FreeApps/puzzlejam/  
 **Commander Force:** https://jordi-cyx.github.io/FreeApps/commander-force/  
+**Pin Fall:** https://jordi-cyx.github.io/FreeApps/pullthepin/  
+**Mixin':** https://jordi-cyx.github.io/FreeApps/watersort/  
+**Screw Loose:** https://jordi-cyx.github.io/FreeApps/screwjam/  
+**Saving Lines:** https://jordi-cyx.github.io/FreeApps/drawtosave/  
+**Birdy Flap:** https://jordi-cyx.github.io/FreeApps/flappy/  
+**Tangled:** https://jordi-cyx.github.io/FreeApps/tanglerope/  
+**FarmIdle:** https://jordi-cyx.github.io/FreeApps/idlefarm/  
+**Mine Grid:** https://jordi-cyx.github.io/FreeApps/minesweeper/  
+**Patience:** https://jordi-cyx.github.io/FreeApps/solitaire/  
 **Repo:** https://github.com/Jordi-CyX/FreeApps
 
 Gratis mini-games **zonder advertenties, zonder paywalls en zonder tracking**. Alles is pure HTML/JS/Canvas, zonder externe libraries. Werkt offline (PWA) en is bedoeld voor GitHub Pages en iPhone Safari ("Zet op beginscherm").
 
-Games nu: **Army Grow** – poortjes-runner; **FastFood** – idle-restaurantgame (zoals Eatventure); **MergeBlox** – 2048-achtige blokjes-merge (4 standen); **PuzzleJam** – parkeerpuzzel; **Commander Force** – teken je route, laat je leger groeien en blaas de rode vesting op (45 levels, 3 standen). Army Grow: (50 levels, 3 standen).
+Games nu: **Army Grow** – poortjes-runner; **FastFood** – idle-restaurantgame (zoals Eatventure); **MergeBlox** – 2048-achtige blokjes-merge (4 standen); **PuzzleJam** – parkeerpuzzel; **Commander Force** – teken je route, laat je leger groeien en blaas de rode vesting op (45 levels, 3 standen). Army Grow: (50 levels, 3 standen). Nieuw: **Pin Fall** – trek de pinnen in de goede volgorde; **Mixin'** – kleuren sorteren; **Screw Loose** – schroeven losdraaien; **Saving Lines** – teken een lijn om het hondje te redden; **Birdy Flap** – flapperen tussen de torens; **Tangled** – ontwar de touwen; **FarmIdle** – idle-boerderij; **Mine Grid** – tuinpuzzel met getallen; **Patience** – klassiek kaartspel. **Elke game heeft zijn eigen simpele muziek met een aan/uit-knop (🎵)**; de muziek begint pas na de eerste tik en pauzeert als je de app verlaat.
 
 ## Mapstructuur
 
@@ -34,6 +43,16 @@ fastfood/                      FastFood (index.html, data.js, sim.js, render.js,
 mergeblox/                    MergeBlox (index.html, logic.js, game.js, style.css, icon-180.png)
 puzzlejam/                    PuzzleJam (index.html, levels.js, game.js, style.css, icon-180.png)
 commander-force/              Commander Force (index.html, table.js, logic.js, game.js, style.css, icon-180.png)
+music.js                      Gedeelde muziekmodule (window.FAMusic, procedureel met WebAudio, geen audiobestanden)
+pullthepin/                   Pin Fall (index.html, levels.js, logic.js, game.js, style.css, icon-180.png)
+watersort/                    Mixin' (index.html, levels.js, logic.js, game.js, style.css, icon-180.png)
+screwjam/                     Screw Loose (index.html, table.js, logic.js, game.js, style.css, icon-180.png)
+drawtosave/                   Saving Lines (index.html, levels.js, logic.js, game.js, style.css, icon-180.png)
+flappy/                       Birdy Flap (index.html, logic.js, game.js, style.css, icon-180.png)
+tanglerope/                   Tangled (index.html, levels.js, logic.js, game.js, style.css, icon-180.png)
+idlefarm/                     FarmIdle (index.html, logic.js, game.js, style.css, icon-180.png)
+minesweeper/                  Mine Grid (index.html, logic.js, game.js, style.css, icon-180.png)
+solitaire/                    Patience (index.html, logic.js, game.js, style.css, icon-180.png)
 (tools/ en assets/raw/ staan alleen lokaal en zitten niet in deze repo, zie .gitignore)
 ```
 
@@ -126,6 +145,42 @@ Veeg het bord om blokjes met hetzelfde getal samen te voegen tot **2048** en ver
 ## PuzzleJam – spelen
 
 Rijd alle auto's van de volle parkeerplaats: tik of veeg, maar bots niet tegen een andere auto. **60 levels** met sterren; voortgang in localStorage (`freeapps.puzzlejam.v1`). Live: https://jordi-cyx.github.io/FreeApps/puzzlejam/. Bestanden: `puzzlejam/` (`levels.js` = levels, `game.js` = spel) en icoon `assets/icons/puzzlejam.png`.
+
+## Pin Fall – spelen
+
+Trek de pinnen in de goede volgorde, zodat het goud bij de held valt en lava en bommen bij hem wegblijven. **45 levels** met sterren (minder pinnen = meer sterren), hints met munten. Voortgang in localStorage (`freeapps.pullthepin.v1`). Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/pullthepin/. Bestanden: `pullthepin/` (levels.js, logic.js, game.js, style.css) en icoon `assets/icons/pullthepin.png`.
+
+## Mixin' – spelen
+
+Tik op een buisje en daarna op een ander buisje om de kleuren over te gieten, tot elk buisje maar één kleur heeft. **60 levels** met sterren, ongedaan maken, een extra buisje en optionele symbolen op de kleuren voor kleurenblinden. Voortgang in localStorage (`freeapps.watersort.v1`). Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/watersort/. Bestanden: `watersort/` (levels.js, logic.js, game.js, style.css) en icoon `assets/icons/watersort.png`.
+
+## Screw Loose – spelen
+
+Tik de losse schroeven eruit: drie van dezelfde kleur vullen een doos, de plaatjes vallen weg. Past een schroef nergens, dan gaat hij in de bak van 5 – is die vol, dan heb je verloren. **48 levels** met sterren (minder boosters = meer sterren), gratis terugzetten en extra plek. Voortgang in localStorage (`freeapps.screwjam.v1`). Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/screwjam/. Bestanden: `screwjam/` (table.js, logic.js, game.js, style.css) en icoon `assets/icons/screwjam.png`.
+
+## Saving Lines – spelen
+
+Teken één lijn om het hondje te beschermen en laat los: de bijen komen! Overleef 10 seconden. **36 levels** met spijkers, water en bewegende platforms; met hint en een sneller-knop. Voortgang in localStorage (`freeapps.drawtosave.v1`). Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/drawtosave/. Bestanden: `drawtosave/` (levels.js, logic.js, game.js, style.css) en icoon `assets/icons/drawtosave.png`.
+
+## Birdy Flap – spelen
+
+Tik, klik of druk op spatie om te flapperen en vlieg door de openingen tussen de torens; elke opening is een punt. Haal **medailles** en speel nieuwe vogelkleuren vrij (**3 vogels**). Het hoogste aantal punten (`best`) staat in localStorage (`freeapps.flappy.v1`) en wordt op de hub als "Beste" getoond. Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/flappy/. Bestanden: `flappy/` (logic.js, game.js, style.css) en icoon `assets/icons/flappy.png`.
+
+## Tangled – spelen
+
+Sleep de pinnetjes naar lege gaatjes tot geen enkel touw een ander touw meer kruist (rode stippen laten de kruisingen zien). **36 levels** met sterren en ongedaan maken. Voortgang in localStorage (`freeapps.tanglerope.v1`). Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/tanglerope/. Bestanden: `tanglerope/` (levels.js, logic.js, game.js, style.css) en icoon `assets/icons/tanglerope.png`.
+
+## FarmIdle – spelen
+
+Oogst gewassen, houd kippen, koeien en schapen en verkoop alles op de markt. Breid je boerderij uit in **6 levels**; je verdient tot 2 uur offline door. Voortgang in localStorage (`freeapps.idlefarm.v1`); het hub-label toont je boerderij-level. Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/idlefarm/. Bestanden: `idlefarm/` (logic.js, game.js, style.css) en icoon `assets/icons/idlefarm.png`.
+
+## Mine Grid – spelen
+
+Graaf de tuin open zonder een molshoop te raken. **3 standen** (Makkelijk, Normaal, Moeilijk), vlaggen met een lange tik of de Vlag-knop, en optioneel "zonder gokken". Beste tijden staan in localStorage (`freeapps.minesweeper.v1`); de game heeft geen level-voortgang en dus geen `progress` in config.json. Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/minesweeper/. Bestanden: `minesweeper/` (logic.js, game.js, style.css) en icoon `assets/icons/minesweeper.png`.
+
+## Patience – spelen
+
+Klassiek patience (Klondike): sleep kaarten of tik erop en bouw de vier stapels van aas tot heer. Trek **1 of 3 kaarten**, met onbeperkt ongedaan maken, hints en automatisch afmaken; standaard krijg je alleen winbare spellen. Statistieken in localStorage (`freeapps.solitaire.v1`); geen level-voortgang, dus geen `progress` in config.json. Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/solitaire/. Bestanden: `solitaire/` (logic.js, game.js, style.css) en icoon `assets/icons/solitaire.png`.
 
 ## Testen
 

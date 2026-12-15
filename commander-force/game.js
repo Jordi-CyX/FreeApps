@@ -28,7 +28,7 @@
       save.coins = Math.max(0, o.coins | 0);
       ['start', 'power', 'coin'].forEach(function (k) { save.up[k] = Math.max(0, Math.min(CF.MAXLV, (o.up && o.up[k]) | 0)); });
       save.mode = CF.MODES[o.mode] ? o.mode : 'normaal';
-      save.muted = !!o.muted; save.level = Math.max(1, Math.min(save.unlocked, o.level | 0 || save.unlocked));
+      save.muted = !!o.muted; save.musicOff = !!o.musicOff; save.level = Math.max(1, Math.min(save.unlocked, o.level | 0 || save.unlocked));
       save.tips = o.tips && typeof o.tips === 'object' ? o.tips : {}; save.hint = o.hint | 0;
     } catch (e) {}
   })();
@@ -524,4 +524,11 @@
     step: function (secs) { var n = Math.round(secs * 60); for (var i = 0; i < n; i++) update(1 / 60); },
     drawRoute: function (pts) { onDown({ x: BASE.x, y: BASE.y }); for (var i = 1; i < pts.length; i++) { var a = pts[i - 1], b = pts[i], d = CF.dist(a.x, a.y, b.x, b.y), k = Math.max(1, Math.ceil(d / 6)); for (var j = 1; j <= k; j++) onMove({ x: a.x + (b.x - a.x) * j / k, y: a.y + (b.y - a.y) * j / k }); } onUp(); }
   };
+  /* ---------- muziek (gedeelde module ../music.js) ---------- */
+  if (window.FAMusic) {
+    try {
+      window.FAMusic.attachButton($('music'), { get: function () { return !(save.musicOff); }, set: function (on) { save.musicOff = !on; persist(); } });
+      window.FAMusic.start('commander');
+    } catch (e) {}
+  }
 })();

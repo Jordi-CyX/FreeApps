@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Mine Grid – FreeApps</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Mine Grid: vind alle molshopen in de tuin zonder erop te trappen. Drie standen, vlaggetjes en beste tijden. Geen advertenties, geen paywalls.">
+<meta name="theme-color" content="#7cc46a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mine Grid">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="../assets/icons/minesweeper.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+
+<header id="hud">
+  <a id="home" class="ico" href="../" aria-label="Terug naar FreeApps">&#8962;</a>
+  <div class="chip" id="diffLbl">Makkelijk</div>
+  <button id="music" class="ico" aria-label="Muziek aan of uit" aria-pressed="true">🎵</button>
+  <button id="mute" class="ico" aria-label="Geluidseffecten aan of uit">🔊</button>
+</header>
+
+<div id="stats">
+  <div class="stat" id="minesLeft" aria-label="Molshopen over">🐹 <b>10</b></div>
+  <div class="stat" id="timer" aria-label="Tijd">⏱ <b>0:00</b></div>
+</div>
+
+<main id="boardWrap" aria-label="Speelveld"><div id="board" role="grid"></div></main>
+
+<div id="bar">
+  <div id="btns">
+    <button id="btnFlag" class="pill" aria-pressed="false" aria-label="Vlagmodus aan of uit"><b>🌷</b><small>Vlag: <u>uit</u></small></button>
+    <button id="btnRestart" class="pill" aria-label="Nieuw spel"><b>↻</b><small>Nieuw</small></button>
+    <button id="btnMenu" class="pill" aria-label="Menu en stand kiezen"><b>☰</b><small>Menu</small></button>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<section id="menu" class="overlay">
+  <div class="card">
+    <h1 id="title">Mine Grid</h1>
+    <p class="modeinfo">Tik om de tuin open te graven. Houd een vakje ingedrukt of zet Vlag aan om een 🌷 te plaatsen waar je een molshoop vermoedt. Tik op een cijfer met genoeg vlaggen om de rest eromheen te openen.</p>
+    <div class="lvhead"><span>Kies stand</span></div>
+    <div id="diffs" class="diffs"></div>
+    <button id="menuNG" class="toggle" aria-pressed="true">🧠 Zonder gokken: <b>aan</b></button>
+    <button id="menuMusic" class="toggle" aria-pressed="true">🎵 Muziek: <b>aan</b></button>
+    <button id="start" class="big">Spelen</button>
+  </div>
+  <footer>FreeApps – geen advertenties, geen paywalls</footer>
+</section>
+
+<section id="result" class="overlay hidden">
+  <div class="card">
+    <h2 id="resTitle">Tuin opgeruimd!</h2>
+    <div id="resIcon" class="ricon">🌼</div>
+    <p id="resSub" class="tag"></p>
+    <button id="btnAgain" class="big">Nog een keer</button>
+    <button id="resMenu" class="link">Menu</button>
+  </div>
+  <footer>FreeApps – geen advertenties, geen paywalls</footer>
+</section>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;background:#3f8a3a">Mine Grid heeft JavaScript nodig.</p></noscript>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+<script src="../update-banner.js"></script>
+</body>
+</html>

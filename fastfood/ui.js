@@ -284,4 +284,11 @@
       { ok: function () { FF.state().helpSeen = true; FF.save(); } });
   }
   requestAnimationFrame(function (t) { last = t; frame(t); });
+  /* ---------- muziek (gedeelde module ../music.js) ---------- */
+  if (window.FAMusic) {
+    try {
+      window.FAMusic.attachButton($('music'), { get: function () { return !(FF.state().musicOff); }, set: function (on) { FF.state().musicOff = !on; FF.save(); } });
+      window.FAMusic.start('fastfood');
+    } catch (e) {}
+  }
 })();

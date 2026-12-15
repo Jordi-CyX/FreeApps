@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>FarmIdle – FreeApps</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="FarmIdle: laat je boerderij groeien met gewassen, dieren en een markt. Ook offline verdienen. Geen advertenties, geen paywalls.">
+<meta name="theme-color" content="#2f6b34">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FarmIdle">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="../assets/icons/idlefarm.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hud">
+  <a id="home" class="ico" href="../" aria-label="Terug naar FreeApps">&#8962;</a>
+  <div class="chip" id="coins" aria-live="off">🪙 <b id="coinN">0</b></div>
+  <button id="btnMusic" class="ico" aria-label="Muziek aan of uit" aria-pressed="true">🎵</button>
+  <button id="btnSound" class="ico" aria-label="Geluidseffecten aan of uit" aria-pressed="true">🔊</button>
+</header>
+
+<main id="view"></main>
+
+<nav id="tabs" aria-label="Menu">
+  <button data-tab="0" class="on"><b>🌾</b><span>Akker</span></button>
+  <button data-tab="1"><b>🐔</b><span>Dieren</span></button>
+  <button data-tab="2"><b>🏪</b><span>Markt</span></button>
+  <button data-tab="3"><b>⬆️</b><span>Upgrades</span></button>
+  <button data-tab="4"><b>🏡</b><span>Boerderij</span></button>
+</nav>
+<div id="toast" class="toast hidden"></div>
+
+<section id="offline" class="overlay hidden">
+  <div class="card">
+    <h2>Welkom terug!</h2>
+    <p id="offText"></p>
+    <button id="offOk" class="big">Verder boeren</button>
+  </div>
+</section>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;background:#2f6b34">FarmIdle heeft JavaScript nodig.</p></noscript>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+<script src="../update-banner.js"></script>
+</body>
+</html>

@@ -18,7 +18,7 @@
     var raw = localStorage.getItem(KEY);
     if (raw) {
       var o = JSON.parse(raw);
-      save.coins = isFinite(o.coins) && o.coins > 0 ? Math.floor(o.coins) : 0; save.muted = !!o.muted;
+      save.coins = isFinite(o.coins) && o.coins > 0 ? Math.floor(o.coins) : 0; save.muted = !!o.muted; save.musicOff = !!o.musicOff;
       if (MODE_KEYS.indexOf(o.mode) >= 0) save.mode = o.mode;
       if (o.modes && typeof o.modes === 'object') { MODE_KEYS.forEach(function (m) { if (o.modes[m] && typeof o.modes[m] === 'object') save.modes[m] = o.modes[m]; }); }
       else {
@@ -37,7 +37,7 @@
   function persist() {
     var u = 1, st = {};
     MODE_KEYS.forEach(function (m) { var s = save.modes[m]; u = Math.max(u, s.unlocked); for (var l in s.stars) st[l] = Math.max(st[l] || 0, s.stars[l]); });
-    try { localStorage.setItem(KEY, JSON.stringify({ v: 2, coins: save.coins, muted: save.muted, mode: save.mode, modes: save.modes, unlocked: u, stars: st })); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify({ v: 2, coins: save.coins, muted: save.muted, musicOff: !!save.musicOff, mode: save.mode, modes: save.modes, unlocked: u, stars: st })); } catch (e) {}
   }
 
   /* ---------- DOM ---------- */
@@ -742,4 +742,11 @@
   // service worker + update-melding: zie update-banner.js
   updateHud(); showMenu();
   requestAnimationFrame(function (t) { last = t; requestAnimationFrame(frame); });
+  /* ---------- muziek (gedeelde module ../music.js) ---------- */
+  if (window.FAMusic) {
+    try {
+      window.FAMusic.attachButton($('music'), { get: function () { return !(save.musicOff); }, set: function (on) { save.musicOff = !on; persist(); } });
+      window.FAMusic.start('armygrow');
+    } catch (e) {}
+  }
 })();

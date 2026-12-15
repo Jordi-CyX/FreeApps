@@ -70,3 +70,6 @@ footer{margin-top:auto;padding-top:12px;font-size:13px;font-weight:600;opacity:.
 
 /* Update-balk (update-banner.js) zet html.fa-banner + --fa-banner-h: schuif de bovenste knoppen omlaag zodat de balk ze niet bedekt */
 html.fa-banner #hud,html.fa-banner .overlay{top:var(--fa-banner-h)}
+/* Muziekknop erbij: op smalle schermen (320px) blijven de ronde knoppen rond; het level-label wordt zo nodig iets smaller */
+#hud .ico{flex:none}
+@media (max-width:360px){#hud{gap:5px;padding-left:calc(env(safe-area-inset-left) + 8px);padding-right:calc(env(safe-area-inset-right) + 8px)}#hud .ico{width:36px;height:36px;line-height:36px;font-size:19px}#hud .chip{padding:0 8px;height:36px;line-height:36px}#hud #lvl{min-width:0;overflow:hidden;text-overflow:ellipsis}}

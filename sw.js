@@ -1,5 +1,5 @@
 /* FreeApps service worker – offline spelen. Verhoog CACHE bij elke release zodat oude bestanden vervangen worden. */
-const CACHE = 'freeapps-v11';
+const CACHE = 'freeapps-v12';
 const ASSETS = [
   './', 'index.html', 'hub.css', 'hub.js', 'update-banner.js', 'config.json', 'manifest.webmanifest',
   'assets/background.png', 'assets/banner.png',
@@ -13,7 +13,27 @@ const ASSETS = [
   // PuzzleJam
   'assets/icons/puzzlejam.png', 'puzzlejam/', 'puzzlejam/index.html', 'puzzlejam/style.css', 'puzzlejam/levels.js', 'puzzlejam/game.js', 'puzzlejam/icon-180.png',
   // Commander Force
-  'assets/icons/commander-force.png', 'commander-force/', 'commander-force/index.html', 'commander-force/style.css', 'commander-force/table.js', 'commander-force/logic.js', 'commander-force/game.js', 'commander-force/icon-180.png'
+  'assets/icons/commander-force.png', 'commander-force/', 'commander-force/index.html', 'commander-force/style.css', 'commander-force/table.js', 'commander-force/logic.js', 'commander-force/game.js', 'commander-force/icon-180.png',
+  // Gedeelde muziek (alle games)
+  'music.js',
+  // Pin Fall
+  'pullthepin/', 'pullthepin/index.html', 'pullthepin/style.css', 'pullthepin/game.js', 'pullthepin/levels.js', 'pullthepin/logic.js', 'pullthepin/icon-180.png', 'assets/icons/pullthepin.png',
+  // Mixin'
+  'watersort/', 'watersort/index.html', 'watersort/style.css', 'watersort/game.js', 'watersort/levels.js', 'watersort/logic.js', 'watersort/icon-180.png', 'assets/icons/watersort.png',
+  // Screw Loose
+  'screwjam/', 'screwjam/index.html', 'screwjam/style.css', 'screwjam/game.js', 'screwjam/logic.js', 'screwjam/table.js', 'screwjam/icon-180.png', 'assets/icons/screwjam.png',
+  // Saving Lines
+  'drawtosave/', 'drawtosave/index.html', 'drawtosave/style.css', 'drawtosave/game.js', 'drawtosave/levels.js', 'drawtosave/logic.js', 'drawtosave/icon-180.png', 'assets/icons/drawtosave.png',
+  // Birdy Flap
+  'flappy/', 'flappy/index.html', 'flappy/style.css', 'flappy/game.js', 'flappy/logic.js', 'flappy/icon-180.png', 'assets/icons/flappy.png',
+  // Tangled
+  'tanglerope/', 'tanglerope/index.html', 'tanglerope/style.css', 'tanglerope/game.js', 'tanglerope/levels.js', 'tanglerope/logic.js', 'tanglerope/icon-180.png', 'assets/icons/tanglerope.png',
+  // FarmIdle
+  'idlefarm/', 'idlefarm/index.html', 'idlefarm/style.css', 'idlefarm/game.js', 'idlefarm/logic.js', 'idlefarm/icon-180.png', 'assets/icons/idlefarm.png',
+  // Mine Grid
+  'minesweeper/', 'minesweeper/index.html', 'minesweeper/style.css', 'minesweeper/game.js', 'minesweeper/logic.js', 'minesweeper/icon-180.png', 'assets/icons/minesweeper.png',
+  // Patience
+  'solitaire/', 'solitaire/index.html', 'solitaire/style.css', 'solitaire/game.js', 'solitaire/logic.js', 'solitaire/icon-180.png', 'assets/icons/solitaire.png'
   // Nieuwe game? Voeg hier zijn bestanden toe (zie README.md).
 ];
 

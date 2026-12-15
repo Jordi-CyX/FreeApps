@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Patience – FreeApps</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Patience: het klassieke kaartspel. Sleep of tik kaarten, trek 1 of 3, onbeperkt ongedaan maken, hints en alleen winbare spellen. Geen advertenties, geen paywalls.">
+<meta name="theme-color" content="#0f5a3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Patience">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="../assets/icons/solitaire.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hud">
+  <a id="home" class="ico" href="../" aria-label="Terug naar FreeApps">&#8962;</a>
+  <div class="chip" id="time" aria-label="Tijd">0:00</div>
+  <div class="chip" id="moves" aria-label="Zetten">Zetten 0</div>
+  <button id="music" class="ico" aria-label="Muziek aan of uit" aria-pressed="true">&#9835;</button>
+  <button id="mute" class="ico" aria-label="Geluid aan of uit">&#128266;</button>
+</header>
+
+<main id="board" aria-label="Patience speelveld"></main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="toast" class="toast hidden"></div>
+
+<div id="bar">
+  <button id="btnNew" class="pill" aria-label="Nieuw spel"><b>&#10022;</b><small>Nieuw spel</small></button>
+  <button id="btnUndo" class="pill" aria-label="Ongedaan maken"><b>&#8630;</b><small>Ongedaan</small></button>
+  <button id="btnHint" class="pill" aria-label="Hint"><b>&#128161;</b><small>Hint</small></button>
+  <button id="btnMenu" class="pill" aria-label="Menu en instellingen"><b>&#9776;</b><small>Menu</small></button>
+</div>
+<button id="btnAuto" class="autobtn hidden">&#9654; Automatisch afmaken</button>
+
+<section id="menu" class="overlay">
+  <div class="card">
+    <h1 id="title">Patience</h1>
+    <p class="modeinfo">Sleep kaarten of tik erop om ze naar de beste plek te sturen. Bouw de vier stapels per soort van aas tot heer. Alles gratis.</p>
+    <div class="seg" role="group" aria-label="Kaarten trekken"><span>Trekken:</span><button id="draw1" class="segb">1 kaart</button><button id="draw3" class="segb">3 kaarten</button></div>
+    <button id="winOnly" class="toggle" aria-pressed="true">&#10003; Alleen winbare spellen: <b>aan</b></button>
+    <button id="menuMusic" class="toggle" aria-pressed="true">&#9835; Muziek: <b>aan</b></button>
+    <div id="stats" class="stats"><div><b id="stPlayed">0</b><span>Gespeeld</span></div><div><b id="stWon">0</b><span>Gewonnen</span></div><div><b id="stBest">&ndash;</b><span>Beste tijd</span></div></div>
+    <button id="start" class="big">Nieuw spel</button>
+    <button id="cont" class="link hidden">Verder spelen</button>
+  </div>
+  <footer>FreeApps – geen advertenties, geen paywalls</footer>
+</section>
+
+<section id="result" class="overlay hidden">
+  <div class="card">
+    <h2>Gewonnen!</h2>
+    <p id="resSub" class="tag"></p>
+    <button id="btnAgain" class="big">Nieuw spel</button>
+    <button id="resMenu" class="link">Menu</button>
+  </div>
+  <footer>FreeApps – geen advertenties, geen paywalls</footer>
+</section>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;background:#0f5a3a">Patience heeft JavaScript nodig.</p></noscript>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+<script src="../update-banner.js"></script>
+</body>
+</html>

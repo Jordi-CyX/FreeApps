@@ -1,0 +1,67 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#2f6b34;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#3b2a14}
+body{position:fixed;inset:0;touch-action:manipulation;background:linear-gradient(180deg,#8fd3f4 0,#bfe9a0 22%,#6fb85a 55%,#3f7f3a 100%)}
+.hidden{display:none!important}
+button{font-family:inherit;color:inherit}
+:root{--hudh:62px;--tabh:58px}
+
+#hud{position:fixed;left:0;right:0;top:0;height:calc(var(--hudh) + var(--sat,env(safe-area-inset-top)));display:flex;gap:8px;align-items:center;
+  padding:var(--sat,env(safe-area-inset-top)) calc(env(safe-area-inset-right) + 12px) 0 calc(env(safe-area-inset-left) + 12px);z-index:11}
+.ico{width:42px;height:42px;flex:none;border-radius:50%;border:0;background:rgba(40,24,6,.6);color:#fff;font-size:21px;line-height:42px;text-align:center;text-decoration:none;cursor:pointer;padding:0}
+.ico.off{opacity:.45;text-decoration:line-through}
+.chip{flex:1;min-width:0;height:42px;border-radius:21px;background:rgba(40,24,6,.6);color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;overflow:hidden}
+
+#view{position:fixed;left:0;right:0;top:calc(var(--fa-banner-h,0px) + var(--hudh) + var(--sat,env(safe-area-inset-top)));bottom:calc(var(--tabh) + env(safe-area-inset-bottom));
+  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:4px calc(env(safe-area-inset-right) + 12px) 14px calc(env(safe-area-inset-left) + 12px);touch-action:pan-y}
+.sec{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#2a4a1f;margin:8px 2px 5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip2{border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.55);border-radius:18px;padding:6px 10px;font-size:14px;font-weight:700;cursor:pointer}
+.chip2.on{background:#fff6d6;border-color:#e0a21b;box-shadow:0 0 0 2px #e0a21b66}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.plot{position:relative;border:3px solid #7a4e24;border-radius:16px;background:linear-gradient(#a8703a,#8a5a2b);padding:8px 6px 8px;min-height:104px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#fff}
+.plot .pe{font-size:36px;line-height:1.1}
+.plot .pn{font-size:13px;font-weight:700}
+.plot .pt{font-size:12px;font-weight:700;opacity:.95}
+.bar{display:block;width:90%;height:9px;border-radius:5px;background:rgba(0,0,0,.35);overflow:hidden}
+.bar u{display:block;height:100%;width:0;background:#8fe04a;transition:width .26s linear}
+.plot.ripe{background:linear-gradient(#e7b94a,#c98f1b);border-color:#fff3b0;animation:bob 1s ease-in-out infinite}
+.plot.ripe .bar u{background:#fff}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.pop{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-weight:900;font-size:18px;color:#fff;text-shadow:0 1px 3px #000;pointer-events:none;animation:pop .7s ease-out forwards}
+@keyframes pop{to{transform:translate(-50%,-34px);opacity:0}}
+.big{display:block;width:100%;margin:12px 0 0;border:0;border-radius:16px;background:linear-gradient(#ffcf3f,#f0a000);color:#3b2a14;font-weight:900;font-size:18px;padding:14px;cursor:pointer;box-shadow:0 3px 0 #b87500}
+.big:disabled{opacity:.5;box-shadow:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.buy{border:0;border-radius:14px;background:linear-gradient(#5fc15a,#3c9a3c);color:#fff;font-weight:800;font-size:15px;padding:9px 8px;min-height:52px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 3px 0 #276b28;text-shadow:0 1px 2px #0005}
+.buy small{font-size:13px;font-weight:700}
+.buy:disabled{background:#9aa58f;box-shadow:0 3px 0 #6b7562;color:#e8ede2;cursor:default}
+.note{font-size:13px;margin:8px 2px 0;color:#25400f}
+.card2{background:rgba(255,250,232,.94);border-radius:16px;padding:10px 12px;margin-top:10px;display:flex;gap:10px;align-items:center}
+.card2 .ci{font-size:34px;flex:none;width:44px;text-align:center}
+.card2 .cb{flex:1;min-width:0}
+.card2 h3{margin:0;font-size:16px}
+.card2 p{margin:2px 0 0;font-size:12.5px;color:#5b4527}
+.card2 .buy{flex:none;width:104px}
+.card2.cur{outline:3px solid #f0a000}
+.card2.lock{opacity:.6}
+.row{display:flex;justify-content:space-between;gap:8px;padding:6px 2px;border-bottom:1px dashed #0002;font-size:15px}
+.mk{background:rgba(255,250,232,.94);border-radius:16px;padding:8px 12px;margin-top:10px}
+.tot{font-weight:900;font-size:18px;text-align:center;margin:6px 0 0}
+.link{border:0;background:none;text-decoration:underline;font-size:14px;margin:18px auto 0;display:block;color:#2a2a2a;padding:8px;cursor:pointer}
+
+#tabs{position:fixed;left:0;right:0;bottom:0;height:calc(var(--tabh) + env(safe-area-inset-bottom));display:flex;background:#4a2e12;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);z-index:11}
+#tabs button{flex:1;min-width:0;border:0;background:none;color:#e9d9b8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;padding:0}
+#tabs b{font-size:22px;line-height:1.1}
+#tabs span{font-size:10.5px;font-weight:700}
+#tabs button.on{background:#6a4420;color:#fff}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 12px);background:rgba(30,20,5,.9);color:#fff;border-radius:16px;padding:9px 14px;font-weight:700;font-size:14px;z-index:30;max-width:90%;text-align:center}
+.overlay{position:fixed;left:0;right:0;top:0;bottom:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(20,40,10,.7);padding:16px}
+.overlay .card{background:#fff6dc;border-radius:20px;padding:20px 18px;max-width:340px;width:100%;text-align:center}
+.card h2{margin:0 0 8px;font-size:24px}
+.card p{margin:0;font-size:16px;line-height:1.4}
+
+/* Update-balk (update-banner.js) zet html.fa-banner + --fa-banner-h: schuif de bovenste knoppen en overlays omlaag zodat de balk ze niet bedekt (#view volgt via var(--fa-banner-h)) */
+html.fa-banner #hud,html.fa-banner .overlay{top:var(--fa-banner-h)}
+@media (max-height:600px){:root{--hudh:56px;--tabh:52px}.plot{min-height:92px}.plot .pe{font-size:30px}#tabs b{font-size:19px}}

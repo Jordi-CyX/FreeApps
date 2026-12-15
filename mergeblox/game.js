@@ -24,7 +24,7 @@
     if (!MODES[s.mode]) s.mode = 'normaal';
     if (!s.best || typeof s.best !== 'object') s.best = {};
     if (!s.games || typeof s.games !== 'object') s.games = {};
-    s.bestTile = +s.bestTile || 0; s.muted = !!s.muted;
+    s.bestTile = +s.bestTile || 0; s.muted = !!s.muted; s.musicOff = !!s.musicOff;
     return s;
   }
   var save = loadSave();
@@ -444,4 +444,11 @@
   lastTick = performance.now();
   loadMode(save.mode);
   if (S.over || S.timeUp) setTimeout(showOver, 400);
+  /* ---------- muziek (gedeelde module ../music.js) ---------- */
+  if (window.FAMusic) {
+    try {
+      window.FAMusic.attachButton($('music'), { get: function () { return !(save.musicOff); }, set: function (on) { save.musicOff = !on; writeSave(); } });
+      window.FAMusic.start('mergeblox');
+    } catch (e) {}
+  }
 })();

@@ -17,11 +17,12 @@
         save.unlocked = Math.max(1, Math.min(NL, o.unlocked | 0 || 1));
         save.stars = o.stars && typeof o.stars === 'object' ? o.stars : {};
         save.muted = !!o.muted;
+        save.musicOff = !!o.musicOff;
         save.level = Math.max(1, Math.min(save.unlocked, o.level | 0 || save.unlocked));
       }
     } catch (e) {}
   })();
-  function persist() { try { localStorage.setItem(KEY, JSON.stringify({ v: 1, unlocked: save.unlocked, stars: save.stars, muted: save.muted, level: save.level })); } catch (e) {} }
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify({ v: 1, unlocked: save.unlocked, stars: save.stars, muted: save.muted, musicOff: !!save.musicOff, level: save.level })); } catch (e) {} }
 
   /* ---------- geluid (WebAudio, gegenereerd) ---------- */
   var ac = null, noiseBuf = null;
@@ -492,4 +493,11 @@
   // service worker + update-melding: zie update-banner.js
   resize(); updateHud(); showMenu();
   requestAnimationFrame(function (t) { last = t; requestAnimationFrame(frame); });
+  /* ---------- muziek (gedeelde module ../music.js) ---------- */
+  if (window.FAMusic) {
+    try {
+      window.FAMusic.attachButton($('music'), { get: function () { return !(save.musicOff); }, set: function (on) { save.musicOff = !on; persist(); } });
+      window.FAMusic.start('puzzlejam');
+    } catch (e) {}
+  }
 })();

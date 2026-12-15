@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Screw Loose – FreeApps</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Screw Loose: draai de schroeven los, vul de gekleurde dozen en laat de plaatjes vallen. 48 levels. Geen advertenties, geen paywalls.">
+<meta name="theme-color" content="#2a2358">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Screw Loose">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="../assets/icons/screwjam.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Screw Loose spel"></canvas>
+
+<header id="hud">
+  <a id="home" class="ico" href="../" aria-label="Terug naar FreeApps">&#8962;</a>
+  <div class="chip" id="lvl">Level 1</div>
+  <div class="chip" id="starChip" title="Sterren">⭐ 0</div>
+  <button id="music" class="ico" type="button" aria-label="Muziek aan of uit">🎵</button>
+  <button id="mute" class="ico" aria-label="Geluid aan of uit">🔊</button>
+</header>
+
+<div id="bar">
+  <button id="bUndo" class="bst" aria-label="Zet terug (gratis, 1 keer per level)"><b>↶</b><span>Terug</span><i class="badge">1</i></button>
+  <button id="bSlot" class="bst" aria-label="Extra plek in de bak (gratis, 1 keer per level)"><b>➕</b><span>Extra plek</span><i class="badge">1</i></button>
+  <button id="bRestart" class="bst" aria-label="Level opnieuw"><b>↻</b><span>Opnieuw</span></button>
+  <button id="bMenu" class="bst" aria-label="Kies een level"><b>☰</b><span>Levels</span></button>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<section id="menu" class="overlay">
+  <div class="card">
+    <h1>Screw Loose</h1>
+    <p class="modeinfo">Tik de losse schroeven eruit. Drie van dezelfde kleur vullen een doos. Past een schroef nergens, dan gaat hij in de bak van 5. Is die vol, dan heb je verloren. Alles gratis.</p>
+    <p class="coins" id="menuStars">⭐ 0 / 144</p>
+    <div class="lvhead"><span>Kies level</span><span id="lvlCount"></span></div>
+    <div id="levels" class="lvgrid" role="listbox" aria-label="Kies level"></div>
+    <button id="start" class="big">Speel level 1</button>
+  </div>
+  <footer>FreeApps – geen advertenties, geen paywalls</footer>
+</section>
+
+<section id="result" class="overlay hidden">
+  <div class="card">
+    <h2 id="resTitle">Gelukt!</h2>
+    <div id="resStars" class="stars"></div>
+    <p id="resSub" class="tag"></p>
+    <button id="resUndo" class="big alt hidden">↶ Zet terug (gratis)</button>
+    <button id="resSlot" class="big alt hidden">➕ Extra plek (gratis)</button>
+    <button id="btnNext" class="big">Volgende level</button>
+    <button id="btnAgain" class="link">Opnieuw proberen</button>
+    <button id="resMenu" class="link">Menu</button>
+  </div>
+  <footer>FreeApps – geen advertenties, geen paywalls</footer>
+</section>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;background:#2a2358">Screw Loose heeft JavaScript nodig.</p></noscript>
+<script src="table.js"></script>
+<script src="logic.js"></script>
+<script src="../music.js"></script>
+<script src="game.js"></script>
+<script src="../update-banner.js"></script>
+</body>
+</html>

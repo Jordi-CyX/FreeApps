@@ -115,6 +115,163 @@
         "total": 45,
         "label": "Level"
       }
+    },
+    {
+      "id": "pin-fall",
+      "enabled": true,
+      "name": "Pin Fall",
+      "description": "Trek de pinnen in de goede volgorde: laat het goud bij de held vallen en hou lava en bommen bij hem weg.",
+      "icon": "assets/icons/pullthepin.png",
+      "path": "pullthepin/",
+      "tags": [
+        "Puzzel",
+        "45 levels"
+      ],
+      "progress": {
+        "storageKey": "freeapps.pullthepin.v1",
+        "unlockedField": "unlocked",
+        "starsField": "stars",
+        "total": 45,
+        "label": "Level"
+      }
+    },
+    {
+      "id": "mixin",
+      "enabled": true,
+      "name": "Mixin'",
+      "description": "Giet de kleuren over tot elk buisje maar één kleur heeft. 60 levels, ongedaan maken en symbolen voor kleurenblinden.",
+      "icon": "assets/icons/watersort.png",
+      "path": "watersort/",
+      "tags": [
+        "Puzzel",
+        "60 levels"
+      ],
+      "progress": {
+        "storageKey": "freeapps.watersort.v1",
+        "unlockedField": "unlocked",
+        "starsField": "stars",
+        "total": 60,
+        "label": "Level"
+      }
+    },
+    {
+      "id": "screw-loose",
+      "enabled": true,
+      "name": "Screw Loose",
+      "description": "Draai de schroeven los, vul de gekleurde dozen en laat de plaatjes vallen. Let op: een volle bak betekent verlies!",
+      "icon": "assets/icons/screwjam.png",
+      "path": "screwjam/",
+      "tags": [
+        "Puzzel",
+        "48 levels"
+      ],
+      "progress": {
+        "storageKey": "freeapps.screwjam.v1",
+        "unlockedField": "unlocked",
+        "starsField": "stars",
+        "total": 48,
+        "label": "Level"
+      }
+    },
+    {
+      "id": "saving-lines",
+      "enabled": true,
+      "name": "Saving Lines",
+      "description": "Teken één lijn om het hondje te beschermen tegen de bijen. Overleef 10 seconden. Met spijkers, water en bewegende platforms.",
+      "icon": "assets/icons/drawtosave.png",
+      "path": "drawtosave/",
+      "tags": [
+        "Puzzel",
+        "36 levels",
+        "Tekenen"
+      ],
+      "progress": {
+        "storageKey": "freeapps.drawtosave.v1",
+        "unlockedField": "unlocked",
+        "starsField": "stars",
+        "total": 36,
+        "label": "Level"
+      }
+    },
+    {
+      "id": "birdy-flap",
+      "enabled": true,
+      "name": "Birdy Flap",
+      "description": "Tik om te flapperen en vlieg door de openingen tussen de torens. Haal medailles en speel nieuwe vogelkleuren vrij.",
+      "icon": "assets/icons/flappy.png",
+      "path": "flappy/",
+      "tags": [
+        "Reflex",
+        "Medailles",
+        "3 vogels"
+      ],
+      "progress": {
+        "storageKey": "freeapps.flappy.v1",
+        "unlockedField": "best",
+        "label": "Beste"
+      }
+    },
+    {
+      "id": "tangled",
+      "enabled": true,
+      "name": "Tangled",
+      "description": "Sleep de pinnetjes naar lege gaatjes tot geen enkel touw een ander touw meer kruist. 36 levels met sterren.",
+      "icon": "assets/icons/tanglerope.png",
+      "path": "tanglerope/",
+      "tags": [
+        "Puzzel",
+        "36 levels"
+      ],
+      "progress": {
+        "storageKey": "freeapps.tanglerope.v1",
+        "unlockedField": "unlocked",
+        "starsField": "stars",
+        "total": 36,
+        "label": "Level"
+      }
+    },
+    {
+      "id": "farmidle",
+      "enabled": true,
+      "name": "FarmIdle",
+      "description": "Oogst gewassen, houd kippen, koeien en schapen en verkoop alles op de markt. Breid je boerderij uit in 6 levels, ook als je offline bent.",
+      "icon": "assets/icons/idlefarm.png",
+      "path": "idlefarm/",
+      "tags": [
+        "Idle",
+        "Boerderij",
+        "6 levels"
+      ],
+      "progress": {
+        "storageKey": "freeapps.idlefarm.v1",
+        "unlockedField": "level",
+        "total": 6,
+        "label": "Boerderij"
+      }
+    },
+    {
+      "id": "mine-grid",
+      "enabled": true,
+      "name": "Mine Grid",
+      "description": "Graaf de tuin open zonder een molshoop te raken. Drie standen, vlaggen met een tik en optioneel zonder gokken.",
+      "icon": "assets/icons/minesweeper.png",
+      "path": "minesweeper/",
+      "tags": [
+        "Puzzel",
+        "3 standen"
+      ]
+    },
+    {
+      "id": "patience",
+      "enabled": true,
+      "name": "Patience",
+      "description": "Klassiek patience (Klondike): trek 1 of 3 kaarten, met ongedaan maken, hints en automatisch afmaken. Standaard alleen winbare spellen.",
+      "icon": "assets/icons/solitaire.png",
+      "path": "solitaire/",
+      "tags": [
+        "Kaarten",
+        "Klassiek"
+      ]
     }
   ]
 }

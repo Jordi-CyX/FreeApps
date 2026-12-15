@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Tangled – FreeApps</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Tangled: sleep de pinnetjes naar lege gaten tot geen enkel touw meer kruist. 36 levels. Geen advertenties, geen paywalls.">
+<meta name="theme-color" content="#2b1d14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tangled">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="../assets/icons/tanglerope.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Tangled spel"></canvas>
+
+<header id="hud">
+  <a id="home" class="ico" href="../" aria-label="Terug naar FreeApps">&#8962;</a>
+  <div class="chip" id="lvl">Level 1</div>
+  <button id="music" class="ico" aria-label="Muziek aan of uit" aria-pressed="true">&#9834;</button>
+  <button id="mute" class="ico" aria-label="Geluid aan of uit">🔊</button>
+</header>
+
+<div id="bar">
+  <div id="info"><span id="cross">Kruisingen 0</span><span id="moves">Zetten 0</span><span id="par">Doel 0</span></div>
+  <div id="btns">
+    <button id="btnUndo" class="pill" aria-label="Ongedaan maken"><b>↶</b><small>Ongedaan</small></button>
+    <button id="btnRestart" class="pill" aria-label="Level opnieuw beginnen"><b>↻</b><small>Opnieuw</small></button>
+    <button id="btnMenu" class="pill" aria-label="Kies een level"><b>☰</b><small>Levels</small></button>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<section id="menu" class="overlay">
+  <div class="card">
+    <h1 id="title">Tangled</h1>
+    <p class="modeinfo">Sleep een pinnetje naar een leeg gat. Zorg dat geen enkel touw meer een ander touw kruist. De rode stippen laten zien waar touwen kruisen. Alles gratis.</p>
+    <div class="lvhead"><span>Kies level</span><span id="lvlCount"></span></div>
+    <div id="levels" class="lvgrid" role="listbox" aria-label="Kies level"></div>
+    <button id="start" class="big">Speel level 1</button>
+  </div>
+  <footer>FreeApps – geen advertenties, geen paywalls</footer>
+</section>
+
+<section id="result" class="overlay hidden">
+  <div class="card">
+    <h2 id="resTitle">Level gehaald!</h2>
+    <div id="resStars" class="stars"></div>
+    <p id="resSub" class="tag"></p>
+    <button id="btnNext" class="big">Volgende level</button>
+    <button id="btnAgain" class="link">Opnieuw spelen</button>
+    <button id="resMenu" class="link">Levels</button>
+  </div>
+  <footer>FreeApps – geen advertenties, geen paywalls</footer>
+</section>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;background:#2b1d14">Tangled heeft JavaScript nodig.</p></noscript>
+<script src="levels.js"></script>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+<script src="../update-banner.js"></script>
+</body>
+</html>
