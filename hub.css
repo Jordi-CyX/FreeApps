@@ -1,4 +1,4 @@
-:root{--bg:#14173a;--glow:#3b2f9e;--accent:#ffb703;--card:rgba(255,255,255,.08);--text:#fff}
+:root{--bg:#e2a9f1;--glow:#f3d2fa;--accent:#ff3d9a;--accent-text:#fff;--card:rgba(255,255,255,.78);--card-border:rgba(255,255,255,.95);--tag:rgba(29,26,74,.09);--text:#1d1a4a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overscroll-behavior-y:none}
 body{min-height:100vh;min-height:100dvh;background:transparent}
@@ -6,27 +6,27 @@ body{min-height:100vh;min-height:100dvh;background:transparent}
 #bg.on{background-size:cover;background-position:center}
 main{max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 26px) calc(env(safe-area-inset-right) + 18px) calc(env(safe-area-inset-bottom) + 20px) calc(env(safe-area-inset-left) + 18px);display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 .top{text-align:center;margin-bottom:8px}
-.logo{border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.4);max-width:100%}
+.logo{border-radius:18px;max-width:100%}
 .logo.banner{width:100%;height:auto;max-height:200px;object-fit:cover;border-radius:22px}
 h1{margin:12px 0 4px;font-size:38px;font-weight:900;letter-spacing:.5px}
 .top p{margin:0;opacity:.85;font-size:15px}
 .sub{font-size:14px;text-transform:uppercase;letter-spacing:1.5px;opacity:.7;margin:22px 4px 10px;font-weight:700}
 .grid{display:grid;grid-template-columns:1fr;gap:14px}
 @media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-.card{display:flex;gap:14px;align-items:flex-start;color:inherit;text-decoration:none;background:var(--card);border:1.5px solid rgba(255,255,255,.18);border-radius:24px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .15s;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.card{display:flex;gap:14px;align-items:flex-start;color:inherit;text-decoration:none;background:var(--card);border:2px solid var(--card-border);border-radius:28px;padding:14px;box-shadow:0 8px 0 rgba(29,26,74,.14),0 14px 30px rgba(29,26,74,.14);transition:transform .15s;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 a.card:active{transform:scale(.98)}
-.icon{flex:0 0 96px;width:96px;height:96px;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,var(--accent),rgba(255,255,255,.25));display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.icon{flex:0 0 96px;width:96px;height:96px;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,var(--accent),rgba(255,255,255,.25));display:grid;place-items:center;box-shadow:0 4px 12px rgba(29,26,74,.25)}
 .icon img{width:100%;height:100%;display:block;object-fit:cover}
-.initial{font-size:44px;font-weight:900;color:rgba(0,0,0,.55)}
+.initial{font-size:44px;font-weight:900;color:rgba(29,26,74,.55)}
 .body{flex:1;min-width:0}
 h3{margin:2px 0 4px;font-size:22px;font-weight:900}
 .desc{margin:0 0 8px;font-size:15px;line-height:1.35;opacity:.88}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,.14)}
-.tag.prog{background:var(--accent);color:#2b1f00}
-.cta{display:inline-block;padding:0 20px;height:42px;line-height:42px;border-radius:21px;font-size:16px;font-weight:900;color:#2b1f00;background:var(--accent);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.tag{font-size:12px;font-weight:800;padding:4px 10px;border-radius:12px;background:var(--tag)}
+.tag.prog{background:var(--accent);color:var(--accent-text)}
+.cta{display:inline-block;padding:0 20px;height:42px;line-height:42px;border-radius:21px;font-size:16px;font-weight:900;color:var(--accent-text);background:var(--accent);box-shadow:0 4px 0 rgba(29,26,74,.35)}
 .soon{opacity:.55;filter:grayscale(.6);box-shadow:none;border-style:dashed;align-items:center}
-.soon .initial{color:rgba(255,255,255,.6)}
-.soon .icon{background:rgba(255,255,255,.08);box-shadow:none}
+.soon .initial{color:rgba(29,26,74,.45)}
+.soon .icon{background:var(--tag);box-shadow:none}
 footer{margin-top:auto;padding-top:26px;text-align:center;font-size:13px;font-weight:600;opacity:.75}
 .ns{padding:30px;text-align:center}

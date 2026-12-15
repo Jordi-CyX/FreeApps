@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>PuzzleJam – FreeApps</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="PuzzleJam: rijd alle auto's van de volle parkeerplaats. 60 levels. Geen advertenties, geen paywalls.">
+<meta name="theme-color" content="#2b3a55">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PuzzleJam">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="../assets/icons/puzzlejam.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="PuzzleJam spel"></canvas>
+
+<header id="hud">
+  <a id="home" class="ico" href="../" aria-label="Terug naar FreeApps">&#8962;</a>
+  <div class="chip" id="lvl">Level 1</div>
+  <div class="chip" id="bumps" title="Botsingen">💥 0</div>
+  <button id="mute" class="ico" aria-label="Geluid aan of uit">🔊</button>
+</header>
+
+<nav id="bar">
+  <button id="btnLevels" class="pill" aria-label="Levels">☰ Levels</button>
+  <button id="btnHint" class="pill hintb" aria-label="Hint">💡 Hint</button>
+  <button id="btnRestart" class="pill" aria-label="Opnieuw">↻ Opnieuw</button>
+</nav>
+<div id="toast" class="toast hidden"></div>
+
+<section id="menu" class="overlay">
+  <div class="card">
+    <h1>PuzzleJam</h1>
+    <p class="modeinfo">Rijd alle auto's van de volle parkeerplaats. Tik = vooruit, veeg = kies vooruit of achteruit.</p>
+    <div class="lvhead"><span>Kies level</span><span id="lvlCount"></span></div>
+    <div id="levels" class="lvgrid" role="listbox" aria-label="Kies level"></div>
+    <button id="start" class="big">Speel level 1</button>
+    <p id="hint" class="hint">0 botsingen = ★★★</p>
+  </div>
+  <footer>FreeApps – geen advertenties, geen paywalls</footer>
+</section>
+
+<section id="result" class="overlay hidden">
+  <div class="card">
+    <h2 id="resTitle">Level gehaald!</h2>
+    <div id="resStars" class="stars"></div>
+    <p id="resSub" class="tag"></p>
+    <button id="btnNext" class="big">Volgende</button>
+    <button id="btnAgain" class="big alt">Opnieuw</button>
+    <button id="btnMenu" class="link">Menu</button>
+  </div>
+  <footer>FreeApps – geen advertenties, geen paywalls</footer>
+</section>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;background:#2b3a55">PuzzleJam heeft JavaScript nodig.</p></noscript>
+<script src="levels.js"></script>
+<script src="game.js"></script>
+<script src="../update-banner.js"></script>
+</body>
+</html>

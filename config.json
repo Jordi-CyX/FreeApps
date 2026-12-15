@@ -4,11 +4,14 @@
   "sectionTitle": "Kies een game",
   "footer": "FreeApps – geen advertenties, geen paywalls",
   "colors": {
-    "background": "#14173a",
-    "backgroundGlow": "#3b2f9e",
-    "accent": "#ffb703",
-    "card": "rgba(255,255,255,0.08)",
-    "text": "#ffffff"
+    "background": "#e2a9f1",
+    "backgroundGlow": "#f3d2fa",
+    "accent": "#ff3d9a",
+    "card": "rgba(255,255,255,0.78)",
+    "text": "#1d1a4a",
+    "accentText": "#ffffff",
+    "cardBorder": "rgba(255,255,255,0.95)",
+    "tag": "rgba(29,26,74,0.09)"
   },
   "backgroundImage": "assets/background.png",
   "banner": "assets/banner.png",
@@ -55,6 +58,42 @@
         "starsField": "hatsByRest",
         "total": 6,
         "label": "Restaurant"
+      }
+    },
+    {
+      "id": "mergeblox",
+      "enabled": true,
+      "name": "MergeBlox",
+      "description": "Veeg en voeg blokjes samen tot 2048 en verder. Kies uit 4×4, 5×5, 6×6 of Tijdrace.",
+      "icon": "assets/icons/mergeblox.png",
+      "path": "mergeblox/",
+      "tags": [
+        "Puzzel",
+        "4 standen"
+      ],
+      "progress": {
+        "storageKey": "freeapps.mergeblox.v1",
+        "unlockedField": "bestTile",
+        "label": "Hoogste blok"
+      }
+    },
+    {
+      "id": "puzzlejam",
+      "enabled": true,
+      "name": "PuzzleJam",
+      "description": "Rijd alle auto's van de volle parkeerplaats. Tik of veeg, maar bots niet!",
+      "icon": "assets/icons/puzzlejam.png",
+      "path": "puzzlejam/",
+      "tags": [
+        "Puzzel",
+        "60 levels"
+      ],
+      "progress": {
+        "storageKey": "freeapps.puzzlejam.v1",
+        "unlockedField": "unlocked",
+        "starsField": "stars",
+        "total": 60,
+        "label": "Level"
       }
     }
   ]

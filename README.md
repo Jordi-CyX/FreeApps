@@ -3,11 +3,13 @@
 **Live:** https://jordi-cyx.github.io/FreeApps/  
 **Army Grow:** https://jordi-cyx.github.io/FreeApps/army-grow/  
 **FastFood:** https://jordi-cyx.github.io/FreeApps/fastfood/  
+**MergeBlox:** https://jordi-cyx.github.io/FreeApps/mergeblox/  
+**PuzzleJam:** https://jordi-cyx.github.io/FreeApps/puzzlejam/  
 **Repo:** https://github.com/Jordi-CyX/FreeApps
 
 Gratis mini-games **zonder advertenties, zonder paywalls en zonder tracking**. Alles is pure HTML/JS/Canvas, zonder externe libraries. Werkt offline (PWA) en is bedoeld voor GitHub Pages en iPhone Safari ("Zet op beginscherm").
 
-Games nu: **Army Grow** – poortjes-runner; **FastFood** – idle-restaurantgame (zoals Eatventure). Army Grow: (50 levels, 3 standen).
+Games nu: **Army Grow** – poortjes-runner; **FastFood** – idle-restaurantgame (zoals Eatventure); **MergeBlox** – 2048-achtige blokjes-merge (4 standen); **PuzzleJam** – parkeerpuzzel. Army Grow: (50 levels, 3 standen).
 
 ## Mapstructuur
 
@@ -16,6 +18,7 @@ index.html, hub.js, hub.css   De hub (game-kiezer)
 config.json                   ALLES wat je zonder code kunt aanpassen
 manifest.webmanifest          PWA-manifest (naam FreeApps)
 sw.js                         Service worker (offline)
+update-banner.js              Registreert sw.js + toont de update-melding (hub en alle games)
 assets/
   background.png              Achtergrondafbeelding hub (optioneel)
   banner.png                  Banner/logo bovenaan de hub (optioneel)
@@ -25,6 +28,9 @@ assets/
     apple-touch-icon.png      180x180, iPhone beginscherm
     army-grow.png             Icoon van de game-kaart (512x512)
 army-grow/                    De game (index.html, game.js, levels.js, style.css)
+fastfood/                      FastFood (index.html, data.js, sim.js, render.js, ui.js, style.css, icon-180.png)
+mergeblox/                    MergeBlox (index.html, logic.js, game.js, style.css, icon-180.png)
+puzzlejam/                    PuzzleJam (index.html, levels.js, game.js, style.css, icon-180.png)
 (tools/ en assets/raw/ staan alleen lokaal en zitten niet in deze repo, zie .gitignore)
 ```
 
@@ -74,6 +80,16 @@ Daarna in `sw.js` het getal van `CACHE` ophogen (bv. `freeapps-v3`), zodat telef
 
 Gebruik voor opslag een eigen localStorage-sleutel, bv. `freeapps.mijn-game.v1`.
 
+## Update-melding
+
+Zodra er een nieuwe versie live staat, verschijnt bovenaan de app een roze balk **"ER IS EEN NIEUWE VERSIE BESCHIKBAAR – Tik om te vernieuwen"**. Een tik laadt de app opnieuw met de nieuwe versie.
+
+- **Releasen = CACHE in sw.js verhogen** (bv. freeapps-v9 → freeapps-v10) en pushen. Zonder nieuwe CACHE-naam ziet de browser geen nieuwe service worker en komt er geen balk.
+- update-banner.js (geladen door de hub met <script src="update-banner.js"> en door elke game met <script src="../update-banner.js">) registreert de service worker, controleert bij het openen en zodra de app weer zichtbaar wordt (beginscherm-app) op een nieuwe versie, en toont de balk als er een nieuwe worker klaarstaat. Een nieuwe game moet dit script dus ook includen (en zelf geen service worker registreren).
+- De nieuwe service worker wacht (waiting) tot de gebruiker tikt; dan krijgt hij SKIP_WAITING, neemt hij het over en herlaadt de pagina precies één keer. Bij de allereerste installatie verschijnt er geen balk.
+- Voortgang staat in localStorage, dus herladen midden in een game is veilig.
+- Test (alleen lokaal): node tools/test-update.mjs (poort 9377/9378; simuleert een release door CACHE in de geserveerde sw.js te wijzigen).
+
 ## Hosten op GitHub Pages
 
 1. Maak een repo (bv. `FreeApps`) en zet de **inhoud van deze map** in de root.
@@ -98,6 +114,14 @@ Klanten komen binnen, gaan zitten en bestellen; koks koken aan de stations, ober
 
 Bestanden: `fastfood/` (`data.js` = restaurants/prijzen/doelen, `sim.js` = spellogica, `render.js` = tekenen, `ui.js` = interface), icoon `assets/icons/fastfood.png` (512×512; de generator `tools/make-fastfood-icon.py` is alleen lokaal, niet in de repo) en `fastfood/icon-180.png`. Opslag: localStorage `freeapps.fastfood.v1`.
 Debug: `fastfood/?bot=1&fast=20` (autopilot, 20× sneller). Balans zonder browser: `node tools/fastfood-balance.mjs 3` (alleen lokaal, niet in de repo). Test: `node tools/test-fastfood.mjs` (alleen lokaal, niet in de repo).
+
+## MergeBlox – spelen
+
+Veeg het bord om blokjes met hetzelfde getal samen te voegen tot **2048** en verder. Kies uit **4×4, 5×5, 6×6** of **Tijdrace**; de score en je beste score worden per stand bewaard in localStorage (`freeapps.mergeblox.v1`). Live: https://jordi-cyx.github.io/FreeApps/mergeblox/. Bestanden: `mergeblox/` (`logic.js` = spelregels, `game.js` = bord en interface) en icoon `assets/icons/mergeblox.png`.
+
+## PuzzleJam – spelen
+
+Rijd alle auto's van de volle parkeerplaats: tik of veeg, maar bots niet tegen een andere auto. **60 levels** met sterren; voortgang in localStorage (`freeapps.puzzlejam.v1`). Live: https://jordi-cyx.github.io/FreeApps/puzzlejam/. Bestanden: `puzzlejam/` (`levels.js` = levels, `game.js` = spel) en icoon `assets/icons/puzzlejam.png`.
 
 ## Testen
 

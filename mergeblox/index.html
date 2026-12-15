@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>MergeBlox – FreeApps</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="MergeBlox: veeg en voeg blokjes samen tot 2048 en verder. Geen advertenties, geen paywalls.">
+<meta name="theme-color" content="#3a1c8f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MergeBlox">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="../assets/icons/mergeblox.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <a id="home" class="ico" href="../" aria-label="Terug naar FreeApps">&#8592;</a>
+    <h1>MergeBlox</h1>
+    <button id="mute" class="ico" aria-label="Geluid aan of uit">🔊</button>
+    <button id="menuBtn" class="ico" aria-label="Kies een spelstand">&#9776;</button>
+  </header>
+
+  <section id="stats">
+    <div class="stat"><span>SCORE</span><b id="score">0</b></div>
+    <div class="stat"><span>BESTE</span><b id="best">0</b></div>
+    <div class="stat hidden" id="timeStat"><span>TIJD</span><b id="time">2:00</b></div>
+  </section>
+  <div id="modeLine"></div>
+
+  <main id="stage">
+    <div id="shake">
+      <div id="board" aria-label="Speelbord"></div>
+    </div>
+  </main>
+
+  <section id="actions">
+    <button id="undo" class="btn" aria-label="Zet terug">&#8630; Terug <i id="undoN">5</i></button>
+    <button id="newBtn" class="btn alt">&#10227; Nieuw</button>
+  </section>
+  <footer>FreeApps – geen advertenties, geen paywalls</footer>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="toast" class="hidden"></div>
+
+<section id="menu" class="overlay hidden">
+  <div class="card">
+    <h2>MergeBlox</h2>
+    <p class="tag">Veeg, voeg samen en haal 2048!</p>
+    <div id="modes" role="list"></div>
+    <button id="menuClose" class="big">Verder spelen</button>
+    <p class="note">Je spel en je beste scores worden bewaard op dit apparaat.</p>
+  </div>
+  <footer>FreeApps – geen advertenties, geen paywalls</footer>
+</section>
+
+<section id="dlg" class="overlay hidden">
+  <div class="card">
+    <h2 id="dlgTitle"></h2>
+    <p id="dlgText" class="tag"></p>
+    <div id="dlgBtns"></div>
+  </div>
+</section>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;background:#3a1c8f">MergeBlox heeft JavaScript nodig.</p></noscript>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+<script src="../update-banner.js"></script>
+</body>
+</html>

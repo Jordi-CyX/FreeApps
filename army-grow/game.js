@@ -739,9 +739,7 @@
   // debug / test hook (read-only info)
   window.ArmyGrow = { get mode() { return save.mode; }, get speed() { return data && data.speed; }, get state() { return state; }, get n() { return N; }, get level() { return level; }, get boss() { return B0; }, start: startGame, get save() { return save; } };
 
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    window.addEventListener('load', function () { navigator.serviceWorker.register('../sw.js').catch(function () {}); });
-  }
+  // service worker + update-melding: zie update-banner.js
   updateHud(); showMenu();
   requestAnimationFrame(function (t) { last = t; requestAnimationFrame(frame); });
 })();

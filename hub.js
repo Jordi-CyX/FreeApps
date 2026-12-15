@@ -32,6 +32,9 @@
     if (okColor(c.accent)) root.setProperty('--accent', c.accent);
     if (okColor(c.card)) root.setProperty('--card', c.card);
     if (okColor(c.text)) root.setProperty('--text', c.text);
+    if (okColor(c.accentText)) root.setProperty('--accent-text', c.accentText);
+    if (okColor(c.cardBorder)) root.setProperty('--card-border', c.cardBorder);
+    if (okColor(c.tag)) root.setProperty('--tag', c.tag);
     if (okColor(c.background)) { var tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.setAttribute('content', c.background); }
 
     if (cfg.title) { document.title = cfg.title; $('title').textContent = cfg.title; }
@@ -78,8 +81,6 @@
   }
   boot();
 
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
-  }
+  // service worker + update-melding: zie update-banner.js
   window.addEventListener('pageshow', function (e) { if (e.persisted) boot(); });
 })();

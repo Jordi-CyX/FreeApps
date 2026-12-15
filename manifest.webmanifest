@@ -8,8 +8,8 @@
   "id": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#14173a",
-  "theme_color": "#14173a",
+  "background_color": "#e2a9f1",
+  "theme_color": "#e2a9f1",
   "icons": [
     {
       "src": "assets/icons/app-192.png",
