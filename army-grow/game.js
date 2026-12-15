@@ -18,9 +18,9 @@
     var raw = localStorage.getItem(KEY);
     if (raw) {
       var o = JSON.parse(raw);
-      save.coins = o.coins || 0; save.muted = !!o.muted;
+      save.coins = isFinite(o.coins) && o.coins > 0 ? Math.floor(o.coins) : 0; save.muted = !!o.muted;
       if (MODE_KEYS.indexOf(o.mode) >= 0) save.mode = o.mode;
-      if (o.modes) { MODE_KEYS.forEach(function (m) { if (o.modes[m]) save.modes[m] = o.modes[m]; }); }
+      if (o.modes && typeof o.modes === 'object') { MODE_KEYS.forEach(function (m) { if (o.modes[m] && typeof o.modes[m] === 'object') save.modes[m] = o.modes[m]; }); }
       else {
         var un = o.unlocked || 1, st0 = o.stars || {};
         if (un >= 12 && st0[12]) un = 13;           // level 12 was the old last level
@@ -30,8 +30,8 @@
   } catch (e) {}
   MODE_KEYS.forEach(function (m) {
     var s = save.modes[m] || (save.modes[m] = {});
-    s.unlocked = Math.max(1, Math.min(TOTAL, s.unlocked || 1)); s.stars = s.stars || {};
-    s.level = Math.min(Math.max(1, s.level || 1), s.unlocked);
+    s.unlocked = Math.max(1, Math.min(TOTAL, Math.floor(+s.unlocked) || 1)); s.stars = s.stars && typeof s.stars === 'object' ? s.stars : {};
+    s.level = Math.min(Math.max(1, Math.floor(+s.level) || 1), s.unlocked);
   });
   function ms() { return save.modes[save.mode]; }
   function persist() {
@@ -262,7 +262,7 @@
     var k = e.key;
     if (k === 'ArrowLeft' || k === 'a' || k === 'A') { keyDir = -1; e.preventDefault(); }
     else if (k === 'ArrowRight' || k === 'd' || k === 'D') { keyDir = 1; e.preventDefault(); }
-    else if ((k === 'Enter' || k === ' ') && state === 'menu' && document.activeElement !== elSel) { e.preventDefault(); startGame(); }
+    else if ((k === 'Enter' || k === ' ') && state === 'menu' && !/^(BUTTON|SELECT|A)$/.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); startGame(); }
   });
   window.addEventListener('keyup', function (e) {
     var k = e.key;

@@ -73,7 +73,7 @@
   function openStaff() { openSheet('staff'); }
   function btn(act, label, cost, extra) {
     var can = cost <= FF.state().coins && isFinite(cost);
-    return '<button class="buy" data-act="' + act + '"' + (can ? '' : ' disabled') + '>' + label + (isFinite(cost) ? '<small>🪙 ' + fmt(cost) + '</small>' : '<small>Max</small>') + '</button>' + (extra || '');
+    return '<button class="buy" data-act="' + act + '"' + (can ? '' : ' disabled') + '>' + label + (isFinite(cost) ? '<small>🪙 ' + FF.fmtCost(cost) + '</small>' : '<small>Max</small>') + '</button>' + (extra || '');
   }
   function sheetHTML() {
     var S = FF.state(), d = FF.def(), k = sheet.kind, h = '';
@@ -114,7 +114,7 @@
       rows.forEach(function (o) {
         var can = o[4] <= S.coins; key += '|' + o[3] + can;
         h += '<div class="row"><div class="ri">' + o[1] + '</div><div class="rb"><b>' + o[2] + '</b><small>' + o[3] + '</small></div>' +
-          (o[5] ? '<button class="buy" disabled>Max</button>' : '<button class="buy" data-act="' + o[0] + '"' + (can ? '' : ' disabled') + '>' + (o[0] === 'chef' || o[0] === 'waiter' ? 'Inhuren' : o[0] === 'table' ? 'Kopen' : 'Upgraden') + '<small>🪙 ' + fmt(o[4]) + '</small></button>') + '</div>';
+          (o[5] ? '<button class="buy" disabled>Max</button>' : '<button class="buy" data-act="' + o[0] + '"' + (can ? '' : ' disabled') + '>' + (o[0] === 'chef' || o[0] === 'waiter' ? 'Inhuren' : o[0] === 'table' ? 'Kopen' : 'Upgraden') + '<small>🪙 ' + FF.fmtCost(o[4]) + '</small></button>') + '</div>';
       });
       return { key: key, html: h };
     }

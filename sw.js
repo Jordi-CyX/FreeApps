@@ -1,5 +1,5 @@
 /* FreeApps service worker – offline spelen. Verhoog CACHE bij elke release zodat oude bestanden vervangen worden. */
-const CACHE = 'freeapps-v10';
+const CACHE = 'freeapps-v11';
 const ASSETS = [
   './', 'index.html', 'hub.css', 'hub.js', 'update-banner.js', 'config.json', 'manifest.webmanifest',
   'assets/background.png', 'assets/banner.png',

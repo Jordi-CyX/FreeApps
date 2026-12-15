@@ -111,18 +111,26 @@
 
   // Grote getallen: 1.2K, 3.4M, 5.6B, 7.8T, daarna aa, ab, ...
   var SUF = ['', 'K', 'M', 'B', 'T'];
-  FF.fmt = function (x) {
-    if (!isFinite(x)) return '∞';
-    if (x < 0) return '-' + FF.fmt(-x);
-    if (x < 1000) return x < 10 && x % 1 ? x.toFixed(1).replace('.', ',') : String(Math.floor(x));
-    var e = Math.floor(Math.log10(x) / 3), s;
+  // mode: 'floor' (standaard, voor munten: nooit meer tonen dan je hebt) of 'ceil' (voor prijzen: nooit minder tonen dan het kost),
+  // zodat 'genoeg munten op het scherm' ook echt 'genoeg munten' betekent.
+  function fmtNum(x, rnd) {
+    var v = x, e = 0;
+    if (x >= 1000) { e = Math.floor(Math.log10(x) / 3); v = x / Math.pow(1000, e); }
+    var d = x < 1000 ? (x < 10 ? 1 : 0) : v >= 100 ? 0 : v >= 10 ? 1 : 2, f = Math.pow(10, d);
+    var r = rnd(v * f + (rnd === Math.ceil ? -1e-9 : 1e-9)) / f;
+    if (r >= 1000) { r /= 1000; e++; d = 2; }          // 999,9K omhoog afgerond wordt 1M (en 999,9 wordt 1K)
+    var str = d ? r.toFixed(d).replace(/0+$/, '').replace(/\.$/, '') : String(Math.round(r));
+    var s;
     if (e < SUF.length) s = SUF[e];
     else { var k = e - SUF.length; s = String.fromCharCode(97 + Math.floor(k / 26) % 26) + String.fromCharCode(97 + k % 26); }
-    var v = x / Math.pow(1000, e);
-    var str = v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2);
-    str = str.replace(/\.?0+$/, '');
     return str.replace('.', ',') + s;
+  }
+  FF.fmt = function (x, mode) {
+    if (!isFinite(x)) return '∞';
+    if (x < 0) return '-' + FF.fmt(-x, mode);
+    return fmtNum(x, mode === 'ceil' ? Math.ceil : Math.floor);
   };
+  FF.fmtCost = function (x) { return FF.fmt(x, 'ceil'); };
   FF.fmtTime = function (sec) {
     sec = Math.max(0, Math.round(sec));
     var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;

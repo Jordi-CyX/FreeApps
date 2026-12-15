@@ -61,7 +61,7 @@
           var can = S.coins >= FF.unlockCost(i);
           ctx.fillStyle = can ? '#2bb24c' : 'rgba(0,0,0,.55)'; rr(ctx, sx - bw / 2 + 2, top + bh - 18, bw - 4, 16, 8); ctx.fill();
           ctx.fillStyle = '#fff'; ctx.font = 'bold 10px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(FF.fmt(FF.unlockCost(i)), sx, top + bh - 10);
+          ctx.fillText(FF.fmtCost(FF.unlockCost(i)), sx, top + bh - 10);
           if (can) { ctx.strokeStyle = '#2bb24c'; ctx.lineWidth = 2.5; rr(ctx, sx - bw / 2 - 2, top - 2 + bounce * 0.3, bw + 4, bh + 4, 11); ctx.stroke(); }
         }
         ctx.globalAlpha = 1;

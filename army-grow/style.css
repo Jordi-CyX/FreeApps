@@ -6,7 +6,7 @@ canvas{position:fixed;left:0;top:0;display:block;touch-action:none}
 .hidden{display:none!important}
 
 #hud{position:fixed;left:0;right:0;top:0;display:flex;gap:8px;align-items:center;
-  padding:calc(var(--sat,env(safe-area-inset-top)) + 10px) calc(env(safe-area-inset-right) + 12px) 10px calc(env(safe-area-inset-left) + 12px);pointer-events:none;z-index:5}
+  padding:calc(var(--sat,env(safe-area-inset-top)) + 10px) calc(env(safe-area-inset-right) + 12px) 10px calc(env(safe-area-inset-left) + 12px);pointer-events:none;z-index:11}
 #hud>*{pointer-events:auto}
 .ico{width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.38);color:#fff;font-size:22px;line-height:42px;text-align:center;text-decoration:none;cursor:pointer;padding:0;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 #mute{margin-left:auto}
@@ -17,7 +17,7 @@ canvas{position:fixed;left:0;top:0;display:block;touch-action:none}
 .overlay{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
   padding:calc(var(--sat,env(safe-area-inset-top)) + 70px) 20px calc(env(safe-area-inset-bottom) + 14px);
   background:linear-gradient(rgba(10,15,50,.55),rgba(10,15,50,.15) 70%,rgba(10,15,50,.5))}
-#result{justify-content:center;padding-top:calc(var(--sat,env(safe-area-inset-top)) + 20px);background:rgba(10,15,50,.55)}
+#result{justify-content:center;padding-top:calc(var(--sat,env(safe-area-inset-top)) + 60px);background:rgba(10,15,50,.55)}
 .card{width:min(360px,100%);text-align:center;background:rgba(20,30,90,.72);border:2px solid rgba(255,255,255,.25);border-radius:28px;padding:22px 20px 20px;
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 14px 40px rgba(0,0,0,.35);animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
