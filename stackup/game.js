@@ -8,7 +8,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var MEDAL_NAMES = ['', 'Brons', 'Zilver', 'Goud', 'Platina'];
 
-  document.title = GAME_NAME + ' – FreeApps';
+  document.title = GAME_NAME + ' – CyX Arcade';
   $('title').textContent = GAME_NAME;
   var am = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (am) am.content = GAME_NAME;
 

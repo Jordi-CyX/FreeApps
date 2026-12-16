@@ -1,7 +1,7 @@
-/* FreeApps service worker – offline spelen. Verhoog CACHE bij elke release zodat oude bestanden vervangen worden.
+/* CyX Arcade service worker – offline spelen. Verhoog CACHE bij elke release zodat oude bestanden vervangen worden.
    v14: bij installatie alleen de "schil" (hub + iconen) vooraf opslaan; games worden pas opgeslagen als ze geladen worden
    (runtime cache-first). Zo is de eerste start na een update veel sneller. */
-const CACHE = 'freeapps-v14';
+const CACHE = 'freeapps-v15';
 // Schil: hub-bestanden, gedeelde scripts, app-iconen en alle tegel-iconen.
 const SHELL = [
   './', 'index.html', 'hub.css', 'hub.js', 'update-banner.js', 'music.js', 'config.json', 'manifest.webmanifest',

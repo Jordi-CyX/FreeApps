@@ -1,4 +1,4 @@
-/* Army Grow – FreeApps. Vanilla JS + Canvas 2D, pseudo-3D. No libraries, no network. */
+/* Army Grow – CyX Arcade. Vanilla JS + Canvas 2D, pseudo-3D. No libraries, no network. */
 (function () {
   'use strict';
   var LV = window.ArmyLevels, TOTAL = LV.TOTAL;
@@ -11,7 +11,7 @@
 
   /* ---------- save ---------- */
   /* v2: voortgang per stand (makkelijk/normaal/moeilijk). Oude opslag (v1) wordt naar "normaal" gemigreerd.
-     De velden unlocked/stars bovenaan blijven staan (beste van alle standen) voor de FreeApps-hub. */
+     De velden unlocked/stars bovenaan blijven staan (beste van alle standen) voor de CyX Arcade-hub. */
   var MODES = LV.MODES, MODE_KEYS = ['easy', 'normal', 'hard'];
   var save = { coins: 0, muted: false, mode: 'normal', modes: {} };
   try {

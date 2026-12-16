@@ -1,10 +1,10 @@
-/* FreeApps hub – alles komt uit config.json (zie README.md). */
+/* CyX Arcade hub – alles komt uit config.json (zie README.md). */
 (function () {
   'use strict';
   // Noodconfig als config.json niet geladen kan worden (bv. direct van bestand geopend)
   var FALLBACK = {
-    title: 'FreeApps', subtitle: 'Gratis games. Geen advertenties. Geen paywalls.', sectionTitle: 'Kies een game',
-    footer: 'FreeApps – geen advertenties, geen paywalls', colors: {},
+    title: 'CyX Arcade', subtitle: 'Games uit de ads. Zonder ads.', sectionTitle: 'Kies een game',
+    footer: 'CyX Arcade – geen advertenties, geen paywalls', colors: {},
     games: [{ id: 'army-grow', name: 'Army Grow', description: 'Kies de beste poortjes, laat je leger groeien en versla de baas.', icon: 'assets/icons/army-grow.png', path: 'army-grow/' }]
   };
   var $ = function (id) { return document.getElementById(id); };

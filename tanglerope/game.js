@@ -4,7 +4,7 @@
   var TR = window.TRLogic, LEVELS = window.TR_LEVELS || [], NL = LEVELS.length, KEY = 'freeapps.tanglerope.v1', NAME = TR.NAME;
   var BOT = /[?&]bot=1/.test(location.search);
   function $(id) { return document.getElementById(id); }
-  document.title = NAME + ' – FreeApps'; $('title').textContent = NAME;
+  document.title = NAME + ' – CyX Arcade'; $('title').textContent = NAME;
   var ROPE = ['#ff6b6b', '#ffd23f', '#4dd0e1', '#a5e05a', '#c792ea', '#ff9f43', '#f78fb3', '#7fb3ff', '#e8e8e8', '#ff8a65', '#80cbc4', '#dce775'];
   var PEG = ['#e8553e', '#f2b632', '#2aa7b8', '#6fae2e', '#8e5cc2', '#e07b1f', '#d9568a', '#3f78d6', '#cfcfcf', '#c9542f', '#3f948c', '#9aa62e'];
 

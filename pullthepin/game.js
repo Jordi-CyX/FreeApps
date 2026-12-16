@@ -1,4 +1,4 @@
-/* Pin Fall – FreeApps. Trek de pinnen in de goede volgorde. Vanilla JS + Canvas 2D, geen externe bestanden. */
+/* Pin Fall – CyX Arcade. Trek de pinnen in de goede volgorde. Vanilla JS + Canvas 2D, geen externe bestanden. */
 (function () {
   'use strict';
   var PT = window.PTLogic, LV = window.PTLevels || [], KEY = 'freeapps.pullthepin.v1', NL = LV.length, WW = PT.W, WH = PT.H;

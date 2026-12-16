@@ -1,4 +1,4 @@
-/* MergeBlox – 2048-achtige mergepuzzel voor FreeApps. Geen advertenties, geen paywalls. */
+/* MergeBlox – 2048-achtige mergepuzzel voor CyX Arcade. Geen advertenties, geen paywalls. */
 (function () {
   'use strict';
   var L = window.MBLogic;

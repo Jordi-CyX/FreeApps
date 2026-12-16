@@ -1,4 +1,4 @@
-/* Commander Force – FreeApps. Teken één route voor je leger, versla de rode vesting. Vanilla JS + Canvas 2D. */
+/* Commander Force – CyX Arcade. Teken één route voor je leger, versla de rode vesting. Vanilla JS + Canvas 2D. */
 (function () {
   'use strict';
   var CF = window.CFLogic, KEY = 'freeapps.commanderforce.v1', NL = CF.NLEVELS, WW = CF.WW, WH = CF.WH, BASE = CF.BASE, HQP = CF.HQP, TICK = CF.TICK;

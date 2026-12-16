@@ -5,7 +5,7 @@
   var MZ = window.MZLogic, NL = MZ.NLEVELS, KEY = 'freeapps.mazy.v1';
   var BOT = /[?&]bot=1/.test(location.search);
   function $(id) { return document.getElementById(id); }
-  document.title = GAME_NAME + ' – FreeApps'; $('title').textContent = GAME_NAME;
+  document.title = GAME_NAME + ' – CyX Arcade'; $('title').textContent = GAME_NAME;
 
   /* ---------- opslag ---------- */
   var save = { v: 1, unlocked: 1, stars: {}, coins: {}, level: 1, muted: false, musicOff: false };

@@ -6,7 +6,7 @@
   function $$(q, r) { return Array.prototype.slice.call((r || document).querySelectorAll(q)); }
   var view = $('#view'), s, tab = 0, sigNow = '', lastFrame = Date.now(), lastSave = 0, armReset = 0, toastT = 0;
 
-  document.title = IF.NAME + ' – FreeApps';
+  document.title = IF.NAME + ' – CyX Arcade';
   function load() { var raw = null; try { raw = JSON.parse(localStorage.getItem(IF.KEY)); } catch (e) {} return IF.sanitize(raw, Date.now()); }
   function save() { try { s.last = Date.now(); localStorage.setItem(IF.KEY, JSON.stringify(s)); } catch (e) {} }
 

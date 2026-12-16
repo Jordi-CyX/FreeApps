@@ -4,7 +4,7 @@
   var L = window.SolitaireLogic, NAME = L.NAME, KEY = 'freeapps.solitaire.v1';
   var BOT = /[?&]bot=1/.test(location.search);
   function $(id) { return document.getElementById(id); }
-  document.title = NAME + ' – FreeApps'; $('title').textContent = NAME;
+  document.title = NAME + ' – CyX Arcade'; $('title').textContent = NAME;
   var SUITS = ['\u2665', '\u2666', '\u2663', '\u2660'], RANKS = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'B', 'V', 'H'];
 
   /* ---------- opslag ---------- */

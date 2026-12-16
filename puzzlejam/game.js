@@ -1,4 +1,4 @@
-/* PuzzleJam – FreeApps. Parkeerpuzzel: rijd alle auto's van de volle parkeerplaats. Vanilla JS + Canvas 2D. */
+/* PuzzleJam – CyX Arcade. Parkeerpuzzel: rijd alle auto's van de volle parkeerplaats. Vanilla JS + Canvas 2D. */
 (function () {
   'use strict';
   var LEVELS = window.PJ_LEVELS || [], NL = LEVELS.length;

@@ -1,4 +1,4 @@
-/* Draw to Save – FreeApps. DOM-vrije spelregels + zelfgemaakte 2D-physics (vaste tijdstap, deterministisch).
+/* Draw to Save – CyX Arcade. DOM-vrije spelregels + zelfgemaakte 2D-physics (vaste tijdstap, deterministisch).
    Wereld: 360 x 560 eenheden, y wijst omlaag. De getekende lijn is één star lichaam (rij cirkels, straal LR) met zwaartekracht;
    terrein is statisch (polygonen), bijen zijn stuurbare agents die om de lijn en het terrein heen glijden. */
 (function (root, factory) {

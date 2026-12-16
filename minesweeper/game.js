@@ -5,7 +5,7 @@
   var MS = window.MSLogic, KEY = 'freeapps.minesweeper.v1';
   var BOT = /[?&]bot=1/.test(location.search);
   function $(id) { return document.getElementById(id); }
-  document.title = GAME_NAME + ' – FreeApps'; $('title').textContent = GAME_NAME;
+  document.title = GAME_NAME + ' – CyX Arcade'; $('title').textContent = GAME_NAME;
   var mt = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (mt) mt.content = GAME_NAME;
 
   /* ---------- opslag ---------- */

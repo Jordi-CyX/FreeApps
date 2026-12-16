@@ -1,4 +1,4 @@
-/* Saving Lines – FreeApps. Teken één lijn, bescherm het hondje tegen de bijen. Vanilla JS + Canvas 2D. */
+/* Saving Lines – CyX Arcade. Teken één lijn, bescherm het hondje tegen de bijen. Vanilla JS + Canvas 2D. */
 (function () {
   'use strict';
   var L = window.DTSLogic, LV = window.DTSLevels, KEY = 'freeapps.drawtosave.v1', NL = LV.count, WW = L.WW, WH = L.WH, DT = L.DT, DUR = L.DURATION;

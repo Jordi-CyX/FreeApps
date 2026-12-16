@@ -1,4 +1,4 @@
-/* FreeApps – muziekmodule: simpele, zelfgemaakte achtergrondmuziek, procedureel met WebAudio (geen audiobestanden).
+/* CyX Arcade – muziekmodule: simpele, zelfgemaakte achtergrondmuziek, procedureel met WebAudio (geen audiobestanden).
    Gebruik in een game (na ../music.js):
      FAMusic.attachButton(document.getElementById('music'), {
        get: function () { return !save.musicOff; },                 // huidige voorkeur (opgeslagen in de game)

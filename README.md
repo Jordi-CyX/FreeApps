@@ -1,24 +1,24 @@
-# FreeApps
+# CyX Arcade
 
-**Live:** https://jordi-cyx.github.io/FreeApps/  
-**Army Grow:** https://jordi-cyx.github.io/FreeApps/army-grow/  
-**FastFood:** https://jordi-cyx.github.io/FreeApps/fastfood/  
-**MergeBlox:** https://jordi-cyx.github.io/FreeApps/mergeblox/  
-**PuzzleJam:** https://jordi-cyx.github.io/FreeApps/puzzlejam/  
-**Commander Force:** https://jordi-cyx.github.io/FreeApps/commander-force/  
-**Pin Fall:** https://jordi-cyx.github.io/FreeApps/pullthepin/  
-**Mixin':** https://jordi-cyx.github.io/FreeApps/watersort/  
-**Screw Loose:** https://jordi-cyx.github.io/FreeApps/screwjam/  
-**Saving Lines:** https://jordi-cyx.github.io/FreeApps/drawtosave/  
-**Birdy Flap:** https://jordi-cyx.github.io/FreeApps/flappy/  
-**Tangled:** https://jordi-cyx.github.io/FreeApps/tanglerope/  
-**FarmIdle:** https://jordi-cyx.github.io/FreeApps/idlefarm/  
-**Mine Grid:** https://jordi-cyx.github.io/FreeApps/minesweeper/  
-**Patience:** https://jordi-cyx.github.io/FreeApps/solitaire/  
-**Mazy:** https://jordi-cyx.github.io/FreeApps/mazy/  
-**Stack Up:** https://jordi-cyx.github.io/FreeApps/stackup/  
-**Park Builder:** https://jordi-cyx.github.io/FreeApps/parkbuilder/  
-**Helix Drop:** https://jordi-cyx.github.io/FreeApps/helixdrop/  
+**Live:** https://cyxarcade.com/  
+**Army Grow:** https://cyxarcade.com/army-grow/  
+**FastFood:** https://cyxarcade.com/fastfood/  
+**MergeBlox:** https://cyxarcade.com/mergeblox/  
+**PuzzleJam:** https://cyxarcade.com/puzzlejam/  
+**Commander Force:** https://cyxarcade.com/commander-force/  
+**Pin Fall:** https://cyxarcade.com/pullthepin/  
+**Mixin':** https://cyxarcade.com/watersort/  
+**Screw Loose:** https://cyxarcade.com/screwjam/  
+**Saving Lines:** https://cyxarcade.com/drawtosave/  
+**Birdy Flap:** https://cyxarcade.com/flappy/  
+**Tangled:** https://cyxarcade.com/tanglerope/  
+**FarmIdle:** https://cyxarcade.com/idlefarm/  
+**Mine Grid:** https://cyxarcade.com/minesweeper/  
+**Patience:** https://cyxarcade.com/solitaire/  
+**Mazy:** https://cyxarcade.com/mazy/  
+**Stack Up:** https://cyxarcade.com/stackup/  
+**Park Builder:** https://cyxarcade.com/parkbuilder/  
+**Helix Drop:** https://cyxarcade.com/helixdrop/  
 **Repo:** https://github.com/Jordi-CyX/FreeApps
 
 Gratis mini-games **zonder advertenties, zonder paywalls en zonder tracking**. Alles is pure HTML/JS/Canvas, zonder externe libraries. Werkt offline (PWA) en is bedoeld voor GitHub Pages en iPhone Safari ("Zet op beginscherm").
@@ -30,7 +30,7 @@ Games nu: **Army Grow** – poortjes-runner; **FastFood** – idle-restaurantgam
 ```
 index.html, hub.js, hub.css   De hub (game-kiezer)
 config.json                   ALLES wat je zonder code kunt aanpassen
-manifest.webmanifest          PWA-manifest (naam FreeApps)
+manifest.webmanifest          PWA-manifest (naam CyX Arcade)
 sw.js                         Service worker (offline; alleen de hub-schil vooraf, games bij eerste keer openen)
 update-banner.js              Registreert sw.js + toont de update-melding (hub en alle games)
 assets/
@@ -102,7 +102,7 @@ Daarna in `sw.js` het getal van `CACHE` ophogen (bv. `freeapps-v3`), zodat telef
 ## Een nieuwe game toevoegen
 
 1. Maak een map, bv. `mijn-game/`, met een `index.html` (en eigen js/css). Gebruik **alleen relatieve paden** (`game.js`, niet `/game.js`).
-2. Voeg een home-knop toe: `<a href="../">Terug naar FreeApps</a>`, en kopieer de `html.fa-banner`-regels uit een andere game (zie *Update-melding*) zodat de update-balk de knop niet bedekt.
+2. Voeg een home-knop toe: `<a href="../">Terug naar CyX Arcade</a>`, en kopieer de `html.fa-banner`-regels uit een andere game (zie *Update-melding*) zodat de update-balk de knop niet bedekt.
 3. Zet een icoon neer: `assets/icons/mijn-game.png` (512×512).
 4. Voeg een blok toe aan `games` in `config.json`:
    ```json
@@ -130,7 +130,7 @@ Zodra er een nieuwe versie live staat, verschijnt bovenaan de app een roze balk 
 1. Maak een repo (bv. `FreeApps`) en zet de **inhoud van deze map** in de root.
 2. Settings → Pages → Branch `main`, map `/ (root)`.
 3. Je hub staat op `https://<gebruiker>.github.io/FreeApps/`. Army Grow op `.../FreeApps/army-grow/`.
-4. iPhone: open de hub in Safari → Deel → **Zet op beginscherm**. Dat installeert **FreeApps**.
+4. iPhone: open de hub in Safari → Deel → **Zet op beginscherm**. Dat installeert **CyX Arcade**.
 
 ## Army Grow – spelen
 
@@ -152,63 +152,63 @@ Debug: `fastfood/?bot=1&fast=20` (autopilot, 20× sneller). Balans zonder browse
 
 ## MergeBlox – spelen
 
-Veeg het bord om blokjes met hetzelfde getal samen te voegen tot **2048** en verder. Kies uit **4×4, 5×5, 6×6** of **Tijdrace**; de score en je beste score worden per stand bewaard in localStorage (`freeapps.mergeblox.v1`). Live: https://jordi-cyx.github.io/FreeApps/mergeblox/. Bestanden: `mergeblox/` (`logic.js` = spelregels, `game.js` = bord en interface) en icoon `assets/icons/mergeblox.png`.
+Veeg het bord om blokjes met hetzelfde getal samen te voegen tot **2048** en verder. Kies uit **4×4, 5×5, 6×6** of **Tijdrace**; de score en je beste score worden per stand bewaard in localStorage (`freeapps.mergeblox.v1`). Live: https://cyxarcade.com/mergeblox/. Bestanden: `mergeblox/` (`logic.js` = spelregels, `game.js` = bord en interface) en icoon `assets/icons/mergeblox.png`.
 
 ## PuzzleJam – spelen
 
-Rijd alle auto's van de volle parkeerplaats: tik of veeg, maar bots niet tegen een andere auto. **60 levels** met sterren; voortgang in localStorage (`freeapps.puzzlejam.v1`). Live: https://jordi-cyx.github.io/FreeApps/puzzlejam/. Bestanden: `puzzlejam/` (`levels.js` = levels, `game.js` = spel) en icoon `assets/icons/puzzlejam.png`.
+Rijd alle auto's van de volle parkeerplaats: tik of veeg, maar bots niet tegen een andere auto. **60 levels** met sterren; voortgang in localStorage (`freeapps.puzzlejam.v1`). Live: https://cyxarcade.com/puzzlejam/. Bestanden: `puzzlejam/` (`levels.js` = levels, `game.js` = spel) en icoon `assets/icons/puzzlejam.png`.
 
 ## Pin Fall – spelen
 
-Trek de pinnen in de goede volgorde, zodat het goud bij de held valt en lava en bommen bij hem wegblijven. **45 levels** met sterren (minder pinnen = meer sterren), hints met munten. Voortgang in localStorage (`freeapps.pullthepin.v1`). Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/pullthepin/. Bestanden: `pullthepin/` (levels.js, logic.js, game.js, style.css) en icoon `assets/icons/pullthepin.png`.
+Trek de pinnen in de goede volgorde, zodat het goud bij de held valt en lava en bommen bij hem wegblijven. **45 levels** met sterren (minder pinnen = meer sterren), hints met munten. Voortgang in localStorage (`freeapps.pullthepin.v1`). Eigen muziek met een aan/uit-knop (🎵). Live: https://cyxarcade.com/pullthepin/. Bestanden: `pullthepin/` (levels.js, logic.js, game.js, style.css) en icoon `assets/icons/pullthepin.png`.
 
 ## Mixin' – spelen
 
-Tik op een buisje en daarna op een ander buisje om de kleuren over te gieten, tot elk buisje maar één kleur heeft. **60 levels** met sterren, ongedaan maken, een extra buisje en optionele symbolen op de kleuren voor kleurenblinden. Voortgang in localStorage (`freeapps.watersort.v1`). Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/watersort/. Bestanden: `watersort/` (levels.js, logic.js, game.js, style.css) en icoon `assets/icons/watersort.png`.
+Tik op een buisje en daarna op een ander buisje om de kleuren over te gieten, tot elk buisje maar één kleur heeft. **60 levels** met sterren, ongedaan maken, een extra buisje en optionele symbolen op de kleuren voor kleurenblinden. Voortgang in localStorage (`freeapps.watersort.v1`). Eigen muziek met een aan/uit-knop (🎵). Live: https://cyxarcade.com/watersort/. Bestanden: `watersort/` (levels.js, logic.js, game.js, style.css) en icoon `assets/icons/watersort.png`.
 
 ## Screw Loose – spelen
 
-Tik de losse schroeven eruit: drie van dezelfde kleur vullen een doos, de plaatjes vallen weg. Past een schroef nergens, dan gaat hij in de bak van 5 – is die vol, dan heb je verloren. **48 levels** met sterren (minder boosters = meer sterren), gratis terugzetten en extra plek. Voortgang in localStorage (`freeapps.screwjam.v1`). Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/screwjam/. Bestanden: `screwjam/` (table.js, logic.js, game.js, style.css) en icoon `assets/icons/screwjam.png`.
+Tik de losse schroeven eruit: drie van dezelfde kleur vullen een doos, de plaatjes vallen weg. Past een schroef nergens, dan gaat hij in de bak van 5 – is die vol, dan heb je verloren. **48 levels** met sterren (minder boosters = meer sterren), gratis terugzetten en extra plek. Voortgang in localStorage (`freeapps.screwjam.v1`). Eigen muziek met een aan/uit-knop (🎵). Live: https://cyxarcade.com/screwjam/. Bestanden: `screwjam/` (table.js, logic.js, game.js, style.css) en icoon `assets/icons/screwjam.png`.
 
 ## Saving Lines – spelen
 
-Teken één lijn om het hondje te beschermen en laat los: de bijen komen! Overleef 10 seconden. **36 levels** met spijkers, water en bewegende platforms; met hint en een sneller-knop. Voortgang in localStorage (`freeapps.drawtosave.v1`). Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/drawtosave/. Bestanden: `drawtosave/` (levels.js, logic.js, game.js, style.css) en icoon `assets/icons/drawtosave.png`.
+Teken één lijn om het hondje te beschermen en laat los: de bijen komen! Overleef 10 seconden. **36 levels** met spijkers, water en bewegende platforms; met hint en een sneller-knop. Voortgang in localStorage (`freeapps.drawtosave.v1`). Eigen muziek met een aan/uit-knop (🎵). Live: https://cyxarcade.com/drawtosave/. Bestanden: `drawtosave/` (levels.js, logic.js, game.js, style.css) en icoon `assets/icons/drawtosave.png`.
 
 ## Birdy Flap – spelen
 
-Tik, klik of druk op spatie om te flapperen en vlieg door de openingen tussen de torens; elke opening is een punt. Haal **medailles** en speel nieuwe vogelkleuren vrij (**3 vogels**). Het hoogste aantal punten (`best`) staat in localStorage (`freeapps.flappy.v1`) en wordt op de hub als "Beste" getoond. Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/flappy/. Bestanden: `flappy/` (logic.js, game.js, style.css) en icoon `assets/icons/flappy.png`.
+Tik, klik of druk op spatie om te flapperen en vlieg door de openingen tussen de torens; elke opening is een punt. Haal **medailles** en speel nieuwe vogelkleuren vrij (**3 vogels**). Het hoogste aantal punten (`best`) staat in localStorage (`freeapps.flappy.v1`) en wordt op de hub als "Beste" getoond. Eigen muziek met een aan/uit-knop (🎵). Live: https://cyxarcade.com/flappy/. Bestanden: `flappy/` (logic.js, game.js, style.css) en icoon `assets/icons/flappy.png`.
 
 ## Tangled – spelen
 
-Sleep de pinnetjes naar lege gaatjes tot geen enkel touw een ander touw meer kruist (rode stippen laten de kruisingen zien). **36 levels** met sterren en ongedaan maken. Voortgang in localStorage (`freeapps.tanglerope.v1`). Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/tanglerope/. Bestanden: `tanglerope/` (levels.js, logic.js, game.js, style.css) en icoon `assets/icons/tanglerope.png`.
+Sleep de pinnetjes naar lege gaatjes tot geen enkel touw een ander touw meer kruist (rode stippen laten de kruisingen zien). **36 levels** met sterren en ongedaan maken. Voortgang in localStorage (`freeapps.tanglerope.v1`). Eigen muziek met een aan/uit-knop (🎵). Live: https://cyxarcade.com/tanglerope/. Bestanden: `tanglerope/` (levels.js, logic.js, game.js, style.css) en icoon `assets/icons/tanglerope.png`.
 
 ## FarmIdle – spelen
 
-Oogst gewassen, houd kippen, koeien en schapen en verkoop alles op de markt. Breid je boerderij uit in **6 levels**; je verdient tot 2 uur offline door. Voortgang in localStorage (`freeapps.idlefarm.v1`); het hub-label toont je boerderij-level. Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/idlefarm/. Bestanden: `idlefarm/` (logic.js, game.js, style.css) en icoon `assets/icons/idlefarm.png`.
+Oogst gewassen, houd kippen, koeien en schapen en verkoop alles op de markt. Breid je boerderij uit in **6 levels**; je verdient tot 2 uur offline door. Voortgang in localStorage (`freeapps.idlefarm.v1`); het hub-label toont je boerderij-level. Eigen muziek met een aan/uit-knop (🎵). Live: https://cyxarcade.com/idlefarm/. Bestanden: `idlefarm/` (logic.js, game.js, style.css) en icoon `assets/icons/idlefarm.png`.
 
 ## Mine Grid – spelen
 
-Graaf de tuin open zonder een molshoop te raken. **3 standen** (Makkelijk, Normaal, Moeilijk), vlaggen met een lange tik of de Vlag-knop, en optioneel "zonder gokken". Beste tijden staan in localStorage (`freeapps.minesweeper.v1`); de game heeft geen level-voortgang en dus geen `progress` in config.json. Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/minesweeper/. Bestanden: `minesweeper/` (logic.js, game.js, style.css) en icoon `assets/icons/minesweeper.png`.
+Graaf de tuin open zonder een molshoop te raken. **3 standen** (Makkelijk, Normaal, Moeilijk), vlaggen met een lange tik of de Vlag-knop, en optioneel "zonder gokken". Beste tijden staan in localStorage (`freeapps.minesweeper.v1`); de game heeft geen level-voortgang en dus geen `progress` in config.json. Eigen muziek met een aan/uit-knop (🎵). Live: https://cyxarcade.com/minesweeper/. Bestanden: `minesweeper/` (logic.js, game.js, style.css) en icoon `assets/icons/minesweeper.png`.
 
 ## Patience – spelen
 
-Klassiek patience (Klondike): sleep kaarten of tik erop en bouw de vier stapels van aas tot heer. Trek **1 of 3 kaarten**, met onbeperkt ongedaan maken, hints en automatisch afmaken; standaard krijg je alleen winbare spellen. Statistieken in localStorage (`freeapps.solitaire.v1`); geen level-voortgang, dus geen `progress` in config.json. Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/solitaire/. Bestanden: `solitaire/` (logic.js, game.js, style.css) en icoon `assets/icons/solitaire.png`.
+Klassiek patience (Klondike): sleep kaarten of tik erop en bouw de vier stapels van aas tot heer. Trek **1 of 3 kaarten**, met onbeperkt ongedaan maken, hints en automatisch afmaken; standaard krijg je alleen winbare spellen. Statistieken in localStorage (`freeapps.solitaire.v1`); geen level-voortgang, dus geen `progress` in config.json. Eigen muziek met een aan/uit-knop (🎵). Live: https://cyxarcade.com/solitaire/. Bestanden: `solitaire/` (logic.js, game.js, style.css) en icoon `assets/icons/solitaire.png`.
 
 ## Mazy – spelen
 
-Veeg of sleep je poppetje door het doolhof naar de uitgang, of gebruik de pijltjestoetsen. Verzamel onderweg muntjes en haal de uitgang snel voor 3 sterren. **40 levels** die steeds groter worden. Voortgang in localStorage (`freeapps.mazy.v1`). Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/mazy/. Bestanden: `mazy/` (logic.js, game.js, style.css) en icoon `assets/icons/mazy.png`. Categorie in config.json: `Puzzel`.
+Veeg of sleep je poppetje door het doolhof naar de uitgang, of gebruik de pijltjestoetsen. Verzamel onderweg muntjes en haal de uitgang snel voor 3 sterren. **40 levels** die steeds groter worden. Voortgang in localStorage (`freeapps.mazy.v1`). Eigen muziek met een aan/uit-knop (🎵). Live: https://cyxarcade.com/mazy/. Bestanden: `mazy/` (logic.js, game.js, style.css) en icoon `assets/icons/mazy.png`. Categorie in config.json: `Puzzel`.
 
 ## Stack Up – spelen
 
-Een blok schuift heen en weer: tik, klik of druk op spatie om het op de toren te laten vallen. Wat uitsteekt wordt afgesneden; een perfecte drop houdt je blok even breed en drie perfecte drops op rij maken de toren weer breder. Haal **medailles**. Je hoogste score (`best`) staat in localStorage (`freeapps.stackup.v1`) en wordt op de hub als "Beste" getoond; geen levels, dus geen `total` in config.json. Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/stackup/. Bestanden: `stackup/` (logic.js, game.js, style.css) en icoon `assets/icons/stackup.png`. Categorie in config.json: `Reflex & actie`.
+Een blok schuift heen en weer: tik, klik of druk op spatie om het op de toren te laten vallen. Wat uitsteekt wordt afgesneden; een perfecte drop houdt je blok even breed en drie perfecte drops op rij maken de toren weer breder. Haal **medailles**. Je hoogste score (`best`) staat in localStorage (`freeapps.stackup.v1`) en wordt op de hub als "Beste" getoond; geen levels, dus geen `total` in config.json. Eigen muziek met een aan/uit-knop (🎵). Live: https://cyxarcade.com/stackup/. Bestanden: `stackup/` (logic.js, game.js, style.css) en icoon `assets/icons/stackup.png`. Categorie in config.json: `Reflex & actie`.
 
 ## Park Builder – spelen
 
-Bouw je eigen pretpark met attracties en kraampjes, ontvang bezoekers, huur personeel in en pas de entreeprijs aan. Breid je park uit in **6 levels** (van Buurtparkje tot Wereldpark); je verdient ook offline door. Voortgang in localStorage (`freeapps.parkbuilder.v1`); het hub-label toont je park-level. Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/parkbuilder/. Bestanden: `parkbuilder/` (logic.js, game.js, style.css) en icoon `assets/icons/parkbuilder.png`. Categorie in config.json: `Idle & bouwen`.
+Bouw je eigen pretpark met attracties en kraampjes, ontvang bezoekers, huur personeel in en pas de entreeprijs aan. Breid je park uit in **6 levels** (van Buurtparkje tot Wereldpark); je verdient ook offline door. Voortgang in localStorage (`freeapps.parkbuilder.v1`); het hub-label toont je park-level. Eigen muziek met een aan/uit-knop (🎵). Live: https://cyxarcade.com/parkbuilder/. Bestanden: `parkbuilder/` (logic.js, game.js, style.css) en icoon `assets/icons/parkbuilder.png`. Categorie in config.json: `Idle & bouwen`.
 
 ## Helix Drop – spelen
 
-Een bal stuitert op een toren van ringen. Sleep of veeg opzij (of gebruik de pijltjestoetsen) om de toren te draaien en laat de bal door de gaten vallen. Raak je een rood vakje, dan is de poging voorbij. Val je door 3 ringen achter elkaar zonder te stuiteren, dan komt de bal in vuur en sloopt hij de volgende ringen. Elk level heeft 12 ringen; hogere levels hebben minder gaten en meer rood. Je hoogste score (`best`) en je hoogste level staan in localStorage (`freeapps.helixdrop.v1`); de hub toont "Beste". Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/helixdrop/. Bestanden: `helixdrop/` (logic.js, game.js, style.css) en icoon `assets/icons/helixdrop.png`. Categorie in config.json: `Reflex & actie`.
+Een bal stuitert op een toren van ringen. Sleep of veeg opzij (of gebruik de pijltjestoetsen) om de toren te draaien en laat de bal door de gaten vallen. Raak je een rood vakje, dan is de poging voorbij. Val je door 3 ringen achter elkaar zonder te stuiteren, dan komt de bal in vuur en sloopt hij de volgende ringen. Elk level heeft 12 ringen; hogere levels hebben minder gaten en meer rood. Je hoogste score (`best`) en je hoogste level staan in localStorage (`freeapps.helixdrop.v1`); de hub toont "Beste". Eigen muziek met een aan/uit-knop (🎵). Live: https://cyxarcade.com/helixdrop/. Bestanden: `helixdrop/` (logic.js, game.js, style.css) en icoon `assets/icons/helixdrop.png`. Categorie in config.json: `Reflex & actie`.
 
 ## Testen
 
@@ -232,7 +232,7 @@ Teken **één route** voor je groene leger (begin bij je kazerne onderaan, sleep
 
 **Kazerne**: met de munten die je verdient (levelbeloning, munten onderweg, troostprijs bij een nederlaag) upgrade je tussen de levels **Startleger** (12 + 3 per niveau), **Legerkracht** (+8% per niveau) en **Muntenbonus** (+12% per niveau), elk tot niveau 10. Sterren: 1★ gewonnen, 2★ en 3★ voor een goede route (veel soldaten over).
 
-**45 levels** in 5 werelden (elke 10e level en level 45 hebben een baas-vesting). **Standen**: Makkelijk (vijanden ×0,8), Normaal, Moeilijk (vijanden ×1,15). Voortgang, munten, upgrades en stand staan in localStorage (`freeapps.commanderforce.v1`). Live: https://jordi-cyx.github.io/FreeApps/commander-force/. Bestanden: `commander-force/` (`logic.js` = regels, simulatie en level-generator zonder DOM; `table.js` = vaste level-tabel die door `tools/make-commander-table.mjs` (alleen lokaal, niet in de repo) wordt gegenereerd; `game.js` = tekenen, invoer, geluid en menu's) en icoon `assets/icons/commander-force.png`.
+**45 levels** in 5 werelden (elke 10e level en level 45 hebben een baas-vesting). **Standen**: Makkelijk (vijanden ×0,8), Normaal, Moeilijk (vijanden ×1,15). Voortgang, munten, upgrades en stand staan in localStorage (`freeapps.commanderforce.v1`). Live: https://cyxarcade.com/commander-force/. Bestanden: `commander-force/` (`logic.js` = regels, simulatie en level-generator zonder DOM; `table.js` = vaste level-tabel die door `tools/make-commander-table.mjs` (alleen lokaal, niet in de repo) wordt gegenereerd; `game.js` = tekenen, invoer, geluid en menu's) en icoon `assets/icons/commander-force.png`.
 
 Alle levels zijn winbaar: de generator zoekt per level een vijand-sterkte waarbij ca. 34% (level 1) tot 14% (level 45) van de mogelijke routes wint, met de upgrades die een gemiddelde speler dan heeft (level 1–4 zonder upgrades). Alleen de levelbeloning is genoeg om op dat niveau te blijven. Test (alleen lokaal): `node tools/test-commanderforce.mjs`.
 

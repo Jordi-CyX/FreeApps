@@ -146,11 +146,11 @@
       return { key: gk, html: h };
     }
     if (k === 'settings') {
-      h += '<div class="sh"><div class="big">⚙️</div><div><h2>Instellingen</h2><p>FastFood · FreeApps</p></div></div>';
+      h += '<div class="sh"><div class="big">⚙️</div><div><h2>Instellingen</h2><p>FastFood · CyX Arcade</p></div></div>';
       h += '<div class="row"><div class="ri">' + (S.muted ? '🔇' : '🔊') + '</div><div class="rb"><b>Geluid</b><small>' + (S.muted ? 'Uit' : 'Aan') + '</small></div><button class="buy alt" style="margin:0" data-act="mute">' + (S.muted ? 'Aanzetten' : 'Uitzetten') + '</button></div>';
       h += '<div class="stats"><div class="stat"><small>Totaal verdiend</small><b>' + fmt(S.totalEarned) + '</b></div><div class="stat"><small>Sterren</small><b>⭐ ' + S.stars + '</b></div><div class="stat"><small>Speeltijd</small><b>' + FF.fmtTime(S.playTime) + '</b></div></div>';
       h += '<button class="buy red" data-act="reset">Opnieuw beginnen</button>';
-      h += '<p class="note">Voortgang wordt automatisch op dit toestel bewaard.<br>FreeApps – geen advertenties, geen paywalls.</p>';
+      h += '<p class="note">Voortgang wordt automatisch op dit toestel bewaard.<br>CyX Arcade – geen advertenties, geen paywalls.</p>';
       return { key: k + S.muted + Math.floor(S.playTime / 10), html: h };
     }
     return { key: '', html: '' };

@@ -1,4 +1,4 @@
-/* FreeApps – "nieuwe versie beschikbaar"-balk + service worker-registratie.
+/* CyX Arcade – "nieuwe versie beschikbaar"-balk + service worker-registratie.
    Gebruik: <script src="update-banner.js"> (hub) of <script src="../update-banner.js"> (games).
    Het pad naar sw.js wordt afgeleid van de URL van dit script, dus het werkt overal. */
 (function () {

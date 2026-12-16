@@ -7,7 +7,7 @@
   var view = $('#view'), s, tab = 0, sigNow = '', lastFrame = Date.now(), lastSave = 0, armReset = 0, toastT = 0;
   var PEEP = ['🚶', '🧒', '👩', '🧑', '👴', '👧', '🧔', '👱‍♀️'];
 
-  document.title = PB.NAME + ' – FreeApps';
+  document.title = PB.NAME + ' – CyX Arcade';
   function load() { var raw = null; try { raw = JSON.parse(localStorage.getItem(PB.KEY)); } catch (e) {} return PB.sanitize(raw, Date.now()); }
   function save() { try { s.last = Date.now(); localStorage.setItem(PB.KEY, JSON.stringify(s)); } catch (e) {} }
 
