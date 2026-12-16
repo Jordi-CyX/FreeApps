@@ -131,6 +131,16 @@
       bassline: [0, 3, 4, 4, 0, 3, 4, 0], bassSteps: [0, 1, 2],
       perc: 'x...o...o...x...o...o...'
     },
+    helixdrop: { // draaiend en stuiterend: vlot tempo, springerige melodie, mixolydische kleur
+      tempo: 128, swing: 0.06, root: 64, scale: [0, 2, 4, 5, 7, 9, 10], sub: 2,
+      lead: { wave: 'triangle', vol: 0.22, len: 0.5 }, bass: { wave: 'sine', vol: 0.3, len: 0.4 },
+      melody: [0, null, 4, 7, null, 7, 4, null, 5, null, 4, 2, null, 2, '.', null,
+               2, null, 5, 9, null, 9, 5, null, 4, null, 2, 4, null, 0, '.', null,
+               7, null, 9, 7, null, 5, 7, null, 9, null, 10, 9, null, 7, '.', null,
+               5, null, 4, 5, null, 2, 4, null, 2, null, 1, 2, null, 0, '.', null],
+      bassline: [0, 5, 3, 4, 0, 5, 6, 4], bassSteps: [0, 1.5, 2, 3.5],
+      perc: 'x..ko..kx..ko.k.'
+    },
   };
 
   var AC = null, ctx = null, master = null, noiseBuf = null;

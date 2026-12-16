@@ -18,6 +18,7 @@
 **Mazy:** https://jordi-cyx.github.io/FreeApps/mazy/  
 **Stack Up:** https://jordi-cyx.github.io/FreeApps/stackup/  
 **Park Builder:** https://jordi-cyx.github.io/FreeApps/parkbuilder/  
+**Helix Drop:** https://jordi-cyx.github.io/FreeApps/helixdrop/  
 **Repo:** https://github.com/Jordi-CyX/FreeApps
 
 Gratis mini-games **zonder advertenties, zonder paywalls en zonder tracking**. Alles is pure HTML/JS/Canvas, zonder externe libraries. Werkt offline (PWA) en is bedoeld voor GitHub Pages en iPhone Safari ("Zet op beginscherm").
@@ -30,7 +31,7 @@ Games nu: **Army Grow** – poortjes-runner; **FastFood** – idle-restaurantgam
 index.html, hub.js, hub.css   De hub (game-kiezer)
 config.json                   ALLES wat je zonder code kunt aanpassen
 manifest.webmanifest          PWA-manifest (naam FreeApps)
-sw.js                         Service worker (offline)
+sw.js                         Service worker (offline; alleen de hub-schil vooraf, games bij eerste keer openen)
 update-banner.js              Registreert sw.js + toont de update-melding (hub en alle games)
 assets/
   background.png              Achtergrondafbeelding hub (optioneel)
@@ -59,6 +60,7 @@ solitaire/                    Patience (index.html, logic.js, game.js, style.css
 mazy/                         Mazy (index.html, logic.js, game.js, style.css, icon-180.png)
 stackup/                      Stack Up (index.html, logic.js, game.js, style.css, icon-180.png)
 parkbuilder/                  Park Builder (index.html, logic.js, game.js, style.css, icon-180.png)
+helixdrop/                    Helix Drop (index.html, logic.js, game.js, style.css, icon-180.png)
 (tools/ en assets/raw/ staan alleen lokaal en zitten niet in deze repo, zie .gitignore)
 ```
 
@@ -83,6 +85,8 @@ Per game: `name`, `description`, `icon` (pad naar plaatje), `path` (map van de g
 
 Bovenaan de hub staat een keuzemenu waarmee je games per categorie filtert. De categorie komt uit `category` per game (bv. `"Puzzel"`, `"Reflex & actie"`, `"Idle & bouwen"`, `"Klassiekers"`); het menu toont alleen categorieën die bestaan, met het aantal games, en onthoudt de laatste keuze (localStorage `freeapps.hub.category`). Games zonder `category` staan alleen onder "Alle games". De volgorde in het menu is vast: Puzzel, Reflex & actie, Idle & bouwen, Klassiekers; onbekende categorieën komen daarna in de volgorde van config.json (zie `PREF` in hub.js).
 
+**Favorieten:** elke tegel heeft rechtsboven een ster. Tik op de ster om een game favoriet te maken of weer te verwijderen (de game gaat daarbij niet open). Favorieten staan in localStorage (`freeapps.hub.favorites`, een lijst met game-ids). Zodra er minstens één favoriet is, staat in het keuzemenu direct na "Alle games" de optie "Favorieten (n)". In de andere weergaven staan je favorieten bovenaan. Staat het menu op Favorieten en verwijder je de laatste favoriet, dan springt het terug naar "Alle games".
+
 Ontbreekt een plaatje (achtergrond, banner of icoon)? Dan valt de hub netjes terug: zonder achtergrond/banner wordt de standaardkleur/het app-icoon getoond, en een game zonder icoon krijgt een gekleurd vakje met de beginletter. Alle paden zijn **relatief**, dus het werkt op een GitHub Pages-subpad.
 
 ### Plaatjes vervangen (bv. door Canva-ontwerpen)
@@ -105,7 +109,7 @@ Daarna in `sw.js` het getal van `CACHE` ophogen (bv. `freeapps-v3`), zodat telef
    { "id": "mijn-game", "name": "Mijn Game", "description": "Korte uitleg.",
      "icon": "assets/icons/mijn-game.png", "path": "mijn-game/", "tags": ["Puzzel"] }
    ```
-5. Zet de bestanden van de game in de lijst `ASSETS` in `sw.js` (zodat hij offline werkt) en verhoog `CACHE`.
+5. Zet het icoon `assets/icons/mijn-game.png` in de lijst `SHELL` in `sw.js` en verhoog `CACHE`. De bestanden van de game zelf hoeven niet in `sw.js`: de service worker slaat ze automatisch op zodra iemand de game voor het eerst opent. Bestaat het icoon nog niet, zet het dan in `OPTIONAL` in plaats van `SHELL`; een ontbrekend bestand daar breekt de installatie niet.
 6. Commit en push. Klaar.
 
 Gebruik voor opslag een eigen localStorage-sleutel, bv. `freeapps.mijn-game.v1`.
@@ -202,6 +206,10 @@ Een blok schuift heen en weer: tik, klik of druk op spatie om het op de toren te
 
 Bouw je eigen pretpark met attracties en kraampjes, ontvang bezoekers, huur personeel in en pas de entreeprijs aan. Breid je park uit in **6 levels** (van Buurtparkje tot Wereldpark); je verdient ook offline door. Voortgang in localStorage (`freeapps.parkbuilder.v1`); het hub-label toont je park-level. Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/parkbuilder/. Bestanden: `parkbuilder/` (logic.js, game.js, style.css) en icoon `assets/icons/parkbuilder.png`. Categorie in config.json: `Idle & bouwen`.
 
+## Helix Drop – spelen
+
+Een bal stuitert op een toren van ringen. Sleep of veeg opzij (of gebruik de pijltjestoetsen) om de toren te draaien en laat de bal door de gaten vallen. Raak je een rood vakje, dan is de poging voorbij. Val je door 3 ringen achter elkaar zonder te stuiteren, dan komt de bal in vuur en sloopt hij de volgende ringen. Elk level heeft 12 ringen; hogere levels hebben minder gaten en meer rood. Je hoogste score (`best`) en je hoogste level staan in localStorage (`freeapps.helixdrop.v1`); de hub toont "Beste". Eigen muziek met een aan/uit-knop (🎵). Live: https://jordi-cyx.github.io/FreeApps/helixdrop/. Bestanden: `helixdrop/` (logic.js, game.js, style.css) en icoon `assets/icons/helixdrop.png`. Categorie in config.json: `Reflex & actie`.
+
 ## Testen
 
 (Alleen lokaal, niet in de repo.) `node tools/test.mjs` (vereist Google Chrome) start een lokale server, test hub, config-fallbacks, offline cache, opslag-migratie, snelheden en speelt levels op elke stand met een bot (o.a. level 50 Moeilijk); maakt screenshots op 390×844.
@@ -227,3 +235,12 @@ Teken **één route** voor je groene leger (begin bij je kazerne onderaan, sleep
 **45 levels** in 5 werelden (elke 10e level en level 45 hebben een baas-vesting). **Standen**: Makkelijk (vijanden ×0,8), Normaal, Moeilijk (vijanden ×1,15). Voortgang, munten, upgrades en stand staan in localStorage (`freeapps.commanderforce.v1`). Live: https://jordi-cyx.github.io/FreeApps/commander-force/. Bestanden: `commander-force/` (`logic.js` = regels, simulatie en level-generator zonder DOM; `table.js` = vaste level-tabel die door `tools/make-commander-table.mjs` (alleen lokaal, niet in de repo) wordt gegenereerd; `game.js` = tekenen, invoer, geluid en menu's) en icoon `assets/icons/commander-force.png`.
 
 Alle levels zijn winbaar: de generator zoekt per level een vijand-sterkte waarbij ca. 34% (level 1) tot 14% (level 45) van de mogelijke routes wint, met de upgrades die een gemiddelde speler dan heeft (level 1–4 zonder upgrades). Alleen de levelbeloning is genoeg om op dat niveau te blijven. Test (alleen lokaal): `node tools/test-commanderforce.mjs`.
+
+## Offline en service worker (sinds v14)
+
+- Bij de installatie slaat `sw.js` alleen de **schil** op: de hub (`index.html`, `hub.js`, `hub.css`, `config.json`, manifest), `update-banner.js`, `music.js`, de achtergrond en banner, de app-iconen en alle tegel-iconen in `assets/icons/` (lijst `SHELL`). Daardoor start de app na een update veel sneller dan toen alle 140 bestanden vooraf werden gedownload.
+- De bestanden van een game worden pas opgeslagen als de game geladen wordt. Bij het openen van een gamepagina haalt de service worker ook de bestanden op die in de HTML van die pagina staan (`src`/`href`). Een game die je eerder online hebt geopend, werkt daarna offline. Een game die je nog nooit hebt geopend, werkt offline niet; je komt dan terug op de hub.
+- Bij een update (nieuwe `CACHE`-naam) worden eerder opgeslagen games overgenomen naar de nieuwe cache, zodat ze offline blijven werken. De schil komt vers uit de installatie.
+- Opgeslagen bestanden worden direct uit de cache gegeven en op de achtergrond ververst. `config.json` wordt eerst van het netwerk gehaald.
+- Een ontbrekend bestand in `SHELL` of `OPTIONAL` breekt de installatie niet.
+

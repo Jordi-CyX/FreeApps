@@ -49,6 +49,7 @@
       function () { logo.onerror = function () { logo.style.display = 'none'; }; });
 
     allGames = (cfg.games || []).filter(function (g) { return g && g.enabled !== false && g.path; });
+    favs = readFavs();
     soonCfg = cfg.soonCard;
     buildFilter();
     showGames();
@@ -56,7 +57,29 @@
 
   // ---- categoriefilter (keuzemenu boven de tegels)
   var CAT_KEY = 'freeapps.hub.category', ALL = '__all__';
-  var allGames = [], soonCfg = null, chosen = ALL;
+  var FAV_KEY = 'freeapps.hub.favorites', FAVS = '__fav__'; // favorieten: lijst met game-ids
+  var allGames = [], soonCfg = null, chosen = ALL, favs = [];
+  function gid(g) { return String(g.id || g.path || ''); }
+  function readFavs() {
+    try { var a = JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); return Array.isArray(a) ? a.filter(function (x) { return typeof x === 'string'; }) : []; }
+    catch (e) { return []; }
+  }
+  function saveFavs() { try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (e) {} }
+  function isFav(g) { return favs.indexOf(gid(g)) >= 0; }
+  function favGames() { return allGames.filter(isFav); }
+  // favorieten eerst, verder de oorspronkelijke volgorde (stabiel)
+  function favFirst(list) { return list.filter(isFav).concat(list.filter(function (g) { return !isFav(g); })); }
+  function toggleFav(g) {
+    var id = gid(g), i = favs.indexOf(id);
+    if (i >= 0) favs.splice(i, 1); else favs.push(id);
+    saveFavs();
+    buildFilter();
+    showGames();
+    // focus terug op dezelfde ster (de tegels zijn opnieuw opgebouwd)
+    var btns = document.querySelectorAll('#games .fav'), b = null;
+    for (var k = 0; k < btns.length; k++) if (btns[k].getAttribute('data-id') === id) b = btns[k];
+    if (b && b.focus) { try { b.focus({ preventScroll: true }); } catch (e) { b.focus(); } }
+  }
   function catOf(g) { return typeof g.category === 'string' ? g.category.trim() : ''; }
   function readCat() { try { return localStorage.getItem(CAT_KEY) || ''; } catch (e) { return ''; } }
   function saveCat(v) { try { if (v === ALL) localStorage.removeItem(CAT_KEY); else localStorage.setItem(CAT_KEY, v); } catch (e) {} }
@@ -68,17 +91,20 @@
     order = PREF.filter(function (c) { return c in count; }).concat(order.filter(function (c) { return PREF.indexOf(c) < 0; }));
     sel.innerHTML = '';
     var o = el('option', null, 'Alle games (' + allGames.length + ')'); o.value = ALL; sel.appendChild(o);
+    var nf = favGames().length;
+    if (nf > 0) { var of_ = el('option', null, 'Favorieten (' + nf + ')'); of_.value = FAVS; sel.appendChild(of_); } // alleen tonen als er favorieten zijn
     order.forEach(function (c) { var op = el('option', null, c + ' (' + count[c] + ')'); op.value = c; sel.appendChild(op); });
     var stored = readCat();
-    chosen = stored && count[stored] ? stored : ALL; // opgeslagen categorie bestaat niet meer -> Alle games
+    chosen = stored && count[stored] ? stored : (stored === FAVS && nf > 0 ? FAVS : ALL); // opgeslagen categorie bestaat niet meer (of geen favorieten meer) -> Alle games
     sel.value = chosen;
     box.hidden = order.length === 0;
     if (!sel._faBound) { sel._faBound = true; sel.addEventListener('change', function () { chosen = sel.value || ALL; saveCat(chosen); showGames(); }); }
   }
   function showGames() {
     var root2 = $('games'); root2.innerHTML = '';
-    var list = chosen === ALL ? allGames : allGames.filter(function (g) { return catOf(g) === chosen; });
-    var empty = $('empty'); if (empty) empty.hidden = list.length > 0;
+    var list = chosen === ALL ? allGames : chosen === FAVS ? favGames() : allGames.filter(function (g) { return catOf(g) === chosen; });
+    list = favFirst(list);
+    var empty = $('empty'); if (empty) { empty.hidden = list.length > 0; empty.textContent = chosen === FAVS ? 'Je hebt nog geen favorieten. Tik op de ster bij een game.' : 'In deze categorie staan nog geen games. Kies een andere categorie.'; }
     list.forEach(function (g) {
       var a = el('a', 'card'); a.href = g.path; a.setAttribute('role', 'listitem'); a.setAttribute('aria-label', (g.name || g.id) + ' spelen');
       if (catOf(g)) a.setAttribute('data-category', catOf(g));
@@ -92,7 +118,17 @@
       var pr = progressText(g.progress); if (pr) meta.appendChild(el('span', 'tag prog', pr));
       if (meta.childNodes.length) body.appendChild(meta);
       body.appendChild(el('span', 'cta', 'Speel nu ▶'));
-      a.appendChild(ic); a.appendChild(body); root2.appendChild(a);
+      a.appendChild(ic); a.appendChild(body);
+      var wrap = el('div', 'tile'); wrap.setAttribute('role', 'presentation');
+      var fav = isFav(g), star = el('button', 'fav' + (fav ? ' on' : ''), fav ? '\u2605' : '\u2606');
+      star.type = 'button'; star.setAttribute('data-id', gid(g));
+      star.setAttribute('aria-pressed', fav ? 'true' : 'false');
+      star.setAttribute('aria-label', (fav ? 'Verwijder ' : 'Voeg ') + (g.name || g.id) + (fav ? ' uit favorieten' : ' toe aan favorieten'));
+      star.setAttribute('title', fav ? 'Uit favorieten halen' : 'Favoriet maken');
+      (function (game, btn) {
+        btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); toggleFav(game); });
+      })(g, star);
+      wrap.appendChild(a); wrap.appendChild(star); root2.appendChild(wrap);
     });
     var sc = soonCfg;
     if (chosen === ALL && (!sc || sc.enabled !== false)) {

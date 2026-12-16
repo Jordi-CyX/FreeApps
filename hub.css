@@ -42,3 +42,14 @@ html.fa-banner body{padding-top:var(--fa-banner-h)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .empty{margin:0 0 14px;padding:18px;text-align:center;font-weight:700;background:var(--card);border:2px dashed var(--card-border);border-radius:22px}
 [hidden]{display:none!important}
+
+/* Favorieten: ster-knop rechtsboven op elke tegel (v14) */
+.tile{position:relative;display:flex;flex-direction:column;min-width:0}
+.tile>a.card{flex:1}
+a.card h3{padding-right:40px}
+.fav{position:absolute;top:6px;right:6px;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:transparent;color:rgba(29,26,74,.38);font-size:30px;line-height:48px;text-align:center;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font-family:inherit}
+.fav::before{content:"";position:absolute;inset:4px;border-radius:50%;background:rgba(255,255,255,.55);z-index:-1}
+.fav{z-index:1}
+.fav.on{color:#f5a800;text-shadow:0 1px 0 rgba(29,26,74,.25)}
+.fav:active{transform:scale(.9)}
+.fav:focus-visible{outline:3px solid var(--accent);outline-offset:0}

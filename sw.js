@@ -1,74 +1,145 @@
-/* FreeApps service worker – offline spelen. Verhoog CACHE bij elke release zodat oude bestanden vervangen worden. */
-const CACHE = 'freeapps-v13';
-const ASSETS = [
-  './', 'index.html', 'hub.css', 'hub.js', 'update-banner.js', 'config.json', 'manifest.webmanifest',
+/* FreeApps service worker – offline spelen. Verhoog CACHE bij elke release zodat oude bestanden vervangen worden.
+   v14: bij installatie alleen de "schil" (hub + iconen) vooraf opslaan; games worden pas opgeslagen als ze geladen worden
+   (runtime cache-first). Zo is de eerste start na een update veel sneller. */
+const CACHE = 'freeapps-v14';
+// Schil: hub-bestanden, gedeelde scripts, app-iconen en alle tegel-iconen.
+const SHELL = [
+  './', 'index.html', 'hub.css', 'hub.js', 'update-banner.js', 'music.js', 'config.json', 'manifest.webmanifest',
   'assets/background.png', 'assets/banner.png',
-  'assets/icons/app-192.png', 'assets/icons/app-512.png', 'assets/icons/app-maskable-512.png', 'assets/icons/apple-touch-icon.png', 'assets/icons/army-grow.png', 'assets/icons/fastfood.png',
-  // Army Grow
-  'army-grow/', 'army-grow/index.html', 'army-grow/style.css', 'army-grow/game.js', 'army-grow/levels.js',
-  // FastFood
-  'fastfood/', 'fastfood/index.html', 'fastfood/style.css', 'fastfood/data.js', 'fastfood/sim.js', 'fastfood/render.js', 'fastfood/ui.js', 'fastfood/icon-180.png',
-  // MergeBlox
-  'mergeblox/', 'mergeblox/index.html', 'mergeblox/style.css', 'mergeblox/logic.js', 'mergeblox/game.js', 'mergeblox/icon-180.png', 'assets/icons/mergeblox.png',
-  // PuzzleJam
-  'assets/icons/puzzlejam.png', 'puzzlejam/', 'puzzlejam/index.html', 'puzzlejam/style.css', 'puzzlejam/levels.js', 'puzzlejam/game.js', 'puzzlejam/icon-180.png',
-  // Commander Force
-  'assets/icons/commander-force.png', 'commander-force/', 'commander-force/index.html', 'commander-force/style.css', 'commander-force/table.js', 'commander-force/logic.js', 'commander-force/game.js', 'commander-force/icon-180.png',
-  // Gedeelde muziek (alle games)
-  'music.js',
-  // Pin Fall
-  'pullthepin/', 'pullthepin/index.html', 'pullthepin/style.css', 'pullthepin/game.js', 'pullthepin/levels.js', 'pullthepin/logic.js', 'pullthepin/icon-180.png', 'assets/icons/pullthepin.png',
-  // Mixin'
-  'watersort/', 'watersort/index.html', 'watersort/style.css', 'watersort/game.js', 'watersort/levels.js', 'watersort/logic.js', 'watersort/icon-180.png', 'assets/icons/watersort.png',
-  // Screw Loose
-  'screwjam/', 'screwjam/index.html', 'screwjam/style.css', 'screwjam/game.js', 'screwjam/logic.js', 'screwjam/table.js', 'screwjam/icon-180.png', 'assets/icons/screwjam.png',
-  // Saving Lines
-  'drawtosave/', 'drawtosave/index.html', 'drawtosave/style.css', 'drawtosave/game.js', 'drawtosave/levels.js', 'drawtosave/logic.js', 'drawtosave/icon-180.png', 'assets/icons/drawtosave.png',
-  // Birdy Flap
-  'flappy/', 'flappy/index.html', 'flappy/style.css', 'flappy/game.js', 'flappy/logic.js', 'flappy/icon-180.png', 'assets/icons/flappy.png',
-  // Tangled
-  'tanglerope/', 'tanglerope/index.html', 'tanglerope/style.css', 'tanglerope/game.js', 'tanglerope/levels.js', 'tanglerope/logic.js', 'tanglerope/icon-180.png', 'assets/icons/tanglerope.png',
-  // FarmIdle
-  'idlefarm/', 'idlefarm/index.html', 'idlefarm/style.css', 'idlefarm/game.js', 'idlefarm/logic.js', 'idlefarm/icon-180.png', 'assets/icons/idlefarm.png',
-  // Mine Grid
-  'minesweeper/', 'minesweeper/index.html', 'minesweeper/style.css', 'minesweeper/game.js', 'minesweeper/logic.js', 'minesweeper/icon-180.png', 'assets/icons/minesweeper.png',
-  // Patience
-  'solitaire/', 'solitaire/index.html', 'solitaire/style.css', 'solitaire/game.js', 'solitaire/logic.js', 'solitaire/icon-180.png', 'assets/icons/solitaire.png',
-  // Mazy
-  'mazy/', 'mazy/index.html', 'mazy/style.css', 'mazy/game.js', 'mazy/logic.js', 'mazy/icon-180.png', 'assets/icons/mazy.png',
-  // Stack Up
-  'stackup/', 'stackup/index.html', 'stackup/style.css', 'stackup/game.js', 'stackup/logic.js', 'stackup/icon-180.png', 'assets/icons/stackup.png',
-  // Park Builder
-  'parkbuilder/', 'parkbuilder/index.html', 'parkbuilder/style.css', 'parkbuilder/game.js', 'parkbuilder/logic.js', 'parkbuilder/icon-180.png', 'assets/icons/parkbuilder.png'
-  // Nieuwe game? Voeg hier zijn bestanden toe (zie README.md).
+  'assets/icons/app-192.png', 'assets/icons/app-512.png', 'assets/icons/app-maskable-512.png', 'assets/icons/apple-touch-icon.png',
+  'assets/icons/army-grow.png', 'assets/icons/fastfood.png', 'assets/icons/mergeblox.png', 'assets/icons/puzzlejam.png',
+  'assets/icons/commander-force.png', 'assets/icons/pullthepin.png', 'assets/icons/watersort.png', 'assets/icons/screwjam.png',
+  'assets/icons/drawtosave.png', 'assets/icons/flappy.png', 'assets/icons/tanglerope.png', 'assets/icons/idlefarm.png',
+  'assets/icons/minesweeper.png', 'assets/icons/solitaire.png', 'assets/icons/mazy.png', 'assets/icons/stackup.png',
+  'assets/icons/parkbuilder.png', 'assets/icons/helixdrop.png'
 ];
+// Optioneel: alleen opslaan als het bestand bestaat (404 = overslaan, installatie gaat gewoon door).
+// Nieuwe game waarvan het icoon nog niet bestaat? Zet het hier in plaats van in SHELL.
+const OPTIONAL = [];
+// Hub-bestanden: stale-while-revalidate (direct uit cache, op de achtergrond verversen). config.json: network-first.
+const HUB_FILES = ['', 'index.html', 'hub.js', 'hub.css', 'update-banner.js', 'manifest.webmanifest'];
+
+const scopePath = new URL(self.registration.scope).pathname; // bv. '/FreeApps/'
+function rel(url) { let p = url.pathname; if (p.startsWith(scopePath)) p = p.slice(scopePath.length); return p; }
+function cacheable(res) { return res && res.ok && res.status === 200 && res.type === 'basic'; }
+
+async function put(req, res) { try { const c = await caches.open(CACHE); await c.put(req, res); } catch (e) {} }
+
+async function precache(c, url) {
+  try {
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (res && res.ok) await c.put(url, res);
+  } catch (e) { /* netwerkfout: overslaan, runtime-cache vult later aan */ }
+}
 
 self.addEventListener('install', (e) => {
-  // allSettled: een ontbrekend (optioneel) plaatje breekt de installatie niet
-  e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(ASSETS.map((a) => c.add(a)))));
+  // per bestand apart en foutbestendig: een ontbrekend of mislukt bestand breekt de installatie nooit
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(SHELL.concat(OPTIONAL).map((a) => precache(c, a)))));
   // Geen automatische skipWaiting: een update blijft 'waiting' tot de gebruiker op de update-balk tikt (zie update-banner.js).
   // De allereerste installatie heeft geen oude worker en wordt dus meteen actief.
 });
-self.addEventListener('message', (e) => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });
-self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+self.addEventListener('message', (e) => {
+  if (!e.data) return;
+  if (e.data.type === 'SKIP_WAITING') self.skipWaiting();
+  if (e.data.type === 'WARM' && Array.isArray(e.data.urls)) e.waitUntil(warm(e.data.urls));
 });
+
+// Neem eerder (runtime) opgeslagen games uit de vorige cache over, zodat ze na een update offline blijven werken.
+// Alleen bestanden die niet in de schil zitten; de schil komt vers uit de installatie. Verouderde gamebestanden
+// worden bij het eerstvolgende online gebruik op de achtergrond ververst (stale-while-revalidate).
+async function carryOver(oldKeys) {
+  const c = await caches.open(CACHE);
+  const shellUrls = new Set(SHELL.concat(OPTIONAL).map((a) => new URL(a, self.registration.scope).href));
+  for (const k of oldKeys) {
+    if (!/^freeapps-/.test(k)) continue;
+    try {
+      const old = await caches.open(k);
+      for (const req of await old.keys()) {
+        const u = new URL(req.url); u.search = '';
+        if (shellUrls.has(u.href)) continue;
+        if (await c.match(req, { ignoreSearch: true })) continue;
+        const res = await old.match(req);
+        if (res && res.ok) await c.put(req, res);
+      }
+    } catch (e) {}
+  }
+}
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then(async (ks) => {
+    const old = ks.filter((k) => k !== CACHE);
+    await carryOver(old);
+    await Promise.all(old.map((k) => caches.delete(k)));
+  }).then(() => self.clients.claim()));
+});
+
+// Achtergrond: bestanden van een geopende game die nog niet in de cache staan alsnog opslaan.
+async function warm(urls) {
+  const c = await caches.open(CACHE);
+  await Promise.allSettled(urls.map(async (u) => {
+    try {
+      const url = new URL(u, self.registration.scope);
+      if (url.origin !== location.origin) return;
+      if (await c.match(url.href, { ignoreSearch: true })) return;
+      const res = await fetch(url.href, { cache: 'no-cache' });
+      if (cacheable(res)) await c.put(url.href, res);
+    } catch (e) {}
+  }));
+}
+
+// Gamepagina geopend: sla de pagina zelf + alle src/href uit de HTML op (voor zover nog niet gecached).
+async function warmGame(pageUrl, html) {
+  const urls = [pageUrl];
+  const re = /(?:src|href)\s*=\s*["']([^"'#]+)["']/gi; let m;
+  while ((m = re.exec(html))) {
+    const v = m[1];
+    if (/^(?:[a-z]+:|\/\/|data:|mailto:)/i.test(v)) continue;
+    try { const u = new URL(v, pageUrl); if (u.origin === location.origin && u.pathname.startsWith(scopePath)) urls.push(u.href); } catch (e) {}
+  }
+  await warm(urls);
+}
+
 self.addEventListener('fetch', (e) => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
+  if (req.headers.has('range')) return;
+  const p = rel(url);
+
   // config.json: eerst netwerk (wijzigingen direct zichtbaar), anders cache
-  if (url.pathname.endsWith('/config.json')) {
-    e.respondWith(fetch(req).then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; }).catch(() => caches.match(req, { ignoreSearch: true })));
+  if (p === 'config.json') {
+    e.respondWith(fetch(req).then((res) => { if (cacheable(res)) { const copy = res.clone(); e.waitUntil(put(req, copy)); } return res; })
+      .catch(async () => (await caches.match(req, { ignoreSearch: true })) || Response.error()));
     return;
   }
-  // rest: cache eerst (snel + offline), op de achtergrond verversen
+
+  const isHub = req.mode === 'navigate' ? (p === '' || p === 'index.html') : HUB_FILES.includes(p);
   e.respondWith(caches.open(CACHE).then(async (cache) => {
     const hit = await cache.match(req, { ignoreSearch: true });
-    const net = fetch(req).then((res) => { if (res && res.ok) cache.put(req, res.clone()); return res; }).catch(() => null);
-    if (hit) { e.waitUntil(net); return hit; }
-    const res = await net;
-    if (res) return res;
-    if (req.mode === 'navigate') return (await cache.match('index.html')) || Response.error();
-    return Response.error();
+    if (hit) {
+      // stale-while-revalidate: op de achtergrond verversen, zodat wijzigingen (ook na een update) bij het volgende gebruik zichtbaar zijn
+      const net = fetch(req).then((res) => { if (cacheable(res)) return cache.put(req, res.clone()); }).catch(() => {});
+      e.waitUntil(net);
+      if (req.mode === 'navigate' && !isHub) { try { const html = await hit.clone().text(); e.waitUntil(warmGame(url.href, html)); } catch (x) {} }
+      return hit;
+    }
+    try {
+      const res = await fetch(req);
+      if (cacheable(res)) {
+        const copy = res.clone();
+        if (req.mode === 'navigate' && !isHub) {
+          try { const html = await res.clone().text(); e.waitUntil(warmGame(url.href, html)); } catch (x) {}
+        }
+        e.waitUntil(cache.put(req, copy).catch(() => {}));
+      }
+      return res;
+    } catch (err) {
+      if (req.mode === 'navigate') {
+        // bv. 'mazy' zonder slash -> 'mazy/'
+        const alt = await cache.match(req.url.replace(/\/?(\?.*)?$/, '/'), { ignoreSearch: true });
+        if (alt) return alt;
+        return (await cache.match('index.html')) || Response.error();
+      }
+      return Response.error();
+    }
   }));
 });

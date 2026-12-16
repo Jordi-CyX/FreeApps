@@ -345,6 +345,21 @@
         "total": 6,
         "label": "Level"
       }
+    },
+    {
+      "id": "helixdrop",
+      "category": "Reflex & actie",
+      "enabled": true,
+      "name": "Helix Drop",
+      "description": "Draai de toren en laat de bal door de gaten vallen. Raak geen rood! Val door 3 ringen achter elkaar om de volgende ring te slopen.",
+      "icon": "assets/icons/helixdrop.png",
+      "path": "helixdrop/",
+      "tags": ["Reflex", "Helix", "Levels"],
+      "progress": {
+        "storageKey": "freeapps.helixdrop.v1",
+        "unlockedField": "best",
+        "label": "Beste"
+      }
     }
   ]
 }
