@@ -2,7 +2,360 @@
   "title": "CyX Arcade",
   "subtitle": "Games uit de ads. Zonder ads.",
   "sectionTitle": "Kies een game",
-  "footer": "CyX Arcade – geen advertenties, geen paywalls",
+  "footer": "CyX Arcade – geen advertenties, geen gedoe.",
+  "soonCard": {
+    "enabled": false,
+    "title": "Binnenkort meer games",
+    "text": "We werken aan nieuwe games. Altijd gratis."
+  },
+  "games": [
+    {
+      "name": "Army Grow",
+      "enabled": true,
+      "description": "Kies de beste poortjes, laat je leger groeien en versla de baas. Makkelijk, Normaal of Moeilijk.",
+      "category": "Reflex & actie",
+      "tags": [
+        "Runner",
+        "50 levels",
+        "3 standen"
+      ],
+      "id": "army-grow",
+      "icon": "assets/icons/army-grow.png",
+      "path": "army-grow/",
+      "progress": {
+        "storageKey": "freeapps.armygrow.v1",
+        "unlockedField": "unlocked",
+        "starsField": "stars",
+        "total": 50,
+        "label": "Level"
+      }
+    },
+    {
+      "name": "FastFood",
+      "enabled": true,
+      "description": "Bouw je eigen fastfoodimperium. Upgrade, verdien en groei!",
+      "category": "Idle & bouwen",
+      "tags": [
+        "Idle",
+        "Restaurant"
+      ],
+      "id": "fastfood",
+      "icon": "assets/icons/fastfood.png",
+      "path": "fastfood/",
+      "progress": {
+        "storageKey": "freeapps.fastfood.v1",
+        "unlockedField": "restaurant",
+        "starsField": "hatsByRest",
+        "total": 6,
+        "label": "Restaurant"
+      }
+    },
+    {
+      "name": "MergeBlox",
+      "enabled": true,
+      "description": "Veeg en voeg blokjes samen tot 2048 en verder. Kies uit 4×4, 5×5, 6×6 of Tijdrace.",
+      "category": "Puzzel",
+      "tags": [
+        "Puzzel",
+        "4 standen"
+      ],
+      "id": "mergeblox",
+      "icon": "assets/icons/mergeblox.png",
+      "path": "mergeblox/",
+      "progress": {
+        "storageKey": "freeapps.mergeblox.v1",
+        "unlockedField": "bestTile",
+        "label": "Hoogste blok"
+      }
+    },
+    {
+      "name": "PuzzleJam",
+      "enabled": true,
+      "description": "Rijd alle auto's van de volle parkeerplaats. Tik of veeg, maar bots niet!",
+      "category": "Puzzel",
+      "tags": [
+        "Puzzel",
+        "60 levels"
+      ],
+      "id": "puzzlejam",
+      "icon": "assets/icons/puzzlejam.png",
+      "path": "puzzlejam/",
+      "progress": {
+        "storageKey": "freeapps.puzzlejam.v1",
+        "unlockedField": "unlocked",
+        "starsField": "stars",
+        "total": 60,
+        "label": "Level"
+      }
+    },
+    {
+      "name": "Commander Force",
+      "enabled": true,
+      "description": "Teken je route, laat je leger groeien en blaas de rode vesting op. Upgrade je kazerne tussen de levels.",
+      "category": "Reflex & actie",
+      "tags": [
+        "Strategie",
+        "45 levels",
+        "3 standen"
+      ],
+      "id": "commander-force",
+      "icon": "assets/icons/commander-force.png",
+      "path": "commander-force/",
+      "progress": {
+        "storageKey": "freeapps.commanderforce.v1",
+        "unlockedField": "unlocked",
+        "starsField": "stars",
+        "total": 45,
+        "label": "Level"
+      }
+    },
+    {
+      "name": "Pin Fall",
+      "enabled": true,
+      "description": "Trek de pinnen in de goede volgorde: laat het goud bij de held vallen en hou lava en bommen bij hem weg.",
+      "category": "Puzzel",
+      "tags": [
+        "Puzzel",
+        "45 levels"
+      ],
+      "id": "pin-fall",
+      "icon": "assets/icons/pullthepin.png",
+      "path": "pullthepin/",
+      "progress": {
+        "storageKey": "freeapps.pullthepin.v1",
+        "unlockedField": "unlocked",
+        "starsField": "stars",
+        "total": 45,
+        "label": "Level"
+      }
+    },
+    {
+      "name": "Mixin'",
+      "enabled": true,
+      "description": "Giet de kleuren over tot elk buisje maar één kleur heeft. 60 levels, ongedaan maken en symbolen voor kleurenblinden.",
+      "category": "Puzzel",
+      "tags": [
+        "Puzzel",
+        "60 levels"
+      ],
+      "id": "mixin",
+      "icon": "assets/icons/watersort.png",
+      "path": "watersort/",
+      "progress": {
+        "storageKey": "freeapps.watersort.v1",
+        "unlockedField": "unlocked",
+        "starsField": "stars",
+        "total": 60,
+        "label": "Level"
+      }
+    },
+    {
+      "name": "Screw Loose",
+      "enabled": true,
+      "description": "Draai de schroeven los, vul de gekleurde dozen en laat de plaatjes vallen. Let op: een volle bak betekent verlies!",
+      "category": "Puzzel",
+      "tags": [
+        "Puzzel",
+        "48 levels"
+      ],
+      "id": "screw-loose",
+      "icon": "assets/icons/screwjam.png",
+      "path": "screwjam/",
+      "progress": {
+        "storageKey": "freeapps.screwjam.v1",
+        "unlockedField": "unlocked",
+        "starsField": "stars",
+        "total": 48,
+        "label": "Level"
+      }
+    },
+    {
+      "name": "Saving Lines",
+      "enabled": true,
+      "description": "Teken één lijn om het hondje te beschermen tegen de bijen. Overleef 10 seconden. Met spijkers, water en bewegende platforms.",
+      "category": "Puzzel",
+      "tags": [
+        "Puzzel",
+        "36 levels",
+        "Tekenen"
+      ],
+      "id": "saving-lines",
+      "icon": "assets/icons/drawtosave.png",
+      "path": "drawtosave/",
+      "progress": {
+        "storageKey": "freeapps.drawtosave.v1",
+        "unlockedField": "unlocked",
+        "starsField": "stars",
+        "total": 36,
+        "label": "Level"
+      }
+    },
+    {
+      "name": "Birdy Flap",
+      "enabled": true,
+      "description": "Tik om te flapperen en vlieg door de openingen tussen de torens. Haal medailles en speel nieuwe vogelkleuren vrij.",
+      "category": "Reflex & actie",
+      "tags": [
+        "Reflex",
+        "Medailles",
+        "3 vogels"
+      ],
+      "id": "birdy-flap",
+      "icon": "assets/icons/flappy.png",
+      "path": "flappy/",
+      "progress": {
+        "storageKey": "freeapps.flappy.v1",
+        "unlockedField": "best",
+        "label": "Beste"
+      }
+    },
+    {
+      "name": "Tangled",
+      "enabled": true,
+      "description": "Sleep de pinnetjes naar lege gaatjes tot geen enkel touw een ander touw meer kruist. 36 levels met sterren.",
+      "category": "Puzzel",
+      "tags": [
+        "Puzzel",
+        "36 levels"
+      ],
+      "id": "tangled",
+      "icon": "assets/icons/tanglerope.png",
+      "path": "tanglerope/",
+      "progress": {
+        "storageKey": "freeapps.tanglerope.v1",
+        "unlockedField": "unlocked",
+        "starsField": "stars",
+        "total": 36,
+        "label": "Level"
+      }
+    },
+    {
+      "name": "FarmIdle",
+      "enabled": true,
+      "description": "Oogst gewassen, houd kippen, koeien en schapen en verkoop alles op de markt. Breid je boerderij uit in 6 levels, ook als je offline bent.",
+      "category": "Idle & bouwen",
+      "tags": [
+        "Idle",
+        "Boerderij",
+        "6 levels"
+      ],
+      "id": "farmidle",
+      "icon": "assets/icons/idlefarm.png",
+      "path": "idlefarm/",
+      "progress": {
+        "storageKey": "freeapps.idlefarm.v1",
+        "unlockedField": "level",
+        "total": 6,
+        "label": "Boerderij"
+      }
+    },
+    {
+      "name": "Mine Grid",
+      "enabled": true,
+      "description": "Graaf de tuin open zonder een molshoop te raken. Drie standen, vlaggen met een tik en optioneel zonder gokken.",
+      "category": "Klassiekers",
+      "tags": [
+        "Puzzel",
+        "3 standen"
+      ],
+      "id": "mine-grid",
+      "icon": "assets/icons/minesweeper.png",
+      "path": "minesweeper/",
+      "progress": {}
+    },
+    {
+      "name": "Patience",
+      "enabled": true,
+      "description": "Klassiek patience (Klondike): trek 1 of 3 kaarten, met ongedaan maken, hints en automatisch afmaken. Standaard alleen winbare spellen.",
+      "category": "Klassiekers",
+      "tags": [
+        "Kaarten",
+        "Klassiek"
+      ],
+      "id": "patience",
+      "icon": "assets/icons/solitaire.png",
+      "path": "solitaire/",
+      "progress": {}
+    },
+    {
+      "name": "Mazy",
+      "enabled": true,
+      "description": "Vind de weg door 40 doolhoven naar de uitgang. Veeg, sleep of gebruik de pijltjestoetsen en verzamel muntjes.",
+      "category": "Puzzel",
+      "tags": [
+        "Doolhof",
+        "40 levels"
+      ],
+      "id": "mazy",
+      "icon": "assets/icons/mazy.png",
+      "path": "mazy/",
+      "progress": {
+        "storageKey": "freeapps.mazy.v1",
+        "unlockedField": "unlocked",
+        "starsField": "stars",
+        "total": 40,
+        "label": "Level"
+      }
+    },
+    {
+      "name": "Stack Up",
+      "enabled": true,
+      "description": "Tik om het schuivende blok op de toren te laten vallen. Wat uitsteekt wordt afgesneden; perfecte drops houden je toren breed.",
+      "category": "Reflex & actie",
+      "tags": [
+        "Reflex",
+        "Stapelen",
+        "Medailles"
+      ],
+      "id": "stackup",
+      "icon": "assets/icons/stackup.png",
+      "path": "stackup/",
+      "progress": {
+        "storageKey": "freeapps.stackup.v1",
+        "unlockedField": "best",
+        "label": "Beste"
+      }
+    },
+    {
+      "name": "Park Builder",
+      "enabled": true,
+      "description": "Bouw je eigen pretpark met attracties en kraampjes, ontvang bezoekers en breid uit in 6 levels.",
+      "category": "Idle & bouwen",
+      "tags": [
+        "Idle",
+        "Pretpark",
+        "6 levels"
+      ],
+      "id": "parkbuilder",
+      "icon": "assets/icons/parkbuilder.png",
+      "path": "parkbuilder/",
+      "progress": {
+        "storageKey": "freeapps.parkbuilder.v1",
+        "unlockedField": "level",
+        "total": 6,
+        "label": "Level"
+      }
+    },
+    {
+      "name": "Helix Drop",
+      "enabled": true,
+      "description": "Draai de toren en laat de bal door de gaten vallen. Raak geen rood! Val door 3 ringen achter elkaar om de volgende ring te slopen.",
+      "category": "Reflex & actie",
+      "tags": [
+        "Reflex",
+        "Helix",
+        "Levels"
+      ],
+      "id": "helixdrop",
+      "icon": "assets/icons/helixdrop.png",
+      "path": "helixdrop/",
+      "progress": {
+        "storageKey": "freeapps.helixdrop.v1",
+        "unlockedField": "best",
+        "label": "Beste"
+      }
+    }
+  ],
   "colors": {
     "background": "#e2a9f1",
     "backgroundGlow": "#f3d2fa",
@@ -15,351 +368,5 @@
   },
   "backgroundImage": "assets/background.png",
   "banner": "assets/banner.png",
-  "soonCard": {
-    "enabled": true,
-    "title": "Binnenkort meer games",
-    "text": "We werken aan nieuwe games. Altijd gratis."
-  },
-  "games": [
-    {
-      "id": "army-grow",
-      "category": "Reflex & actie",
-      "enabled": true,
-      "name": "Army Grow",
-      "description": "Kies de beste poortjes, laat je leger groeien en versla de baas. Makkelijk, Normaal of Moeilijk.",
-      "icon": "assets/icons/army-grow.png",
-      "path": "army-grow/",
-      "tags": [
-        "Runner",
-        "50 levels",
-        "3 standen"
-      ],
-      "progress": {
-        "storageKey": "freeapps.armygrow.v1",
-        "unlockedField": "unlocked",
-        "starsField": "stars",
-        "total": 50,
-        "label": "Level"
-      }
-    },
-    {
-      "id": "fastfood",
-      "category": "Idle & bouwen",
-      "enabled": true,
-      "name": "FastFood",
-      "description": "Bouw je eigen fastfoodimperium. Upgrade, verdien en groei!",
-      "icon": "assets/icons/fastfood.png",
-      "path": "fastfood/",
-      "tags": [
-        "Idle",
-        "Restaurant"
-      ],
-      "progress": {
-        "storageKey": "freeapps.fastfood.v1",
-        "unlockedField": "restaurant",
-        "starsField": "hatsByRest",
-        "total": 6,
-        "label": "Restaurant"
-      }
-    },
-    {
-      "id": "mergeblox",
-      "category": "Puzzel",
-      "enabled": true,
-      "name": "MergeBlox",
-      "description": "Veeg en voeg blokjes samen tot 2048 en verder. Kies uit 4×4, 5×5, 6×6 of Tijdrace.",
-      "icon": "assets/icons/mergeblox.png",
-      "path": "mergeblox/",
-      "tags": [
-        "Puzzel",
-        "4 standen"
-      ],
-      "progress": {
-        "storageKey": "freeapps.mergeblox.v1",
-        "unlockedField": "bestTile",
-        "label": "Hoogste blok"
-      }
-    },
-    {
-      "id": "puzzlejam",
-      "category": "Puzzel",
-      "enabled": true,
-      "name": "PuzzleJam",
-      "description": "Rijd alle auto's van de volle parkeerplaats. Tik of veeg, maar bots niet!",
-      "icon": "assets/icons/puzzlejam.png",
-      "path": "puzzlejam/",
-      "tags": [
-        "Puzzel",
-        "60 levels"
-      ],
-      "progress": {
-        "storageKey": "freeapps.puzzlejam.v1",
-        "unlockedField": "unlocked",
-        "starsField": "stars",
-        "total": 60,
-        "label": "Level"
-      }
-    },
-    {
-      "id": "commander-force",
-      "category": "Reflex & actie",
-      "enabled": true,
-      "name": "Commander Force",
-      "description": "Teken je route, laat je leger groeien en blaas de rode vesting op. Upgrade je kazerne tussen de levels.",
-      "icon": "assets/icons/commander-force.png",
-      "path": "commander-force/",
-      "tags": [
-        "Strategie",
-        "45 levels",
-        "3 standen"
-      ],
-      "progress": {
-        "storageKey": "freeapps.commanderforce.v1",
-        "unlockedField": "unlocked",
-        "starsField": "stars",
-        "total": 45,
-        "label": "Level"
-      }
-    },
-    {
-      "id": "pin-fall",
-      "category": "Puzzel",
-      "enabled": true,
-      "name": "Pin Fall",
-      "description": "Trek de pinnen in de goede volgorde: laat het goud bij de held vallen en hou lava en bommen bij hem weg.",
-      "icon": "assets/icons/pullthepin.png",
-      "path": "pullthepin/",
-      "tags": [
-        "Puzzel",
-        "45 levels"
-      ],
-      "progress": {
-        "storageKey": "freeapps.pullthepin.v1",
-        "unlockedField": "unlocked",
-        "starsField": "stars",
-        "total": 45,
-        "label": "Level"
-      }
-    },
-    {
-      "id": "mixin",
-      "category": "Puzzel",
-      "enabled": true,
-      "name": "Mixin'",
-      "description": "Giet de kleuren over tot elk buisje maar één kleur heeft. 60 levels, ongedaan maken en symbolen voor kleurenblinden.",
-      "icon": "assets/icons/watersort.png",
-      "path": "watersort/",
-      "tags": [
-        "Puzzel",
-        "60 levels"
-      ],
-      "progress": {
-        "storageKey": "freeapps.watersort.v1",
-        "unlockedField": "unlocked",
-        "starsField": "stars",
-        "total": 60,
-        "label": "Level"
-      }
-    },
-    {
-      "id": "screw-loose",
-      "category": "Puzzel",
-      "enabled": true,
-      "name": "Screw Loose",
-      "description": "Draai de schroeven los, vul de gekleurde dozen en laat de plaatjes vallen. Let op: een volle bak betekent verlies!",
-      "icon": "assets/icons/screwjam.png",
-      "path": "screwjam/",
-      "tags": [
-        "Puzzel",
-        "48 levels"
-      ],
-      "progress": {
-        "storageKey": "freeapps.screwjam.v1",
-        "unlockedField": "unlocked",
-        "starsField": "stars",
-        "total": 48,
-        "label": "Level"
-      }
-    },
-    {
-      "id": "saving-lines",
-      "category": "Puzzel",
-      "enabled": true,
-      "name": "Saving Lines",
-      "description": "Teken één lijn om het hondje te beschermen tegen de bijen. Overleef 10 seconden. Met spijkers, water en bewegende platforms.",
-      "icon": "assets/icons/drawtosave.png",
-      "path": "drawtosave/",
-      "tags": [
-        "Puzzel",
-        "36 levels",
-        "Tekenen"
-      ],
-      "progress": {
-        "storageKey": "freeapps.drawtosave.v1",
-        "unlockedField": "unlocked",
-        "starsField": "stars",
-        "total": 36,
-        "label": "Level"
-      }
-    },
-    {
-      "id": "birdy-flap",
-      "category": "Reflex & actie",
-      "enabled": true,
-      "name": "Birdy Flap",
-      "description": "Tik om te flapperen en vlieg door de openingen tussen de torens. Haal medailles en speel nieuwe vogelkleuren vrij.",
-      "icon": "assets/icons/flappy.png",
-      "path": "flappy/",
-      "tags": [
-        "Reflex",
-        "Medailles",
-        "3 vogels"
-      ],
-      "progress": {
-        "storageKey": "freeapps.flappy.v1",
-        "unlockedField": "best",
-        "label": "Beste"
-      }
-    },
-    {
-      "id": "tangled",
-      "category": "Puzzel",
-      "enabled": true,
-      "name": "Tangled",
-      "description": "Sleep de pinnetjes naar lege gaatjes tot geen enkel touw een ander touw meer kruist. 36 levels met sterren.",
-      "icon": "assets/icons/tanglerope.png",
-      "path": "tanglerope/",
-      "tags": [
-        "Puzzel",
-        "36 levels"
-      ],
-      "progress": {
-        "storageKey": "freeapps.tanglerope.v1",
-        "unlockedField": "unlocked",
-        "starsField": "stars",
-        "total": 36,
-        "label": "Level"
-      }
-    },
-    {
-      "id": "farmidle",
-      "category": "Idle & bouwen",
-      "enabled": true,
-      "name": "FarmIdle",
-      "description": "Oogst gewassen, houd kippen, koeien en schapen en verkoop alles op de markt. Breid je boerderij uit in 6 levels, ook als je offline bent.",
-      "icon": "assets/icons/idlefarm.png",
-      "path": "idlefarm/",
-      "tags": [
-        "Idle",
-        "Boerderij",
-        "6 levels"
-      ],
-      "progress": {
-        "storageKey": "freeapps.idlefarm.v1",
-        "unlockedField": "level",
-        "total": 6,
-        "label": "Boerderij"
-      }
-    },
-    {
-      "id": "mine-grid",
-      "category": "Klassiekers",
-      "enabled": true,
-      "name": "Mine Grid",
-      "description": "Graaf de tuin open zonder een molshoop te raken. Drie standen, vlaggen met een tik en optioneel zonder gokken.",
-      "icon": "assets/icons/minesweeper.png",
-      "path": "minesweeper/",
-      "tags": [
-        "Puzzel",
-        "3 standen"
-      ]
-    },
-    {
-      "id": "patience",
-      "category": "Klassiekers",
-      "enabled": true,
-      "name": "Patience",
-      "description": "Klassiek patience (Klondike): trek 1 of 3 kaarten, met ongedaan maken, hints en automatisch afmaken. Standaard alleen winbare spellen.",
-      "icon": "assets/icons/solitaire.png",
-      "path": "solitaire/",
-      "tags": [
-        "Kaarten",
-        "Klassiek"
-      ]
-    },
-    {
-      "id": "mazy",
-      "category": "Puzzel",
-      "enabled": true,
-      "name": "Mazy",
-      "description": "Vind de weg door 40 doolhoven naar de uitgang. Veeg, sleep of gebruik de pijltjestoetsen en verzamel muntjes.",
-      "icon": "assets/icons/mazy.png",
-      "path": "mazy/",
-      "tags": [
-        "Doolhof",
-        "40 levels"
-      ],
-      "progress": {
-        "storageKey": "freeapps.mazy.v1",
-        "unlockedField": "unlocked",
-        "starsField": "stars",
-        "total": 40,
-        "label": "Level"
-      }
-    },
-    {
-      "id": "stackup",
-      "category": "Reflex & actie",
-      "enabled": true,
-      "name": "Stack Up",
-      "description": "Tik om het schuivende blok op de toren te laten vallen. Wat uitsteekt wordt afgesneden; perfecte drops houden je toren breed.",
-      "icon": "assets/icons/stackup.png",
-      "path": "stackup/",
-      "tags": [
-        "Reflex",
-        "Stapelen",
-        "Medailles"
-      ],
-      "progress": {
-        "storageKey": "freeapps.stackup.v1",
-        "unlockedField": "best",
-        "label": "Beste"
-      }
-    },
-    {
-      "id": "parkbuilder",
-      "category": "Idle & bouwen",
-      "enabled": true,
-      "name": "Park Builder",
-      "description": "Bouw je eigen pretpark met attracties en kraampjes, ontvang bezoekers en breid uit in 6 levels.",
-      "icon": "assets/icons/parkbuilder.png",
-      "path": "parkbuilder/",
-      "tags": [
-        "Idle",
-        "Pretpark",
-        "6 levels"
-      ],
-      "progress": {
-        "storageKey": "freeapps.parkbuilder.v1",
-        "unlockedField": "level",
-        "total": 6,
-        "label": "Level"
-      }
-    },
-    {
-      "id": "helixdrop",
-      "category": "Reflex & actie",
-      "enabled": true,
-      "name": "Helix Drop",
-      "description": "Draai de toren en laat de bal door de gaten vallen. Raak geen rood! Val door 3 ringen achter elkaar om de volgende ring te slopen.",
-      "icon": "assets/icons/helixdrop.png",
-      "path": "helixdrop/",
-      "tags": ["Reflex", "Helix", "Levels"],
-      "progress": {
-        "storageKey": "freeapps.helixdrop.v1",
-        "unlockedField": "best",
-        "label": "Beste"
-      }
-    }
-  ]
+  "hideTitleWithBanner": false
 }
