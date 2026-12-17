@@ -1,4 +1,11 @@
 # Pages CMS (https://pagescms.org) – laat Jordi config.json zelf bewerken via app.pagescms.org
+media:
+  input: assets/uploads
+  output: assets/uploads   # relatief pad, zoals hub.js verwacht (assets/banner.png)
+  extensions: [png, jpg, jpeg, webp]
+  rename: safe
+  maxsize: 2MB
+
 content:
   - name: site
     label: Site-instellingen
@@ -93,37 +100,55 @@ content:
               - name: label
                 type: string
 
-      # Kleuren en afbeeldingen: verborgen, blijven ongewijzigd
+      # Uiterlijk: kleuren, banner en achtergrond
+      - name: banner
+        label: Banner (logo bovenaan)
+        type: image
+        description: 'Brede afbeelding bovenaan de startpagina. Aanbevolen 1200×400 px (3:1), liefst onder 300 KB. Leeg = het app-icoon.'
+        options:
+          extensions: [png, jpg, jpeg, webp]
+          maxsize: 2MB
+      - name: hideTitleWithBanner
+        label: Titel verbergen als er een banner is
+        type: boolean
+        description: Aan = alleen de banner, zonder de titel "CyX Arcade" eronder.
+      - name: backgroundImage
+        label: Achtergrondafbeelding
+        type: image
+        description: 'Optioneel. Aanbevolen staand 1080×1920 px, liefst onder 500 KB. Leeg = alleen de achtergrondkleur.'
+        options:
+          extensions: [png, jpg, jpeg, webp]
+          maxsize: 2MB
+
       - name: colors
+        label: Kleuren
         type: object
-        hidden: true
+        description: 'Kleurcode zoals #ff3d9a, of rgba(255,255,255,0.78) voor een doorzichtige kleur. Ongeldige codes worden genegeerd.'
         fields:
           - name: background
+            label: Achtergrondkleur (ook de kleur van de browserbalk)
             type: string
           - name: backgroundGlow
+            label: Gloed bovenaan de achtergrond
             type: string
           - name: accent
-            type: string
-          - name: card
-            type: string
-          - name: text
+            label: Accentkleur (knop "Speel nu", voortgangslabel, kaders bij selectie)
             type: string
           - name: accentText
+            label: Tekstkleur op de accentkleur
+            type: string
+          - name: text
+            label: Tekstkleur
+            type: string
+          - name: card
+            label: Achtergrond van de gamekaarten
             type: string
           - name: cardBorder
+            label: Rand van de gamekaarten
             type: string
           - name: tag
+            label: Achtergrond van de labels op de kaarten
             type: string
-      - name: backgroundImage
-        type: string
-        hidden: true
-      - name: banner
-        type: string
-        hidden: true
-      - name: hideTitleWithBanner
-        type: boolean
-        hidden: true
-
 settings:
   content:
     merge: true   # sleutels die hier niet beschreven zijn blijven staan bij opslaan
