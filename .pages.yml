@@ -1,0 +1,129 @@
+# Pages CMS (https://pagescms.org) – laat Jordi config.json zelf bewerken via app.pagescms.org
+content:
+  - name: site
+    label: Site-instellingen
+    type: file
+    path: config.json
+    icon: Settings01
+    operations: false   # config.json niet laten verwijderen of opnieuw aanmaken
+    fields:
+      - name: title
+        label: Titel
+        type: string
+        required: true
+      - name: subtitle
+        label: Slogan
+        type: string
+        description: Staat onder de titel, bv. "Games uit de ads. Zonder ads."
+      - name: sectionTitle
+        label: Kop boven de games
+        type: string
+      - name: footer
+        label: Voettekst
+        type: string
+
+      - name: soonCard
+        label: Kaart "Binnenkort"
+        type: object
+        fields:
+          - name: enabled
+            label: Tonen
+            type: boolean
+          - name: title
+            label: Titel
+            type: string
+          - name: text
+            label: Tekst
+            type: text
+
+      - name: games
+        label: Games
+        type: object
+        description: Sleep een game om de volgorde te wijzigen. Zet "Zichtbaar" uit om een game te verbergen. Verwijder geen games.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.name}'
+        fields:
+          - name: name
+            label: Naam
+            type: string
+            required: true
+          - name: enabled
+            label: Zichtbaar
+            type: boolean
+          - name: description
+            label: Beschrijving
+            type: text
+          - name: category
+            label: Categorie
+            type: select
+            options:
+              values:
+                - Puzzel
+                - Reflex & actie
+                - Idle & bouwen
+                - Klassiekers
+          - name: tags
+            label: Labels
+            type: string
+            list: true
+          # Technische velden: verborgen, maar worden wel bewaard
+          - name: id
+            type: string
+            hidden: true
+          - name: icon
+            type: string
+            hidden: true
+          - name: path
+            type: string
+            hidden: true
+          - name: progress
+            type: object
+            hidden: true
+            fields:
+              - name: storageKey
+                type: string
+              - name: unlockedField
+                type: string
+              - name: starsField
+                type: string
+              - name: total
+                type: number
+              - name: label
+                type: string
+
+      # Kleuren en afbeeldingen: verborgen, blijven ongewijzigd
+      - name: colors
+        type: object
+        hidden: true
+        fields:
+          - name: background
+            type: string
+          - name: backgroundGlow
+            type: string
+          - name: accent
+            type: string
+          - name: card
+            type: string
+          - name: text
+            type: string
+          - name: accentText
+            type: string
+          - name: cardBorder
+            type: string
+          - name: tag
+            type: string
+      - name: backgroundImage
+        type: string
+        hidden: true
+      - name: banner
+        type: string
+        hidden: true
+      - name: hideTitleWithBanner
+        type: boolean
+        hidden: true
+
+settings:
+  content:
+    merge: true   # sleutels die hier niet beschreven zijn blijven staan bij opslaan
